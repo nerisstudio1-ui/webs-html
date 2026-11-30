@@ -75,7 +75,7 @@
   .enlace:hover { opacity: .65; }
 
   .carrusel { position: relative; aspect-ratio: 4 / 5; height: min(calc(100svh - 64px - 2 * clamp(24px, 4vw, 48px)), 860px); width: auto; max-width: 100%; justify-self: end; overflow: hidden; background: var(--arena); }
-  .carrusel figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .carrusel figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s ease; }
   .carrusel figure.activa { opacity: 1; }
   .carrusel img { width: 100%; height: 100%; object-fit: cover; }
   .carrusel-puntos { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 6px; }
@@ -243,7 +243,6 @@
       <!-- Fotos de presentación (carrusel). Para cambiar una foto, basta con cambiar el src de su <img>. -->
       <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Fotos de presentación">
         <figure class="activa"><img src="assets/presentacion/papel-mache-rosa.jpg" alt="Jarrón de papel maché rosa con flores secas ante una puerta roja" width="1305" height="1800" style="object-position: 50% 85%"></figure>
-        <figure><img src="assets/presentacion/cuadros-pared-verde.jpg" alt="Tres cuadros de jarrones enmarcados ante una pared verde con plantas" width="1080" height="1800" loading="lazy" style="object-position: 50% 45%"></figure>
         <figure><img src="assets/presentacion/exposicion.jpg" alt="Exposición: cuatro bodegones de frutas y piezas de papel maché sobre peanas" width="750" height="868" loading="lazy" style="object-position: 50% 60%"></figure>
         <div class="carrusel-puntos" id="carrusel-puntos"></div>
       </div>
@@ -328,8 +327,8 @@
         </li>
         <li>
           <span class="fecha" data-i18n="fecha.oct2025">Octubre 2025</span>
-          <span><a class="titulo" href="#" data-video="assets/prensa/andalucia-directo-cala-chica.mp4">Andalucía Directo · Cala Chica</a><span class="tipo" data-i18n="prensa.tv">Reportaje de televisión con las piezas de papel maché (vídeo)</span></span>
-          <span>Canal Sur</span>
+          <span><a class="titulo" href="#" data-video="assets/prensa/andalucia-directo-cala-chica.mp4">Casa Lamar · Cala Chica</a><span class="tipo" data-i18n="prensa.tv">Reportaje en vídeo con las piezas de papel maché</span></span>
+          <span>La Voz de Cádiz</span>
         </li>
         <li>
           <span class="fecha" data-i18n="fecha.oct2025">Octubre 2025</span>
@@ -415,22 +414,22 @@
     { titulo: "Jarrón en Paternilla 1.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-1-2.jpg"], disponible: true },
     { titulo: "Jarrón en Paternilla 2.1", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-1.jpg"], disponible: true },
     { titulo: "Jarrón en Paternilla 2.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-2.jpg"], disponible: true },
-    { titulo: "Jarrón Todos Somos 1.1", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-1.jpg"], disponible: false },
-    { titulo: "Jarrón Todos Somos 1.2", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-2.jpg", "assets/obras/jarron-todos-somos-1-2-pared.jpg"], disponible: true },
-    { titulo: "Jarrón Todos Somos 1.3", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-3.jpg", "assets/obras/jarron-todos-somos-1-3-pared.jpg"], disponible: false },
+    { titulo: "Todos somos uno 1.1", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-1.jpg"], disponible: false },
+    { titulo: "Todos somos uno 1.2", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-2.jpg", "assets/obras/jarron-todos-somos-1-2-pared.jpg"], disponible: true },
+    { titulo: "Todos somos uno 1.3", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-3.jpg", "assets/obras/jarron-todos-somos-1-3-pared.jpg"], disponible: false },
     { titulo: "Sandía 1",  tecnica: T_FRUTA, medidas: "63 × 53 cm", fecha: MAY, categoria: "gran", soporte: "carton", precio: 435, imagenes: ["assets/obras/sandia-1.jpg"],  disponible: false },
     { titulo: "Papaya 1",  tecnica: T_FRUTA, medidas: "63 × 53 cm", fecha: MAY, categoria: "gran", soporte: "carton", precio: 435, imagenes: ["assets/obras/papaya-1.jpg"],  disponible: true },
     { titulo: "Papaya 2",  tecnica: T_FRUTA, medidas: "63 × 53 cm", fecha: MAY, categoria: "gran", soporte: "carton", precio: 435, imagenes: ["assets/obras/papaya-2.jpg"],  disponible: true },
     { titulo: "Sandía 2",  tecnica: T_FRUTA, medidas: "63 × 53 cm", fecha: MAY, categoria: "gran", soporte: "carton", precio: 435, imagenes: ["assets/obras/sandia-2.jpg"],  disponible: false },
-    { titulo: "Riad Marrakech", tecnica: T_FRUTA, medidas: "55,4 × 55,5 cm", fecha: "2026", categoria: "gran", soporte: "carton", precio: 330, imagenes: ["assets/obras/riad-marrakech.jpg"], disponible: true },
-    { titulo: "Porche Paternilla 1", tecnica: T_FRUTA, medidas: "56 × 54 cm", fecha: "2026", serie: "porche", categoria: "gran", soporte: "carton", precio: 330, imagenes: ["assets/obras/porche-paternilla-1.jpg"], disponible: true },
+    { titulo: "Porche Paternilla 1", tecnica: T_FRUTA, medidas: "56 × 54 cm", fecha: "2026", serie: "geometria", categoria: "gran", soporte: "carton", precio: 330, imagenes: ["assets/obras/porche-paternilla-1.jpg"], disponible: true },
+    { titulo: "Riad Marrakech", tecnica: T_FRUTA, medidas: "55,4 × 55,5 cm", fecha: "2026", serie: "geometria", categoria: "gran", soporte: "carton", precio: 330, imagenes: ["assets/obras/riad-marrakech.jpg"], disponible: true },
   ];
 
   /* SERIES — título (y nota opcional) de cada serie. Las obras sin serie salen al final, en "Más obras". */
   const SERIES = {
     paternilla: { titulo: { es: "Jarrón en Paternilla", en: "Jarrón en Paternilla" }, nota: { es: "", en: "" } },
-    todossomos: { titulo: { es: "Jarrón Todos Somos", en: "Jarrón Todos Somos" }, nota: { es: "", en: "" } },
-    porche: { titulo: { es: "Porche Paternilla", en: "Porche Paternilla" }, nota: { es: "", en: "" } },
+    todossomos: { titulo: { es: "Todos somos uno", en: "Todos somos uno" }, nota: { es: "", en: "" } },
+    geometria: { titulo: { es: "Geometría cotidiana", en: "Geometría cotidiana" }, nota: { es: "", en: "" } },
   };
 
   const FILTROS = [
@@ -456,7 +455,7 @@
       "prensa.critica26": "Crítica de Bernardo Palomo sobre la exposición en Espacio Abierto", "prensa.critica22": "Crítica de Bernardo Palomo sobre la exposición en Espacio Abierto",
       "prensa.calachica": "Nota de prensa · instalación con figuras de papel maché", "prensa.sures": "Nota de prensa de la exposición en el Festival SURES",
       "expo.individual": "Exposición", "expo.instalacion": "Instalación artística con figuras de papel maché", "expo.sures": "Participación en las convocatorias 2025 y 2026",
-      "prensa.anuncio": "Anuncio de la exposición", "prensa.tv": "Reportaje de televisión con las piezas de papel maché (vídeo)",
+      "prensa.anuncio": "Anuncio de la exposición", "prensa.tv": "Reportaje en vídeo con las piezas de papel maché",
       "contacto.titulo": "¿Te interesa una pieza? Escríbeme.", "pie.arriba": "Volver arriba",
       consultar: "Consultar", aConsultar: "Precio a consultar", noDisponible: "No disponible", disponible: "Disponible",
       porWhatsapp: "Consultar por WhatsApp", porEmail: "Consultar por email", ampliar: "Ampliar", cerrar: "Cerrar",
@@ -479,7 +478,7 @@
       "prensa.critica26": "Review by Bernardo Palomo of the exhibition at Espacio Abierto", "prensa.critica22": "Review by Bernardo Palomo of the exhibition at Espacio Abierto",
       "prensa.calachica": "Press release · installation with papier-mâché figures", "prensa.sures": "Press release for the exhibition at Festival SURES",
       "expo.individual": "Exhibition", "expo.instalacion": "Art installation with papier-mâché figures", "expo.sures": "Selected for the 2025 and 2026 editions",
-      "prensa.anuncio": "Exhibition announcement", "prensa.tv": "TV report featuring the papier-mâché pieces (video)",
+      "prensa.anuncio": "Exhibition announcement", "prensa.tv": "Video report featuring the papier-mâché pieces",
       "contacto.titulo": "Interested in a piece? Write to me.", "pie.arriba": "Back to top",
       consultar: "Enquire", aConsultar: "Price on request", noDisponible: "Not available", disponible: "Available",
       porWhatsapp: "Enquire on WhatsApp", porEmail: "Enquire by email", ampliar: "Enlarge", cerrar: "Close",
@@ -669,7 +668,7 @@
       actual = (i + fotos.length) % fotos.length;
       fotos[actual].classList.add("activa"); botones[actual].setAttribute("aria-current", "true");
     }
-    function reiniciar() { clearInterval(temporizador); if (!reducido) temporizador = setInterval(() => ir(actual + 1), 5000); }
+    function reiniciar() { clearInterval(temporizador); if (!reducido) temporizador = setInterval(() => ir(actual + 1), 3000); }
     ir(0); reiniciar();
   })();
 
