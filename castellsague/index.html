@@ -127,13 +127,17 @@
 
   /* Biografía */
   .bio { background: var(--arena); }
-  .bio-rejilla { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .bio-rejilla { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .bio-foto { position: sticky; top: 96px; }
   .bio-foto { aspect-ratio: 2 / 3; background: var(--fondo); color: var(--gris); display: grid; place-items: center; text-align: center; overflow: hidden; font-size: 13px; }
   .bio-foto img { width: 100%; height: 100%; object-fit: cover; }
   .bio h2 { margin: 10px 0 24px; }
   .bio-texto p { max-width: 34em; font-size: clamp(18px, 1.6vw, 20px); }
   .bio-texto p + p { margin-top: 1.1em; }
   .pendiente { color: var(--gris); font-style: italic; }
+  html[lang="es"] .bio-idioma[lang="en"], html[lang="en"] .bio-idioma[lang="es"] { display: none; }
+  .bio-texto .bio-entrada { font-size: clamp(21px, 2vw, 25px); line-height: 1.4; }
+  .bio-subtitulo { font-weight: 400; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin: 2.2em 0 1em; }
 
   /* Exposiciones y prensa */
   .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
@@ -269,8 +273,27 @@
       <div class="bio-texto">
         <span class="etiqueta" data-i18n="nav.bio">Biografía</span>
         <h2>Cristina Castellsagué</h2>
-        <!-- PENDIENTE: biografía y presentación definitivas (en castellano e inglés) -->
-        <p class="pendiente" data-i18n="bio.pendiente">Aquí irá la biografía y la presentación de la artista. Texto provisional hasta recibir el definitivo.</p>
+        <!-- Presentación y biografía: un bloque por idioma; se muestra el del idioma activo -->
+        <div class="bio-idioma" lang="es">
+          <p class="bio-entrada">Soy Cristina Castellsagué Anoro, artista visual.</p>
+          <p>Mi trabajo se desarrolla principalmente a través de la pintura, aunque también exploro el volumen mediante la técnica del papel maché. Me interesan la imagen, el color, las formas y las relaciones que se establecen entre los objetos y los espacios que habitamos.</p>
+          <p>Trabajo desde la intuición y la experimentación, utilizando distintos materiales y recursos para construir imágenes que parten de lo cotidiano y se transforman en nuevas composiciones.</p>
+          <p>En mi obra conviven la pintura, el diseño y la cultura visual. Me interesa explorar las posibilidades de la imagen y dejar espacio al proceso, al azar y al descubrimiento.</p>
+          <h3 class="bio-subtitulo">Trayectoria</h3>
+          <p>Mi práctica artística se desarrolla entre la pintura, el diseño y la cultura visual. Mi interés por la imagen y los procesos creativos me ha llevado a transitar distintos ámbitos vinculados a la creación, desde el interiorismo y la moda hasta el cine.</p>
+          <p>Me formé en interiorismo, donde adquirí una base sólida de dibujo técnico y artístico. Posteriormente trabajé en el ámbito de la moda, desarrollando proyectos propios y colaborando con otros diseñadores. Actualmente trabajo en el departamento de vestuario en el sector cinematográfico, un entorno que ha influido profundamente en mi relación con los materiales, el color y la construcción visual.</p>
+          <p>Hace algunos años inicié una producción pictórica que actualmente constituye el núcleo de mi práctica artística. A través de la pintura exploro el mundo, trabajando desde procesos intuitivos, directos y experimentales. Paralelamente, estoy ampliando mi práctica hacia el volumen mediante la técnica del papel maché, explorando nuevas relaciones entre imagen, objeto y espacio.</p>
+        </div>
+        <div class="bio-idioma" lang="en">
+          <p class="bio-entrada">I am Cristina Castellsagué Anoro, a visual artist.</p>
+          <p>My work is primarily centred on painting, while I also explore three-dimensional forms through papier-mâché. I am interested in images, colour, shapes, and the relationships that emerge between objects and the spaces we inhabit.</p>
+          <p>I work intuitively and experimentally, using different materials and approaches to create images that begin with everyday subjects and develop into new compositions.</p>
+          <p>My practice brings together painting, design, and visual culture. I am interested in exploring the possibilities of the image while leaving room for process, chance, and discovery.</p>
+          <h3 class="bio-subtitulo">Background</h3>
+          <p>My artistic practice lies between painting, design, and visual culture. My interest in images and creative processes has led me through different creative fields, from interior design and fashion to film.</p>
+          <p>I studied interior design, where I developed a strong foundation in technical and artistic drawing. I later worked in fashion, developing my own projects and collaborating with other designers. I currently work in the costume department of the film industry, an environment that has profoundly influenced my relationship with materials, colour, and visual construction.</p>
+          <p>A few years ago, I began developing a body of paintings that has since become the core of my artistic practice. Through painting, I explore the world using intuitive, direct, and experimental processes. Alongside this, I am expanding my practice into three-dimensional work through papier-mâché, exploring new relationships between image, object, and space.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -431,10 +454,10 @@
   const T_LIENZO_OP = { es: "Acrílico y oil pastel sobre lienzo", en: "Acrylic and oil pastel on canvas" };
   const T_PAPEL = { es: "Acrílico sobre papel", en: "Acrylic on paper" }, MAY23 = { es: "Mayo 2023", en: "May 2023" };
   const OBRAS = [
-    { titulo: "Jarrón en Paternilla 1.1", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-1-1.jpg"], disponible: true },
-    { titulo: "Jarrón en Paternilla 1.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-1-2.jpg"], disponible: true },
-    { titulo: "Jarrón en Paternilla 2.1", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-1.jpg"], disponible: true },
-    { titulo: "Jarrón en Paternilla 2.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-2.jpg"], disponible: true },
+    { titulo: "Jarrón en Paternilla 1.1", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-1-1.jpg", "assets/obras/jarron-en-paternilla-sala.jpg"], disponible: true },
+    { titulo: "Jarrón en Paternilla 1.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-1-2.jpg", "assets/obras/jarron-en-paternilla-sala.jpg"], disponible: true },
+    { titulo: "Jarrón en Paternilla 2.1", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-1.jpg", "assets/obras/jarron-en-paternilla-sala.jpg"], disponible: true },
+    { titulo: "Jarrón en Paternilla 2.2", tecnica: T_JARRON, medidas: "48 × 34 cm", fecha: AGO, serie: "paternilla", categoria: "estandar", soporte: "carton", precio: 280, imagenes: ["assets/obras/jarron-en-paternilla-2-2.jpg", "assets/obras/jarron-en-paternilla-sala.jpg"], disponible: true },
     { titulo: "Todos somos uno 1.1", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-1.jpg"], disponible: false },
     { titulo: "Todos somos uno 1.2", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-2.jpg", "assets/obras/jarron-todos-somos-1-2-pared.jpg"], disponible: true },
     { titulo: "Todos somos uno 1.3", tecnica: T_PAPEL, medidas: "59,4 × 42 cm", fecha: MAY23, serie: "todossomos", categoria: "estandar", soporte: "papel", precio: 230, imagenes: ["assets/obras/jarron-todos-somos-1-3.jpg", "assets/obras/jarron-todos-somos-1-3-pared.jpg"], disponible: false },
