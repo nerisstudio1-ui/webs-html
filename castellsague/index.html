@@ -476,10 +476,10 @@
     { titulo: "Camino a San Ambrosio", tecnica: T_LIENZO_OP, medidas: "35 × 27 cm", fecha: AGO, categoria: "pequeno", soporte: "lienzo", precio: 95, imagenes: ["assets/obras/camino-a-san-ambrosio.jpg"], disponible: true },
     { titulo: "Hibiscus Amarillo", tecnica: T_LIENZO_OP, medidas: "35 × 27 cm", fecha: AGO, categoria: "pequeno", soporte: "lienzo", precio: 95, imagenes: ["assets/obras/hibiscus-amarillo.jpg"], disponible: true },
     { titulo: "La silla roja", tecnica: T_LIENZO_OP, medidas: "33 × 24 cm", fecha: AGO, categoria: "pequeno", soporte: "lienzo", precio: 85, imagenes: ["assets/obras/la-silla-roja.jpg"], disponible: true },
-    // PAPEL MACHÉ — títulos provisionales hasta que la artista confirme título, medidas, fecha y precio
-    { titulo: "Fuente roja", tecnica: T_PM, medidas: "", fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-fuente-roja.jpg", "assets/obras/pm-fuente-roja-2.jpg"], disponible: true },
-    { titulo: "Cuenco rojo", tecnica: T_PM, medidas: "", fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-cuenco-rojo.jpg"], disponible: true },
-    { titulo: "Vasija verde", tecnica: T_PM, medidas: "", fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-vasija-verde.jpg", "assets/obras/pm-vasija-verde-2.jpg"], disponible: true },
+    // PAPEL MACHÉ — falta confirmar fecha, precio y disponibilidad
+    { titulo: "Triángulos blanco y azul", tecnica: T_PM, medidas: { es: "31 cm de radio × 20 cm de alto", en: "31 cm radius × 20 cm high" }, fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-triangulos.jpg", "assets/obras/pm-triangulos-2.jpg", "assets/obras/pm-triangulos-3.jpg"], disponible: true },
+    { titulo: "Cuenco granate y blanco", tecnica: T_PM, medidas: { es: "47 × 39 cm × 12 cm de alto", en: "47 × 39 cm × 12 cm high" }, fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-cuenco-granate.jpg", "assets/obras/pm-cuenco-granate-2.jpg", "assets/obras/pm-cuenco-granate-3.jpg"], disponible: true },
+    { titulo: "Bola verde", tecnica: T_PM, medidas: { es: "21 cm de radio × 31 cm de alto", en: "21 cm radius × 31 cm high" }, fecha: "", categoria: "papel", soporte: "", precio: "", imagenes: ["assets/obras/pm-bola-verde.jpg", "assets/obras/pm-bola-verde-2.jpg"], disponible: true },
   ];
 
   /* SERIES — título (y nota opcional) de cada serie. Las obras sin serie salen al final, en "Más obras". */
@@ -556,8 +556,8 @@
   const tx = k => TEXTOS[idioma][k];
   const loc = v => (v && typeof v === "object") ? v[idioma] : (v || "");
   const precioTexto = o => !o.disponible ? tx("noDisponible") : (o.precio ? Number(o.precio).toLocaleString(idioma === "es" ? "es-ES" : "en-GB") + " €" : tx("aConsultar"));
-  const fichaTexto = o => [loc(o.tecnica), o.medidas, loc(o.fecha)].filter(Boolean).join(" · ");
-  const mensaje = o => tx("mensaje")(o.titulo, o.medidas);
+  const fichaTexto = o => [loc(o.tecnica), loc(o.medidas), loc(o.fecha)].filter(Boolean).join(" · ");
+  const mensaje = o => tx("mensaje")(o.titulo, loc(o.medidas));
   const enlaceEmail = o => `mailto:${EMAIL}?subject=${encodeURIComponent(tx("asunto")(o.titulo))}&body=${encodeURIComponent(mensaje(o))}`;
   const enlaceWhatsapp = o => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje(o))}`;
 
