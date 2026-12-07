@@ -381,12 +381,43 @@ add_action( 'wp_head', function () {
 } );
 
 // Idioma de la página actual: la página con slug "ca" (o "inici") es la versión en catalán.
+// Idioma de la página actual: es catalán la página que lleva el formulario en catalán
+// ([activam_cita idioma="ca"]), tenga el slug que tenga.
 function activam_idioma() {
-	if ( is_page() && in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'ca', 'inici' ), true ) ) {
-		return 'ca';
+	if ( is_page() ) {
+		$contenido = (string) get_post_field( 'post_content', get_queried_object_id() );
+		if ( false !== strpos( $contenido, 'idioma="ca"' ) ) {
+			return 'ca';
+		}
 	}
 	return 'es';
 }
+
+// Dirección de cada versión: castellano = página de inicio; catalán = la página con el patrón en catalán.
+function activam_url_idioma( $idioma ) {
+	if ( 'ca' !== $idioma ) {
+		return home_url( '/' );
+	}
+	static $url = null;
+	if ( null === $url ) {
+		global $wpdb;
+		$id  = $wpdb->get_var( $wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID DESC LIMIT 1",
+			'%' . $wpdb->esc_like( 'activam_cita idioma="ca"' ) . '%'
+		) );
+		$url = $id ? get_permalink( $id ) : home_url( '/ca/' );
+	}
+	return $url;
+}
+
+// Los enlaces ES / CA de la cabecera apuntan siempre a la página correcta.
+add_filter( 'render_block_core/paragraph', function ( $html, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'langs' ) ) {
+		return $html;
+	}
+	$html = str_replace( 'href="/ca/"', 'href="' . esc_url( activam_url_idioma( 'ca' ) ) . '"', $html );
+	return str_replace( 'href="/"', 'href="' . esc_url( activam_url_idioma( 'es' ) ) . '"', $html );
+}, 10, 2 );
 
 function activam_pieza( $clave, $idioma = '' ) {
 	static $piezas = null;
@@ -462,13 +493,13 @@ INSTALAR
 2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
 
 CREAR LAS PÁGINAS (una vez)
-3. Páginas > Añadir nueva. Título: Inicio.
-   Al crearla, WordPress ofrece diseños: elige "Activa'M · Página de inicio (castellano)".
-   (Si no aparece la ventana: en el editor, pulsa "+" > Patrones > Activa'M.)
-   Publica.
-4. Páginas > Añadir nueva. Título: Inici. En "Enlace permanente" pon el slug: ca
-   Elige "Activa'M · Pàgina d'inici (català)". Publica.
-5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > Inicio.
+Si ya existen las páginas de la web anterior (Inicio y la catalana), úsalas: no hace falta crear otras.
+3. Abre la página de inicio en castellano. Borra el bloque "HTML personalizado" antiguo.
+   Pulsa "+" > Patrones > Activa'M > "Activa'M · Página de inicio (castellano)". Guarda.
+4. Abre la página catalana (la antigua, con slug ca). Borra el bloque antiguo.
+   Inserta "Activa'M · Pàgina d'inici (català)". Guarda.
+   (Si creas páginas nuevas, da igual el slug: el tema encuentra solo la página catalana.)
+5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > la de castellano.
 6. Borra la caché (LiteSpeed Cache > Purgar todo).
 
 EDITAR

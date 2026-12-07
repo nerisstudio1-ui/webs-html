@@ -6,13 +6,13 @@ INSTALAR
 2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
 
 CREAR LAS PÁGINAS (una vez)
-3. Páginas > Añadir nueva. Título: Inicio.
-   Al crearla, WordPress ofrece diseños: elige "Activa'M · Página de inicio (castellano)".
-   (Si no aparece la ventana: en el editor, pulsa "+" > Patrones > Activa'M.)
-   Publica.
-4. Páginas > Añadir nueva. Título: Inici. En "Enlace permanente" pon el slug: ca
-   Elige "Activa'M · Pàgina d'inici (català)". Publica.
-5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > Inicio.
+Si ya existen las páginas de la web anterior (Inicio y la catalana), úsalas: no hace falta crear otras.
+3. Abre la página de inicio en castellano. Borra el bloque "HTML personalizado" antiguo.
+   Pulsa "+" > Patrones > Activa'M > "Activa'M · Página de inicio (castellano)". Guarda.
+4. Abre la página catalana (la antigua, con slug ca). Borra el bloque antiguo.
+   Inserta "Activa'M · Pàgina d'inici (català)". Guarda.
+   (Si creas páginas nuevas, da igual el slug: el tema encuentra solo la página catalana.)
+5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > la de castellano.
 6. Borra la caché (LiteSpeed Cache > Purgar todo).
 
 EDITAR
