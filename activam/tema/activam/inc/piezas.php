@@ -29,4 +29,123 @@ ACTIVAM_EOT
 ACTIVAM_EOT
 		,
 	),
+	'legal' => array(
+		array( 'slug' => 'aviso-legal', 'title' => 'Aviso legal', 'content' => <<<'ACTIVAM_EOT'
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Datos del titular</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que este sitio web es titularidad de <strong>[RAZÓN SOCIAL O NOMBRE DEL TITULAR]</strong>, con NIF [NIF/CIF], que opera con el nombre comercial Activa'M, con domicilio en Carrer de Malats, 22, 08030 Barcelona.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Correo electrónico: info@activam.es · Teléfono / WhatsApp: +34 626 660 770.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Objeto</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Este sitio web informa sobre los servicios de entrenamiento personal, rehabilitación, fisioterapia y nutrición que ofrece Activa'M en Sant Andreu (Barcelona) y permite contactar con el centro por WhatsApp.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Condiciones de uso</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>El acceso a la web es gratuito y atribuye la condición de usuario, que se compromete a hacer un uso adecuado de los contenidos conforme a la ley, la buena fe y el orden público.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>La información de la web es orientativa y no sustituye la valoración individual de un profesional sanitario.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Propiedad intelectual e industrial</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Los textos, fotografías, logotipos y diseño de esta web pertenecen a Activa'M o a sus legítimos titulares. Queda prohibida su reproducción, distribución o modificación sin autorización expresa.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Enlaces a otros sitios</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>La web puede contener enlaces a sitios de terceros (por ejemplo, WhatsApp, Instagram, Google Maps o Activa'M Pilates). Activa'M no se responsabiliza de sus contenidos ni de sus políticas.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Legislación aplicable</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la normativa vigente.</p>
+<!-- /wp:paragraph -->
+ACTIVAM_EOT
+		),
+		array( 'slug' => 'privacidad', 'title' => 'Política de privacidad', 'content' => <<<'ACTIVAM_EOT'
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Responsable del tratamiento</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>[RAZÓN SOCIAL O NOMBRE DEL TITULAR] (Activa'M), NIF [NIF/CIF], Carrer de Malats, 22, 08030 Barcelona. Contacto: info@activam.es · +34 626 660 770.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué datos tratamos y para qué</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Esta web no tiene formularios que guarden datos en el servidor. Cuando nos escribes por WhatsApp (también desde el formulario de cita, que solo prepara el mensaje), tratamos tu nombre, tu teléfono y la información que nos cuentes para responderte, darte cita y prestarte el servicio que solicitas.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Si eres cliente, los datos de salud que nos facilites se tratan con la máxima confidencialidad y solo para prestarte el servicio de entrenamiento, rehabilitación o nutrición.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Base legal</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Tu consentimiento al contactarnos y, en su caso, la ejecución del servicio que contratas. Los datos de salud se tratan con tu consentimiento explícito y para la prestación de asistencia sanitaria.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cuánto tiempo los conservamos</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Mientras dure la relación y, después, durante los plazos que exija la ley (por ejemplo, la historia clínica se conserva el tiempo que marca la normativa sanitaria).</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A quién se comunican</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>No cedemos tus datos a terceros salvo obligación legal. WhatsApp (Meta) trata los mensajes según sus propias condiciones como proveedor del servicio de mensajería.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Tus derechos</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@activam.es. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+<!-- /wp:paragraph -->
+ACTIVAM_EOT
+		),
+		array( 'slug' => 'cookies', 'title' => 'Política de cookies', 'content' => <<<'ACTIVAM_EOT'
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué son las cookies</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Son pequeños archivos que una web guarda en tu navegador para funcionar o para recordar información sobre tu visita.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cookies que usa esta web</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Esta web solo usa cookies técnicas, necesarias para su funcionamiento (por ejemplo, las que crea WordPress cuando un administrador inicia sesión). No usamos cookies de análisis ni de publicidad.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El apartado de Instagram muestra nuestras publicaciones a través del servicio Behold, y los enlaces a WhatsApp, Instagram o Google Maps te llevan a servicios de terceros, que pueden usar sus propias cookies según sus políticas.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cómo desactivarlas</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador. Si bloqueas las técnicas, puede que alguna parte de la web no funcione correctamente.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cambios</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Si en el futuro añadimos cookies de análisis o publicidad, actualizaremos esta política y te pediremos el consentimiento antes de usarlas.</p>
+<!-- /wp:paragraph -->
+ACTIVAM_EOT
+		),
+	),
 );

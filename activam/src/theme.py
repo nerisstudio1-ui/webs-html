@@ -18,12 +18,13 @@ from urllib.parse import quote
 SRC = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC))
 import build as B  # noqa: E402
+import legal_textos as L  # noqa: E402
 
 ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -312,6 +313,11 @@ def fragments_php():
             assert "ACTIVAM_EOT" not in v
             out.append(f"\t\t'{k}' => <<<'ACTIVAM_EOT'\n{v}\nACTIVAM_EOT\n\t\t,\n")
         out.append("\t),\n")
+    out.append("\t'legal' => array(\n")
+    for slug, title, items in L.PAGES:
+        body = "".join(heading(x) if k == "h" else para(x) for k, x in items)
+        out.append(f"\t\tarray( 'slug' => '{slug}', 'title' => '{title}', 'content' => <<<'ACTIVAM_EOT'\n{body}ACTIVAM_EOT\n\t\t),\n")
+    out.append("\t),\n")
     out.append(");\n")
     return "".join(out)
 
@@ -380,6 +386,93 @@ add_action( 'wp_head', function () {
 	echo '<meta name="theme-color" content="#49252f">' . "\n";
 } );
 
+// Enlaces del pie a las páginas legales: siempre a la página real aunque cambie su dirección.
+add_filter( 'render_block_core/paragraph', function ( $html ) {
+	if ( false === strpos( $html, 'href="/aviso-legal/"' ) ) {
+		return $html;
+	}
+	foreach ( array( 'aviso-legal', 'privacidad', 'cookies' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && 'publish' === $page->post_status ) {
+			$html = str_replace( 'href="/' . $slug . '/"', 'href="' . esc_url( get_permalink( $page ) ) . '"', $html );
+		}
+	}
+	return $html;
+} );
+
+/*
+ * Puesta en marcha automática (una vez por versión del tema, al entrar en el escritorio):
+ * - Página en castellano y en catalán con su diseño (reutiliza la portada y la página "ca" existentes;
+ *   lo que tenían queda guardado en Revisiones).
+ * - La página en castellano como portada del sitio.
+ * - Páginas Aviso legal, Privacidad y Cookies si no existen.
+ */
+add_action( 'admin_init', function () {
+	$version = wp_get_theme()->get( 'Version' );
+	if ( get_option( 'activam_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	update_option( 'activam_setup', $version );
+	$registro = WP_Block_Patterns_Registry::get_instance();
+
+	foreach ( array( 'es', 'ca' ) as $idioma ) {
+		if ( activam_pagina_idioma( $idioma ) ) {
+			continue;
+		}
+		$patron = $registro->get_registered( 'activam/inicio-' . $idioma );
+		if ( ! $patron ) {
+			continue;
+		}
+		$destino = 0;
+		if ( 'es' === $idioma ) {
+			$portada = (int) get_option( 'page_on_front' );
+			if ( 'page' === get_option( 'show_on_front' ) && $portada && false === strpos( (string) get_post_field( 'post_content', $portada ), 'activam_cita' ) ) {
+				$destino = $portada;
+			}
+		} else {
+			$antigua = get_page_by_path( 'ca' );
+			if ( $antigua && false === strpos( $antigua->post_content, 'activam_cita' ) ) {
+				$destino = $antigua->ID;
+			}
+		}
+		if ( $destino ) {
+			wp_update_post( array( 'ID' => $destino, 'post_content' => $patron['content'], 'post_status' => 'publish', 'page_template' => '' ) );
+		} else {
+			wp_insert_post( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'es' === $idioma ? 'Inicio' : 'Inici',
+				'post_name'    => 'es' === $idioma ? 'inicio' : 'ca',
+				'post_content' => $patron['content'],
+			) );
+		}
+	}
+
+	$es = activam_pagina_idioma( 'es' );
+	if ( ! $es ) {
+		global $wpdb;
+		$es = (int) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE '%activam_cita idioma=\"es\"%' ORDER BY ID DESC LIMIT 1" );
+	}
+	if ( $es ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $es );
+	}
+
+	$piezas = require get_theme_file_path( 'inc/piezas.php' );
+	foreach ( $piezas['legal'] as $legal ) {
+		if ( ! get_page_by_path( $legal['slug'] ) ) {
+			wp_insert_post( array(
+				'post_type'     => 'page',
+				'post_status'   => 'publish',
+				'post_title'    => $legal['title'],
+				'post_name'     => $legal['slug'],
+				'post_content'  => $legal['content'],
+				'page_template' => 'legal',
+			) );
+		}
+	}
+} );
+
 // Idioma de la página actual: la página con slug "ca" (o "inici") es la versión en catalán.
 // Idioma de la página actual: es catalán la página que lleva el formulario en catalán
 // ([activam_cita idioma="ca"]), tenga el slug que tenga.
@@ -395,19 +488,24 @@ function activam_idioma() {
 
 // Dirección de cada versión: castellano = página de inicio; catalán = la página con el patrón en catalán.
 function activam_url_idioma( $idioma ) {
-	if ( 'ca' !== $idioma ) {
-		return home_url( '/' );
+	$id = activam_pagina_idioma( $idioma );
+	if ( ! $id || (int) get_option( 'page_on_front' ) === $id ) {
+		return 'ca' === $idioma && ! $id ? home_url( '/ca/' ) : home_url( '/' );
 	}
-	static $url = null;
-	if ( null === $url ) {
+	return get_permalink( $id );
+}
+
+// ID de la página publicada que lleva el patrón de ese idioma (la busca por el formulario [activam_cita idioma="..."]).
+function activam_pagina_idioma( $idioma ) {
+	static $ids = array();
+	if ( ! array_key_exists( $idioma, $ids ) ) {
 		global $wpdb;
-		$id  = $wpdb->get_var( $wpdb->prepare(
+		$ids[ $idioma ] = (int) $wpdb->get_var( $wpdb->prepare(
 			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID DESC LIMIT 1",
-			'%' . $wpdb->esc_like( 'activam_cita idioma="ca"' ) . '%'
+			'%' . $wpdb->esc_like( 'activam_cita idioma="' . $idioma . '"' ) . '%'
 		) );
-		$url = $id ? get_permalink( $id ) : home_url( '/ca/' );
 	}
-	return $url;
+	return $ids[ $idioma ];
 }
 
 // Los enlaces ES / CA de la cabecera apuntan siempre a la página correcta.
@@ -485,6 +583,23 @@ document.querySelectorAll('form.book').forEach(function (form) {
 CANVAS = """<!-- wp:post-content {"tagName":"main","layout":{"type":"default"}} /-->
 """
 
+LEGAL_TEMPLATE = """<!-- wp:group {"tagName":"header","className":"site-head","layout":{"type":"default"}} -->
+<header class="wp-block-group site-head"><!-- wp:group {"className":"wrap nav nav-legal","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap nav nav-legal"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"logo"} -->
+<figure class="wp-block-image size-full logo"><a href="/"><img src="/wp-content/themes/activam/assets/img/logotipo-burdeos.png" alt="Activa'M"/></a></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></header>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"main","className":"legal-page","layout":{"type":"default"}} -->
+<main class="wp-block-group legal-page"><!-- wp:group {"className":"wrap legal-wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap legal-wrap"><!-- wp:post-title {"level":1} /-->
+
+<!-- wp:post-content {"layout":{"type":"default"}} /--></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+"""
+
 README = """TEMA ACTIVA'M PARA WORDPRESS
 ============================
 
@@ -492,15 +607,18 @@ INSTALAR
 1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema.
 2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
 
-CREAR LAS PÁGINAS (una vez)
-Si ya existen las páginas de la web anterior (Inicio y la catalana), úsalas: no hace falta crear otras.
-3. Abre la página de inicio en castellano. Borra el bloque "HTML personalizado" antiguo.
-   Pulsa "+" > Patrones > Activa'M > "Activa'M · Página de inicio (castellano)". Guarda.
-4. Abre la página catalana (la antigua, con slug ca). Borra el bloque antiguo.
-   Inserta "Activa'M · Pàgina d'inici (català)". Guarda.
-   (Si creas páginas nuevas, da igual el slug: el tema encuentra solo la página catalana.)
-5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > la de castellano.
-6. Borra la caché (LiteSpeed Cache > Purgar todo).
+LO QUE HACE SOLO EL TEMA (la primera vez que entras al escritorio tras subirlo)
+- Pone el diseño en castellano en la portada y el catalán en la página "ca" (si ya tenían otro
+  contenido, queda guardado en Revisiones de esa página).
+- Deja la página en castellano como página de inicio (Ajustes > Lectura).
+- Crea las páginas Aviso legal, Política de privacidad y Política de cookies, enlazadas en el pie.
+  Son un borrador: completa la razón social y el NIF donde pone [ ... ].
+Después borra la caché (LiteSpeed Cache > Purgar todo).
+
+SI ALGO NO CUADRA
+- La portada debe ser la página con el diseño en castellano (Ajustes > Lectura).
+- Los botones ES / CA encuentran solos cada página, tenga el slug que tenga.
+- Los diseños están en el editor: "+" > Patrones > Activa'M.
 
 EDITAR
 - Textos: haz clic sobre cualquier texto en el editor de la página y escribe.
@@ -515,8 +633,7 @@ EDITAR
 - Menú de arriba: bloque "Navegación"; clic en cada enlace para cambiarlo.
 
 PÁGINAS LEGALES
-Los enlaces del pie apuntan a /aviso-legal/, /privacidad/ y /cookies/.
-Crea esas tres páginas con esos slugs cuando tengáis los textos.
+Se editan como cualquier página (Páginas > Aviso legal, etc.). Usan la plantilla "Página legal".
 """
 
 
@@ -559,7 +676,7 @@ def theme_json():
             "spacing": {"blockGap": "0px", "padding": {"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"}},
         },
         "templateParts": [],
-        "customTemplates": [],
+        "customTemplates": [{"name": "legal", "title": "Página legal", "postTypes": ["page"]}],
     }
 
 
@@ -587,6 +704,7 @@ def main():
     (THEME / "theme.json").write_text(json.dumps(theme_json(), ensure_ascii=False, indent="\t") + "\n")
     for name in ("index.html", "page.html", "front-page.html"):
         (THEME / "templates" / name).write_text(CANVAS)
+    (THEME / "templates" / "legal.html").write_text(LEGAL_TEMPLATE)
     for lang in B.LANGS:
         (THEME / "patterns" / f"inicio-{lang}.php").write_text(pattern_file(lang))
     (THEME / "assets" / "js" / "activam.js").write_text(JS)

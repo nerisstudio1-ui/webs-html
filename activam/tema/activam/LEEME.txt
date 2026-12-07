@@ -5,15 +5,18 @@ INSTALAR
 1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema.
 2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
 
-CREAR LAS PÁGINAS (una vez)
-Si ya existen las páginas de la web anterior (Inicio y la catalana), úsalas: no hace falta crear otras.
-3. Abre la página de inicio en castellano. Borra el bloque "HTML personalizado" antiguo.
-   Pulsa "+" > Patrones > Activa'M > "Activa'M · Página de inicio (castellano)". Guarda.
-4. Abre la página catalana (la antigua, con slug ca). Borra el bloque antiguo.
-   Inserta "Activa'M · Pàgina d'inici (català)". Guarda.
-   (Si creas páginas nuevas, da igual el slug: el tema encuentra solo la página catalana.)
-5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > la de castellano.
-6. Borra la caché (LiteSpeed Cache > Purgar todo).
+LO QUE HACE SOLO EL TEMA (la primera vez que entras al escritorio tras subirlo)
+- Pone el diseño en castellano en la portada y el catalán en la página "ca" (si ya tenían otro
+  contenido, queda guardado en Revisiones de esa página).
+- Deja la página en castellano como página de inicio (Ajustes > Lectura).
+- Crea las páginas Aviso legal, Política de privacidad y Política de cookies, enlazadas en el pie.
+  Son un borrador: completa la razón social y el NIF donde pone [ ... ].
+Después borra la caché (LiteSpeed Cache > Purgar todo).
+
+SI ALGO NO CUADRA
+- La portada debe ser la página con el diseño en castellano (Ajustes > Lectura).
+- Los botones ES / CA encuentran solos cada página, tenga el slug que tenga.
+- Los diseños están en el editor: "+" > Patrones > Activa'M.
 
 EDITAR
 - Textos: haz clic sobre cualquier texto en el editor de la página y escribe.
@@ -28,5 +31,4 @@ EDITAR
 - Menú de arriba: bloque "Navegación"; clic en cada enlace para cambiarlo.
 
 PÁGINAS LEGALES
-Los enlaces del pie apuntan a /aviso-legal/, /privacidad/ y /cookies/.
-Crea esas tres páginas con esos slugs cuando tengáis los textos.
+Se editan como cualquier página (Páginas > Aviso legal, etc.). Usan la plantilla "Página legal".

@@ -125,5 +125,13 @@
 		}
 	},
 	"templateParts": [],
-	"customTemplates": []
+	"customTemplates": [
+		{
+			"name": "legal",
+			"title": "Página legal",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
 }
