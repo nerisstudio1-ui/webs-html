@@ -1,0 +1,129 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"contentSize": "1160px",
+			"wideSize": "1400px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{
+					"slug": "granate",
+					"name": "Granate",
+					"color": "#49252f"
+				},
+				{
+					"slug": "beige",
+					"name": "Beige",
+					"color": "#e8d4bb"
+				},
+				{
+					"slug": "topo",
+					"name": "Topo",
+					"color": "#a59584"
+				},
+				{
+					"slug": "fondo",
+					"name": "Fondo",
+					"color": "#ece5da"
+				},
+				{
+					"slug": "fondo-2",
+					"name": "Fondo 2",
+					"color": "#e4dacb"
+				},
+				{
+					"slug": "tarjeta",
+					"name": "Tarjeta",
+					"color": "#fbf8f3"
+				},
+				{
+					"slug": "texto",
+					"name": "Texto",
+					"color": "#2b2326"
+				},
+				{
+					"slug": "texto-suave",
+					"name": "Texto suave",
+					"color": "#6c6058"
+				}
+			]
+		},
+		"typography": {
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "quicksand",
+					"name": "Quicksand",
+					"fontFamily": "\"Gotham Rounded\", \"Quicksand\", \"Varela Round\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Quicksand",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/quicksand-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Quicksand",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/quicksand-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Quicksand",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/quicksand-latin-600-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Quicksand",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/quicksand-latin-700-normal.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--fondo)",
+			"text": "var(--wp--preset--color--texto)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--quicksand)",
+			"fontSize": "15.5px",
+			"fontWeight": "500",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"blockGap": "0px",
+			"padding": {
+				"top": "0px",
+				"right": "0px",
+				"bottom": "0px",
+				"left": "0px"
+			}
+		}
+	},
+	"templateParts": [],
+	"customTemplates": []
+}

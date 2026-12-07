@@ -1,0 +1,32 @@
+TEMA ACTIVA'M PARA WORDPRESS
+============================
+
+INSTALAR
+1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema.
+2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
+
+CREAR LAS PÁGINAS (una vez)
+3. Páginas > Añadir nueva. Título: Inicio.
+   Al crearla, WordPress ofrece diseños: elige "Activa'M · Página de inicio (castellano)".
+   (Si no aparece la ventana: en el editor, pulsa "+" > Patrones > Activa'M.)
+   Publica.
+4. Páginas > Añadir nueva. Título: Inici. En "Enlace permanente" pon el slug: ca
+   Elige "Activa'M · Pàgina d'inici (català)". Publica.
+5. Ajustes > Lectura > "Tu página de inicio muestra": Una página estática > Inicio.
+6. Borra la caché (LiteSpeed Cache > Purgar todo).
+
+EDITAR
+- Textos: haz clic sobre cualquier texto en el editor de la página y escribe.
+- Fotos: haz clic en la foto > "Reemplazar" > sube otra desde la Biblioteca de medios.
+- Foto grande de arriba: es un bloque "Portada"; selecciónalo y usa "Reemplazar".
+- Botones: clic en el botón para cambiar texto y enlace; en la barra lateral, "Estilos" cambia el color.
+- Preguntas frecuentes y servicios: son desplegables; se pueden añadir, borrar o reordenar.
+- Vídeo del centro: de momento es una foto con el título "Conoce el centro". Cuando tengáis el vídeo,
+  añade un bloque "Vídeo" justo encima, súbelo, ponle la clase adicional video-frame (Avanzado) y borra la foto.
+- Formulario de cita e Instagram: son bloques "Código corto" ([activam_cita] y [activam_instagram]).
+  El formulario se mueve o se borra como cualquier bloque. Si cambiáis de feed en Behold, cambiad feed="...".
+- Menú de arriba: bloque "Navegación"; clic en cada enlace para cambiarlo.
+
+PÁGINAS LEGALES
+Los enlaces del pie apuntan a /aviso-legal/, /privacidad/ y /cookies/.
+Crea esas tres páginas con esos slugs cuando tengáis los textos.
