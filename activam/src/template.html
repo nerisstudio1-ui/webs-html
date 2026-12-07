@@ -179,6 +179,7 @@
   .reviews { padding: 0 0 110px; }
   .reviews .kicker { display: inline-flex; align-items: center; gap: 8px; }
   .reviews .kicker svg { width: 16px; height: 16px; }
+  .reviews[hidden] { display: none !important; }
   .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .rev-grid:empty { display: none; }
   .rev-widget { min-height: 120px; }
@@ -426,7 +427,7 @@
     <div class="insta-full">{{insta_block}}</div>
   </section>
 
-  <section class="reviews" id="{{id_reviews}}">
+  <section class="reviews" id="{{id_reviews}}"{{reviews_hidden}}>
     <div class="wrap">
       <div class="split-head">
         <div><span class="kicker">{{google_icon}} Google</span><h2>{{rev_h2_em}}</h2></div>

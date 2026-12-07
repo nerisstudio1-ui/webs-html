@@ -488,8 +488,9 @@ INSTAGRAM_WIDGET = ('<div class="insta-widget" id="instagram-feed">'
                     '</div>')
 # Reseñas de Google (p. ej. Trustindex o Elfsight): se actualizan solas desde la ficha de Google.
 # Widget de Trustindex creado por el centro (id 622e01b8539712228146eef62ce). Versión HTML: funciona sin el plugin.
-GOOGLE_REVIEWS_WIDGET = ('<div class="rev-widget"><script defer async '
-                         'src="https://cdn.trustindex.io/loader.js?622e01b8539712228146eef62ce"></script></div>')
+# El periodo de prueba de Trustindex caducó (muestra un aviso rojo), así que no se usa.
+# Las reseñas se escriben a mano en REVIEWS (nombre, estrellas, texto copiados de Google).
+GOOGLE_REVIEWS_WIDGET = ""
 
 ALT_SVC = {
     "es": dict(alt_svc_pt="Entrenador de Activa'M guiando a una clienta en la sala de entrenamiento",
@@ -588,6 +589,7 @@ def render(lang, t, template):
         f'<blockquote>{html.escape(r["text"])}</blockquote>'
         f'<footer><span class="avatar">{html.escape(r["name"][0])}</span><span><strong>{html.escape(r["name"])}</strong>Google</span></footer></article>'
         for r in REVIEWS)
+    v["reviews_hidden"] = "" if (GOOGLE_REVIEWS_WIDGET or REVIEWS) else " hidden"
     v["reviews_block"] = GOOGLE_REVIEWS_WIDGET or f'<div class="rev-grid">{v["reviews_html"]}</div>'
     v["feats"] = "".join(f"<li><div><strong>{h}</strong><p>{p}</p></div></li>" for h, p in t["feats"])
     v["fw_rows"] = "".join(f"<li><div><strong>{h}</strong><p>{p}</p></div></li>" for h, p in t["fw_cards"])
