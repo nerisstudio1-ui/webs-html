@@ -2,10 +2,15 @@
 """Arma dist/medios-wordpress.zip: todo lo que el widget pide a la biblioteca
 de medios de WordPress, plano y con el nombre exacto que espera.
 
-    python3 build/medios.py
+    python3 build/medios.py            # todo
+    python3 build/medios.py 2026/12    # solo lo que va en esa carpeta
 
 Hay que haber corrido antes build/empaquetar.py, porque la lista sale de leer
 el widget ya generado: así el zip nunca se desalinea del HTML.
+
+El zip entero son decenas de megas y WordPress no reemplaza lo que ya está
+subido: vuelve a subirlo con un «-1» detrás. Por eso, cuando solo hay cosas
+nuevas, se pasa la carpeta de este mes y sale un zip con eso y nada más.
 """
 import collections
 import io
@@ -19,7 +24,7 @@ WIDGET = os.path.join(RAIZ, 'dist', 'cristina-falcon-widget.html')
 DESTINO = os.path.join(RAIZ, 'dist', 'medios-wordpress.zip')
 
 
-def main():
+def main(carpeta=None):
     if not os.path.exists(WIDGET):
         sys.exit('Falta %s. Corre antes build/empaquetar.py.' % WIDGET)
 
@@ -31,6 +36,10 @@ def main():
     bases = sorted(set(re.findall(r'https?://[^"\']+?/wp-content/uploads/\d{4}/\d{2}/', html)))
     if not bases:
         sys.exit('No encuentro ninguna carpeta de medios en el widget.')
+    if carpeta:
+        bases = [b for b in bases if b.endswith('/%s/' % carpeta.strip('/'))]
+        if not bases:
+            sys.exit('Ningún medio del widget vive en /uploads/%s/.' % carpeta)
     nombres = sorted(set(
         n for b in bases for n in re.findall(re.escape(b) + r'([A-Za-z0-9._-]+)', html)))
 
@@ -58,4 +67,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

@@ -50,6 +50,15 @@ BLOQUES = [
         ('32', '32-cartel-jamais-seul.jpg'),
     ]),
     ('infantil', [
+        # El lanzamiento de «Sultán Khan» abre el bloque: es el libro que
+        # está presentando ahora, y la web sale para acompañarlo.
+        ('37', '37-sultan-khan-presentacion.jpg'),
+        ('38', '38-sultan-khan-con-lector.jpg'),
+        ('39', '39-sultan-khan-mesa.jpg'),
+        ('40', '40-sultan-khan-firma.jpg'),
+        ('41', '41-sultan-khan-dedicatoria.jpg'),
+        ('42', '42-sultan-khan-cola.jpg'),
+        ('43', '43-sultan-khan-lectores.jpg'),
         # La presentación de «De aventuras por Cuenca» con los niños estaba
         # en poesía, y es un libro infantil.
         ('22', '22-presentacion-cuenca.jpg'),

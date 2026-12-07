@@ -25,3 +25,13 @@
 35-haciendo-papel-2.jpg      = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/35-haciendo-papel-2.jpg
 36-con-su-perra.jpg          = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/36-con-su-perra.jpg
 cristina-falcon-dossier.pdf  = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/cristina-falcon-dossier.pdf
+
+# --- subidos en diciembre de 2026 -----------------------------------------
+# Las fotos del lanzamiento de «Sultán Khan» en Cuenca.
+37-sultan-khan-presentacion.jpg = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/37-sultan-khan-presentacion.jpg
+38-sultan-khan-con-lector.jpg   = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/38-sultan-khan-con-lector.jpg
+39-sultan-khan-mesa.jpg         = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/39-sultan-khan-mesa.jpg
+40-sultan-khan-firma.jpg        = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/40-sultan-khan-firma.jpg
+41-sultan-khan-dedicatoria.jpg  = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/41-sultan-khan-dedicatoria.jpg
+42-sultan-khan-cola.jpg         = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/42-sultan-khan-cola.jpg
+43-sultan-khan-lectores.jpg     = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/43-sultan-khan-lectores.jpg
