@@ -1451,6 +1451,10 @@
 #cfm-web .reveal { opacity: 1; translate: none; }
 }
 
+/* El enlace al retrato que le ha dedicado Escuela de Ateneas, debajo de la
+   biografía: una línea y nada más, que es lo que pidió. */
+#cfm-web .sobre__mas { margin-top: 1.75rem; font-size: var(--step--1); }
+
 
 /* ----------------------------------------------------------------------
    Ajustes para vivir dentro de una página de WordPress
@@ -1575,14 +1579,11 @@
     <div class="sobre__grid">
 
       <div class="sobre__media reveal">
-        <!-- TODO: foto vertical de Cristina (4:5) -->
-        <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/sobre-mi.jpg" width="1100" height="1467" loading="lazy"
+        <!-- Provisional, a petición suya: fuera el collage y la polaroid de
+             la luna hasta que pueda hacerse la foto que quiere. Vuelve a
+             entrar aquí, con el mismo 4:5, en cuanto la mande. -->
+        <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/retrato-provisional.jpg" width="514" height="643" loading="lazy"
              data-i18n-attr="alt:sobre.foto" alt="Cristina Falcón Maldonado">
-        <figure class="polaroid">
-          <!-- TODO: foto cuadrada secundaria -->
-          <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/polaroid.jpg" width="473" height="697" loading="lazy"
-               data-i18n-attr="alt:sobre.foto2" alt="Cristina durante una presentación">
-        </figure>
       </div>
 
       <div class="sobre__body reveal" style="--delay:120ms">
@@ -1592,6 +1593,10 @@
           <p data-i18n="sobre.p3">—</p>
           <p data-i18n="sobre.p4">—</p>
         </div>
+        <p class="sobre__mas">
+          <a class="link-underline" href="https://www.escueladeateneas.com/2026/10/cristina-falcon-maldonado-la-poeta.html"
+             target="_blank" rel="noopener" data-i18n="sobre.ateneas">—</a>
+        </p>
       </div>
 
     </div>
@@ -1633,8 +1638,7 @@
 
     <!-- Novedad destacada -->
     <article class="novedad reveal">
-      <!-- TODO: portada del libro de noviembre -->
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgOTAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjkwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJOb3ZlZGFkIj4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0iIzJFNUE0QiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3RjNFQSIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9Ii41Ij4KICAgIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjU3NiIgaGVpZ2h0PSI4NzYiLz4KICA8L2c+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiNGN0YzRUEiIG9wYWNpdHk9Ii44NSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Ob3ZlZGFkPC90ZXh0PgogIDx0ZXh0IHg9IjUwJSIgeT0iNTE2LjY2NjY2NjY2NjY2NjYiIGZpbGw9IiNGN0YzRUEiIG9wYWNpdHk9Ii41IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNyIgbGV0dGVyLXNwYWNpbmc9IjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPjYwMCDDlyA5MDA8L3RleHQ+Cjwvc3ZnPg==" width="600" height="900" loading="lazy"
+      <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/sultan-khan.jpg" width="800" height="1200" loading="lazy"
            data-i18n-attr="alt:obra.novedad.cover" alt="Portada del nuevo libro">
       <div>
         <p class="kicker" data-i18n="obra.novedad.kicker">Novedad · Noviembre 2026</p>
@@ -2637,7 +2641,7 @@ window.I18N = {
     "verso.1.texto": "La vida era más que lo que nos dijeron",
     "sobre.p4": "Ha realizado talleres de poesía creativa y creación literaria en bibliotecas, en ámbitos educativos y en universidades latinoamericanas y europeas.",
     "sobre.foto": "Cristina Falcón Maldonado",
-    "sobre.foto2": "Cristina en una presentación",
+    "sobre.ateneas": "Su vida y su obra en Escuela de Ateneas",
 
     /* Trayectoria */
 
@@ -2888,7 +2892,7 @@ window.I18N = {
     "verso.1.texto": "Life was more than what they told us",
     "sobre.p4": "She has run creative poetry and creative writing workshops in libraries, in schools and at universities across Latin America and Europe.",
     "sobre.foto": "Cristina Falcón Maldonado",
-    "sobre.foto2": "Cristina at a book presentation",
+    "sobre.ateneas": "Her life and work at Escuela de Ateneas",
 
 
     "obra.kicker": "Published work",

@@ -1405,3 +1405,7 @@ body.nav-open .burger span::after  { translate: 0 0; rotate: -45deg; }
   body { background: #fff; }
   .reveal { opacity: 1; translate: none; }
 }
+
+/* El enlace al retrato que le ha dedicado Escuela de Ateneas, debajo de la
+   biografía: una línea y nada más, que es lo que pidió. */
+.sobre__mas { margin-top: 1.75rem; font-size: var(--step--1); }

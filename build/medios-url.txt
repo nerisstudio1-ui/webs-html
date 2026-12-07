@@ -35,3 +35,6 @@ cristina-falcon-dossier.pdf  = https://deepskyblue-salmon-196955.hostingersite.c
 41-sultan-khan-dedicatoria.jpg  = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/41-sultan-khan-dedicatoria.jpg
 42-sultan-khan-cola.jpg         = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/42-sultan-khan-cola.jpg
 43-sultan-khan-lectores.jpg     = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/43-sultan-khan-lectores.jpg
+# La portada de «Sultán Khan» y el retrato provisional, de la misma tanda.
+sultan-khan.jpg                 = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/sultan-khan.jpg
+retrato-provisional.jpg         = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/retrato-provisional.jpg

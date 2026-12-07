@@ -46,7 +46,7 @@ window.I18N = {
     "verso.1.texto": "La vida era más que lo que nos dijeron",
     "sobre.p4": "Ha realizado talleres de poesía creativa y creación literaria en bibliotecas, en ámbitos educativos y en universidades latinoamericanas y europeas.",
     "sobre.foto": "Cristina Falcón Maldonado",
-    "sobre.foto2": "Cristina en una presentación",
+    "sobre.ateneas": "Su vida y su obra en Escuela de Ateneas",
 
     /* Trayectoria */
 
@@ -297,7 +297,7 @@ window.I18N = {
     "verso.1.texto": "Life was more than what they told us",
     "sobre.p4": "She has run creative poetry and creative writing workshops in libraries, in schools and at universities across Latin America and Europe.",
     "sobre.foto": "Cristina Falcón Maldonado",
-    "sobre.foto2": "Cristina at a book presentation",
+    "sobre.ateneas": "Her life and work at Escuela de Ateneas",
 
 
     "obra.kicker": "Published work",
