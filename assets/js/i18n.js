@@ -67,7 +67,6 @@ window.I18N = {
 
     "obra.novedad.kicker": "Novedad · LIJ · A fin de cuentos · Noviembre 2026",
     "obra.novedad.titulo": "Sultán Khan, el tigre blanco del ajedrez",
-    "obra.novedad.cta": "Más información",
     "obra.novedad.cta2": "Leer un fragmento",
     "obra.novedad.cover": "Portada del nuevo libro",
     "obra.badge.novedad": "Novedad",
@@ -316,7 +315,6 @@ window.I18N = {
 
     "obra.novedad.kicker": "New · Children's · A fin de cuentos · November 2026",
     "obra.novedad.titulo": "Sultán Khan, el tigre blanco del ajedrez",
-    "obra.novedad.cta": "More information",
     "obra.novedad.cta2": "Read an excerpt",
     "obra.novedad.cover": "Cover of the new book",
     "obra.badge.novedad": "New",

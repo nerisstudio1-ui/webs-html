@@ -1409,3 +1409,12 @@ body.nav-open .burger span::after  { translate: 0 0; rotate: -45deg; }
 /* El enlace al retrato que le ha dedicado Escuela de Ateneas, debajo de la
    biografía: una línea y nada más, que es lo que pidió. */
 .sobre__mas { margin-top: 1.75rem; font-size: var(--step--1); }
+
+/* El retrato provisional va pequeño, en su recuadro y con aire alrededor.
+   A columna entera, en el móvil, ocupaba casi toda la primera pantalla: una
+   cara enorme para una foto que es un apaño hasta que llegue la buena.
+   Cuando llegue, se quitan estas dos clases del HTML y vuelve a su sitio. */
+.sobre__media--chica { width: clamp(7rem, 30vw, 11rem); }
+@media (min-width: 62rem) {
+  .sobre__grid--retrato-chico { grid-template-columns: auto 1fr; }
+}
