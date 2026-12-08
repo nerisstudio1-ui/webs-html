@@ -143,6 +143,62 @@ def url_de(nombre):
     return UBICACIONES.get(nombre, BASE + nombre)
 
 
+def carpetas_de_medios():
+    """Todas las carpetas de la biblioteca que se usan, sin repetir."""
+    bases = [BASE]
+    for url in UBICACIONES.values():
+        b = url.rsplit("/", 1)[0] + "/"
+        if b not in bases:
+            bases.append(b)
+    return bases
+
+
+# El guion de rescate va arriba del todo del widget, antes de que el
+# navegador encuentre la primera <img>: así el detector está puesto cuando
+# empiezan a fallar.
+RESCATE = """
+/* WordPress guarda cada subida en una carpeta por año y mes, segun el dia
+   en que se sube. El HTML lleva anotada la carpeta de cada archivo, pero si
+   una subida acaba en otra distinta —porque se hizo otro mes, o se repitio—
+   la imagen da 404 y en la pagina queda un hueco con el texto alternativo.
+
+   Esto lo recoge: cuando una imagen falla, se vuelve a pedir el mismo
+   nombre en las demas carpetas conocidas, una detras de otra. Si no esta en
+   ninguna se deja como estaba y no se insiste mas. */
+(function () {
+  var CARPETAS = %(carpetas)s;
+
+  function reintentar(img) {
+    var src = img.getAttribute('src') || '';
+    var nombre = src.split('?')[0].split('/').pop();
+    if (!nombre) return;
+    var i = +(img.getAttribute('data-carpeta') || 0);
+    while (i < CARPETAS.length && CARPETAS[i] + nombre === src) i++;
+    if (i >= CARPETAS.length) return;
+    img.setAttribute('data-carpeta', i + 1);
+    img.src = CARPETAS[i] + nombre;
+  }
+
+  document.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === 'IMG') reintentar(t);
+  }, true);
+
+  /* Por si alguna se cayo antes de llegar aqui, o mas tarde al entrar en
+     pantalla: una imagen terminada y sin pixeles es una imagen rota. */
+  function barrido() {
+    var todas = document.querySelectorAll('img');
+    for (var k = 0; k < todas.length; k++) {
+      var im = todas[k];
+      if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) reintentar(im);
+    }
+  }
+  if (document.readyState === 'complete') barrido();
+  else window.addEventListener('load', barrido);
+})();
+"""
+
+
 def medios(texto, empotrar_imagenes):
     """Cambia las rutas de assets/img y assets/video.
 
@@ -200,6 +256,8 @@ def construir(widget, destino):
     cuerpo = medios(cuerpo, empotrar_imagenes=not widget)
     css = medios(css, empotrar_imagenes=not widget)
 
+    rescate = RESCATE % {"carpetas": repr(carpetas_de_medios()).replace("'", '"')}
+
     if widget:
         # Dentro de una página de WordPress hay que renunciar a un par de
         # cosas que sí valen cuando la web ocupa la pantalla entera.
@@ -246,7 +304,9 @@ def construir(widget, destino):
             "     Los estilos van encerrados bajo #cfm-web: no tocan el tema.\n"
             f"     Imágenes y vídeos se sirven desde: {BASE}\n"
             "     ========================================================== -->\n"
-            f'<div id="{ENVOLTORIO}">\n<style>\n{css}\n</style>\n{cuerpo}\n'
+            f'<div id="{ENVOLTORIO}">\n'
+            f"<script>\n{rescate}\n</script>\n"
+            f"<style>\n{css}\n</style>\n{cuerpo}\n"
             f"<script>\n{js}\n</script>\n</div>\n"
         )
     else:

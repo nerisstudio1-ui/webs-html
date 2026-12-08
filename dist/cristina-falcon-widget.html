@@ -4,6 +4,49 @@
      Imágenes y vídeos se sirven desde: https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/
      ========================================================== -->
 <div id="cfm-web">
+<script>
+
+/* WordPress guarda cada subida en una carpeta por año y mes, segun el dia
+   en que se sube. El HTML lleva anotada la carpeta de cada archivo, pero si
+   una subida acaba en otra distinta —porque se hizo otro mes, o se repitio—
+   la imagen da 404 y en la pagina queda un hueco con el texto alternativo.
+
+   Esto lo recoge: cuando una imagen falla, se vuelve a pedir el mismo
+   nombre en las demas carpetas conocidas, una detras de otra. Si no esta en
+   ninguna se deja como estaba y no se insiste mas. */
+(function () {
+  var CARPETAS = ["https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/", "https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/", "https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/"];
+
+  function reintentar(img) {
+    var src = img.getAttribute('src') || '';
+    var nombre = src.split('?')[0].split('/').pop();
+    if (!nombre) return;
+    var i = +(img.getAttribute('data-carpeta') || 0);
+    while (i < CARPETAS.length && CARPETAS[i] + nombre === src) i++;
+    if (i >= CARPETAS.length) return;
+    img.setAttribute('data-carpeta', i + 1);
+    img.src = CARPETAS[i] + nombre;
+  }
+
+  document.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === 'IMG') reintentar(t);
+  }, true);
+
+  /* Por si alguna se cayo antes de llegar aqui, o mas tarde al entrar en
+     pantalla: una imagen terminada y sin pixeles es una imagen rota. */
+  function barrido() {
+    var todas = document.querySelectorAll('img');
+    for (var k = 0; k < todas.length; k++) {
+      var im = todas[k];
+      if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) reintentar(im);
+    }
+  }
+  if (document.readyState === 'complete') barrido();
+  else window.addEventListener('load', barrido);
+})();
+
+</script>
 <style>
 
 
