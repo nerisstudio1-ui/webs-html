@@ -111,8 +111,16 @@
   window.addEventListener("scroll", alScroll, { passive: true });
   alScroll();
 
+  /* De dónde cuelga todo. En la web suelta es el <body>; dentro de
+     WordPress es el <div id="cfm-web">, porque empaquetar.py encierra ahí
+     todas las reglas de estilo y convierte «body.nav-open» en
+     «#cfm-web.nav-open». Puesta la clase en el <body>, dentro de WordPress
+     no la ve ninguna regla: se pulsaba el menú y no pasaba nada. */
+  var RAIZ = document.getElementById("cfm-web") || document.body;
+
   function cerrarMenu() {
-    document.body.classList.remove("nav-open");
+    RAIZ.classList.remove("nav-open");
+    document.body.style.overflow = "";
     if (burger) {
       burger.setAttribute("aria-expanded", "false");
       burger.setAttribute("aria-label", (I18N[idiomaActual] || {})["nav.abrir"] || "Abrir menú");
@@ -121,7 +129,11 @@
 
   if (burger) {
     burger.addEventListener("click", function () {
-      var abierto = document.body.classList.toggle("nav-open");
+      var abierto = RAIZ.classList.toggle("nav-open");
+      /* El «overflow: hidden» del CSS cuelga del contenedor, y un div no
+         es quien manda sobre el desplazamiento de la página: se bloquea
+         aquí, igual que hace la lupa de la galería. */
+      document.body.style.overflow = abierto ? "hidden" : "";
       burger.setAttribute("aria-expanded", String(abierto));
       var dic = I18N[idiomaActual] || {};
       burger.setAttribute("aria-label", abierto ? (dic["nav.cerrar"] || "Cerrar menú") : (dic["nav.abrir"] || "Abrir menú"));
@@ -243,7 +255,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (lb && lb.classList.contains("is-open")) cerrarLB();
-      if (document.body.classList.contains("nav-open")) cerrarMenu();
+      if (RAIZ.classList.contains("nav-open")) cerrarMenu();
     }
     if (lb && lb.classList.contains("is-open")) {
       if (e.key === "ArrowLeft")  abrirLB(indice - 1);

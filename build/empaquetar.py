@@ -276,10 +276,14 @@ def construir(widget, destino):
    una cabecera del tema y debajo un pie. */
 #%(w)s .hero { min-height: 82vh; padding-top: clamp(2rem, 5vw, 4rem); }
 
-/* El menú de móvil se abría a pantalla completa contando con que la web
-   era la página entera. */
+/* El menú de móvil. Estuvo un tiempo en «absolute», pensando en no tapar
+   la cabecera del tema, pero dentro de WordPress la cabecera de la web
+   deja de estar posicionada y un «absolute» sin ancestro posicionado se va
+   al origen del documento: con la página desplazada, el panel se abría
+   fuera de la pantalla. Fijo a la ventana y por encima del tema, que es lo
+   que se espera de un menú de móvil. */
 @media (max-width: 62rem) {
-  #%(w)s .nav { position: absolute; }
+  #%(w)s .nav { position: fixed; z-index: 2000; }
 }
 
 /* A todo lo ancho, aunque el tema meta el contenido en un contenedor

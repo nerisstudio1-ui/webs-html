@@ -470,6 +470,11 @@
 #cfm-web .lang__sep { color: var(--line); }
 #cfm-web .burger {
   display: none;
+  /* El panel del menú va posicionado y el botón no, así que al abrirse le
+     pasaba por encima y el aspa de cerrar no se podía pulsar: solo se salía
+     navegando a una sección. Posicionado y por encima del panel. */
+  position: relative;
+  z-index: 2001;
   width: 2.75rem; height: 2.75rem;
   align-items: center;
   justify-content: center;
@@ -1521,10 +1526,14 @@
    una cabecera del tema y debajo un pie. */
 #cfm-web .hero { min-height: 82vh; padding-top: clamp(2rem, 5vw, 4rem); }
 
-/* El menú de móvil se abría a pantalla completa contando con que la web
-   era la página entera. */
+/* El menú de móvil. Estuvo un tiempo en «absolute», pensando en no tapar
+   la cabecera del tema, pero dentro de WordPress la cabecera de la web
+   deja de estar posicionada y un «absolute» sin ancestro posicionado se va
+   al origen del documento: con la página desplazada, el panel se abría
+   fuera de la pantalla. Fijo a la ventana y por encima del tema, que es lo
+   que se espera de un menú de móvil. */
 @media (max-width: 62rem) {
-  #cfm-web .nav { position: absolute; }
+  #cfm-web .nav { position: fixed; z-index: 2000; }
 }
 
 /* A todo lo ancho, aunque el tema meta el contenido en un contenedor
@@ -2115,11 +2124,6 @@
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
-            <img width="1400" height="1050" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/27-camino-andes.jpg" data-i18n-attr="alt:galeria.27">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
             <img width="1000" height="563" loading="lazy" alt=""
                  src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/28-valle.jpg" data-i18n-attr="alt:galeria.28">
           </button>
@@ -2145,13 +2149,13 @@
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
-            <img width="922" height="615" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/02-casa-america.jpg" data-i18n-attr="alt:galeria.02">
+            <img width="1280" height="853" loading="lazy" alt=""
+                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/29-mesa-casa-america.jpg" data-i18n-attr="alt:galeria.29">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
-            <img width="615" height="922" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/03-recital.jpg" data-i18n-attr="alt:galeria.03">
+            <img width="853" height="1280" loading="lazy" alt=""
+                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/31-lectura-escenario.jpg" data-i18n-attr="alt:galeria.31">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
@@ -2167,21 +2171,6 @@
                   aria-label="Ampliar imagen">
             <img width="1400" height="931" loading="lazy" alt=""
                  src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/21-libreria-amigos.jpg" data-i18n-attr="alt:galeria.21">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="1280" height="853" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/29-mesa-casa-america.jpg" data-i18n-attr="alt:galeria.29">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="1051" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/30-presentacion-cuenca-2.jpg" data-i18n-attr="alt:galeria.30">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="853" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/31-lectura-escenario.jpg" data-i18n-attr="alt:galeria.31">
           </button>
         </div>
       </section>
@@ -2270,18 +2259,13 @@
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
-            <img width="900" height="1200" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/04-bolonia.jpg" data-i18n-attr="alt:galeria.04">
+            <img width="1050" height="1400" loading="lazy" alt=""
+                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/33-stand-kalandraka.jpg" data-i18n-attr="alt:galeria.33">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
                  src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/16-feria-bolonia.jpg" data-i18n-attr="alt:galeria.16">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/33-stand-kalandraka.jpg" data-i18n-attr="alt:galeria.33">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
@@ -2295,23 +2279,18 @@
         <div class="galeria__grid">
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
-            <img width="901" height="1200" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/10-cuenca.jpg" data-i18n-attr="alt:galeria.10">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="675" height="1200" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/06-haciendo-papel.jpg" data-i18n-attr="alt:galeria.06">
-          </button>
-          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
-                  aria-label="Ampliar imagen">
-            <img width="473" height="697" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/09-luna.jpg" data-i18n-attr="alt:galeria.09">
+            <img width="1051" height="1400" loading="lazy" alt=""
+                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/30-presentacion-cuenca-2.jpg" data-i18n-attr="alt:galeria.30">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="788" height="1400" loading="lazy" alt=""
                  src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/35-haciendo-papel-2.jpg" data-i18n-attr="alt:galeria.35">
+          </button>
+          <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
+                  aria-label="Ampliar imagen">
+            <img width="473" height="697" loading="lazy" alt=""
+                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/09-luna.jpg" data-i18n-attr="alt:galeria.09">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
@@ -2759,15 +2738,10 @@ window.I18N = {
     "galeria.13": "Manos y un poema",
     "galeria.14": "Con su editora de Candaya y el cuadro de la portada de Ítaca es nunca",
     "galeria.01": "Cristina firmando ejemplares en una presentación",
-    "galeria.02": "Sus libros en una mesa de Casa de América",
-    "galeria.03": "Recital de poesía sobre el escenario",
-    "galeria.04": "Stand de Kalandraka en la Feria del Libro Infantil de Bolonia",
     "galeria.05": "Cartel del 17.º Festival Mundial de Poesía de Venezuela, en Trujillo",
-    "galeria.06": "Taller de fabricación de papel",
     "galeria.07": "En el páramo de los Andes venezolanos",
     "galeria.08": "Ítaca es nunca en una librería",
     "galeria.09": "Entre los árboles, asomada a una luna de metal",
-    "galeria.10": "Presentación en Cuenca junto a su editor",
     "galeria.raices": "Raíces",
     "galeria.poesia": "Poesía",
     "galeria.escena": "En escena",
@@ -2785,7 +2759,6 @@ window.I18N = {
     "galeria.24": "Lectura de poesía en Barcelona",
     "galeria.25": "Ante el cartel de Memoria errante en el Auditori de Montcada",
     "galeria.26": "Programa del montaje de Memoria errante por Dèria Teatre",
-    "galeria.27": "En un camino de los Andes venezolanos",
     "galeria.28": "El valle andino que rodea Trujillo",
     "galeria.29": "Sus libros en la mesa de Casa de América",
     "galeria.30": "Presentación en Cuenca, ante la verja de la Fundación Antonio Pérez",
@@ -3004,15 +2977,10 @@ window.I18N = {
     "galeria.13": "Hands and a poem",
     "galeria.14": "With her editor at Candaya and the painting used on the cover of Ítaca es nunca",
     "galeria.01": "Cristina signing copies at a book presentation",
-    "galeria.02": "Her books on display at Casa de América",
-    "galeria.03": "A poetry reading on stage",
-    "galeria.04": "The Kalandraka stand at the Bologna Children's Book Fair",
     "galeria.05": "Poster for the 17th World Poetry Festival of Venezuela, in Trujillo",
-    "galeria.06": "A papermaking workshop",
     "galeria.07": "On the páramo of the Venezuelan Andes",
     "galeria.08": "Ítaca es nunca in a bookshop",
     "galeria.09": "Among the trees, framed by a metal moon",
-    "galeria.10": "A presentation in Cuenca alongside her publisher",
     "galeria.raices": "Roots",
     "galeria.poesia": "Poetry",
     "galeria.escena": "On stage",
@@ -3030,7 +2998,6 @@ window.I18N = {
     "galeria.24": "A poetry reading in Barcelona",
     "galeria.25": "In front of the Memoria errante poster at the Auditori in Montcada",
     "galeria.26": "Programme for Dèria Teatre's staging of Memoria errante",
-    "galeria.27": "On a road in the Venezuelan Andes",
     "galeria.28": "The Andean valley around Trujillo",
     "galeria.29": "Her books on the table at Casa de América",
     "galeria.30": "A presentation in Cuenca, by the railings of the Fundación Antonio Pérez",
@@ -3263,8 +3230,16 @@ window.I18N = {
   window.addEventListener("scroll", alScroll, { passive: true });
   alScroll();
 
+  /* De dónde cuelga todo. En la web suelta es el <body>; dentro de
+     WordPress es el <div id="cfm-web">, porque empaquetar.py encierra ahí
+     todas las reglas de estilo y convierte «body.nav-open» en
+     «#cfm-web.nav-open». Puesta la clase en el <body>, dentro de WordPress
+     no la ve ninguna regla: se pulsaba el menú y no pasaba nada. */
+  var RAIZ = document.getElementById("cfm-web") || document.body;
+
   function cerrarMenu() {
-    document.body.classList.remove("nav-open");
+    RAIZ.classList.remove("nav-open");
+    document.body.style.overflow = "";
     if (burger) {
       burger.setAttribute("aria-expanded", "false");
       burger.setAttribute("aria-label", (I18N[idiomaActual] || {})["nav.abrir"] || "Abrir menú");
@@ -3273,7 +3248,11 @@ window.I18N = {
 
   if (burger) {
     burger.addEventListener("click", function () {
-      var abierto = document.body.classList.toggle("nav-open");
+      var abierto = RAIZ.classList.toggle("nav-open");
+      /* El «overflow: hidden» del CSS cuelga del contenedor, y un div no
+         es quien manda sobre el desplazamiento de la página: se bloquea
+         aquí, igual que hace la lupa de la galería. */
+      document.body.style.overflow = abierto ? "hidden" : "";
       burger.setAttribute("aria-expanded", String(abierto));
       var dic = I18N[idiomaActual] || {};
       burger.setAttribute("aria-label", abierto ? (dic["nav.cerrar"] || "Cerrar menú") : (dic["nav.abrir"] || "Abrir menú"));
@@ -3395,7 +3374,7 @@ window.I18N = {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (lb && lb.classList.contains("is-open")) cerrarLB();
-      if (document.body.classList.contains("nav-open")) cerrarMenu();
+      if (RAIZ.classList.contains("nav-open")) cerrarMenu();
     }
     if (lb && lb.classList.contains("is-open")) {
       if (e.key === "ArrowLeft")  abrirLB(indice - 1);

@@ -14,7 +14,6 @@
 # campo «URL del archivo».
 
 # --- subidos en octubre de 2026 -------------------------------------------
-27-camino-andes.jpg          = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/27-camino-andes.jpg
 28-valle.jpg                 = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/28-valle.jpg
 29-mesa-casa-america.jpg     = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/29-mesa-casa-america.jpg
 30-presentacion-cuenca-2.jpg = https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/30-presentacion-cuenca-2.jpg

@@ -22,27 +22,27 @@ GALERIA = os.path.join(RAIZ, 'assets', 'img', 'galeria')
 
 # (clave, archivo) por bloque. El orden es el que se ve.
 BLOQUES = [
+    # Seis fotos venían repetidas: la tanda de octubre traía otra vez
+    # algunas que ya estaban desde septiembre, reenviadas a mayor tamaño.
+    # Se queda la copia grande —la galería se amplía al pincharla— en el
+    # sitio que ocupaba la pequeña, para no mover la galería de orden.
     ('raices', [
         ('11', '11-infancia-sola.jpg'),
         ('12', '12-con-su-hermano.jpg'),
-        ('07', '07-paramo.jpg'),
+        ('07', '07-paramo.jpg'),          # = 27-camino-andes, mismo tamaño
         ('05', '05-festival-trujillo.jpg'),
         ('20', '20-con-ramon-palomares.jpg'),
-        ('27', '27-camino-andes.jpg'),
         ('28', '28-valle.jpg'),
     ]),
     ('poesia', [
         ('08', '08-itaca-libreria.jpg'),
         ('14', '14-editora-cuadro.jpg'),
         ('01', '01-firmando.jpg'),
-        ('02', '02-casa-america.jpg'),
-        ('03', '03-recital.jpg'),
+        ('29', '29-mesa-casa-america.jpg'),   # estaba también como 02
+        ('31', '31-lectura-escenario.jpg'),   # estaba también como 03
         ('23', '23-aires-poetics.jpg'),
         ('24', '24-lectura-barcelona.jpg'),
         ('21', '21-libreria-amigos.jpg'),
-        ('29', '29-mesa-casa-america.jpg'),
-        ('30', '30-presentacion-cuenca-2.jpg'),
-        ('31', '31-lectura-escenario.jpg'),
     ]),
     ('escena', [
         ('25', '25-auditori-montcada.jpg'),
@@ -66,16 +66,14 @@ BLOQUES = [
         ('19', '19-firma-akiara.jpg'),
         ('17', '17-firma-letras.jpg'),
         ('18', '18-bolonia-kalandraka.jpg'),
-        ('04', '04-bolonia.jpg'),
+        ('33', '33-stand-kalandraka.jpg'),    # estaba también como 04
         ('16', '16-feria-bolonia.jpg'),
-        ('33', '33-stand-kalandraka.jpg'),
         ('34', '34-mesa-libros.jpg'),
     ]),
     ('cuenca', [
-        ('10', '10-cuenca.jpg'),
-        ('06', '06-haciendo-papel.jpg'),
+        ('30', '30-presentacion-cuenca-2.jpg'),  # estaba también como 10
+        ('35', '35-haciendo-papel-2.jpg'),       # estaba también como 06
         ('09', '09-luna.jpg'),
-        ('35', '35-haciendo-papel-2.jpg'),
         ('36', '36-con-su-perra.jpg'),
     ]),
 ]

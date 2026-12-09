@@ -331,6 +331,11 @@ p { text-wrap: pretty; }
 
 .burger {
   display: none;
+  /* El panel del menú va posicionado y el botón no, así que al abrirse le
+     pasaba por encima y el aspa de cerrar no se podía pulsar: solo se salía
+     navegando a una sección. Posicionado y por encima del panel. */
+  position: relative;
+  z-index: 2001;
   width: 2.75rem; height: 2.75rem;
   align-items: center;
   justify-content: center;
