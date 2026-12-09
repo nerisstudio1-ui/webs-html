@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propiedad — The Address Ibiza</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<link rel="stylesheet" href="css/dossier.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+<script src="js/propiedades.js"></script>
+<style>
+  .galeria-principal { position: relative; height: min(82svh, 860px); margin-top: var(--cab); background: var(--piedra); cursor: zoom-in; }
+  .galeria-principal img { width: 100%; height: 100%; object-fit: cover; }
+  .galeria-principal .contador { position: absolute; right: var(--margen); bottom: 22px; background: var(--claro); color: var(--oscuro); font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; padding: 9px 14px; border: 0; cursor: pointer; }
+  .miniaturas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
+  .miniaturas button { padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; }
+  .miniaturas img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+  .miniaturas button:hover img { opacity: .8; }
+  .ficha { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(36px, 6vw, 110px); align-items: start; }
+  .ficha .titulo { margin: 14px 0 18px; }
+  .ficha .cifras { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); padding-bottom: 30px; border-bottom: 1px solid var(--linea); margin-bottom: 34px; }
+  .detalles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; margin-top: 52px; }
+  .panel { position: sticky; top: calc(var(--cab) + 28px); background: var(--blanco); border: 1px solid var(--linea); padding: clamp(24px, 2.6vw, 36px); }
+  .panel .precio { font-family: var(--serif); font-size: 32px; color: var(--oscuro); margin: 6px 0 24px; line-height: 1.2; }
+  .panel .precio.bloqueado { font-family: var(--sans); font-size: 14px; color: var(--gris); }
+  .panel .lista-datos li { grid-template-columns: 1fr 1fr; padding: 11px 0; font-size: 14px; }
+  .opciones { margin-top: 28px; display: grid; gap: 16px; }
+  .opcion p { font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--gris); margin-bottom: 8px; }
+  .segmentos { display: flex; border: 1px solid var(--linea); }
+  .segmentos button { flex: 1; background: none; border: 0; padding: 10px 8px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); cursor: pointer; }
+  .segmentos button + button { border-left: 1px solid var(--linea); }
+  .segmentos button[aria-pressed="true"] { background: var(--oscuro); color: var(--claro); }
+  .opciones .casilla { display: flex; gap: 10px; align-items: center; font-size: 13.5px; color: var(--gris); }
+  .opciones .casilla input { accent-color: var(--oscuro); }
+  .acciones-panel { display: grid; gap: 10px; margin-top: 8px; }
+  .acciones-panel .boton { width: 100%; }
+  .nota-panel { font-size: 12.5px; color: var(--suave); margin-top: 14px; line-height: 1.6; }
+  .mapa-ficha { position: relative; max-width: 420px; margin-top: 52px; }
+  .mapa-ficha img { width: 100%; height: auto; }
+  .mapa-ficha span { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--oscuro); opacity: .82; transform: translate(-50%, -50%); }
+  .barra-ciega { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--cab); background: rgba(246, 242, 235, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  .barra-ciega .contenedor { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .visor { position: fixed; inset: 0; z-index: 120; background: rgba(18, 14, 12, .94); display: none; align-items: center; justify-content: center; }
+  .visor.abierto { display: flex; }
+  .visor img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+  .visor button { position: absolute; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; padding: 18px; opacity: .8; }
+  .visor button:hover { opacity: 1; }
+  .visor .v-cerrar { right: 10px; top: 4px; }
+  .visor .v-ant { left: 10px; top: 50%; transform: translateY(-50%); }
+  .visor .v-sig { right: 10px; top: 50%; transform: translateY(-50%); }
+  .visor .v-num { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font-size: 11px; letter-spacing: .3em; opacity: .7; }
+  .no-encontrada { padding: calc(var(--cab) + 120px) 0 140px; text-align: center; }
+  @media (max-width: 900px) { .ficha { grid-template-columns: 1fr; } .panel { position: static; } .miniaturas { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 640px) { .detalles { grid-template-columns: 1fr; } .miniaturas { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<main id="contenido"></main>
+<div class="dossier" id="dossier"></div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const P = PROPIEDADES.find(p => p.id === q.get("id")) || null;
+  // Enlace ciego: sin logotipo, sin cabecera ni pie, sin datos de contacto.
+  const CIEGA = q.get("ciega") === "1";
+  let IDIOMA = q.get("lang") === "en" ? "en" : "es";
+  if (CIEGA) document.body.dataset.sinMarco = "";
+
+  const main = document.getElementById("contenido");
+  const opc = { ciego: true, idioma: IDIOMA, conPrecio: false };
+
+  function pintar() {
+    if (!P || (P.offmarket && !miembro() && !CIEGA)) {
+      main.innerHTML = `<div class="no-encontrada contenedor"><p class="etiqueta">Listings</p><h1 class="titulo" style="margin:16px 0 20px;">${P ? "Propiedad privada" : "Propiedad no disponible"}</h1>
+        <p class="entradilla" style="margin:0 auto 32px;">${P ? "Esta propiedad solo está disponible para miembros registrados." : "Puede que ya no esté a la venta o en alquiler."}</p>
+        ${P ? '<a class="boton" href="#" data-miembros>Solicitar acceso</a>' : '<a class="boton" href="propiedades.html">Ver propiedades</a>'}</div>`;
+      return;
+    }
+    const e = ETQ[IDIOMA], esMiembro = !!miembro();
+    const verPrecio = CIEGA ? q.get("precio") === "1" : esMiembro;
+    document.title = P.titulo[IDIOMA] + (CIEGA ? "" : " — The Address Ibiza");
+
+    main.innerHTML = `
+      ${CIEGA ? `<div class="barra-ciega"><div class="contenedor"><span class="etiqueta">${e.dossier}</span>
+        <div class="segmentos" style="width:110px;"><button type="button" data-idioma="es" aria-pressed="${IDIOMA === "es"}">ES</button><button type="button" data-idioma="en" aria-pressed="${IDIOMA === "en"}">EN</button></div></div></div>` : ""}
+      <div class="contenedor" style="padding:0;max-width:none;">
+        <div class="galeria-principal" data-foto="0"><img src="${P.fotos[0]}" alt="${P.titulo[IDIOMA]}"><button class="contador" type="button" data-foto="0">${P.fotos.length} ${IDIOMA === "es" ? "fotos" : "photos"}</button></div>
+      </div>
+      <div class="contenedor"><div class="miniaturas">${P.fotos.slice(1, 7).map((f, i) => `<button type="button" data-foto="${i + 1}" aria-label="Ver foto ${i + 2}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}</div></div>
+      <section style="padding-top: clamp(48px, 6vw, 80px);">
+        <div class="contenedor ficha">
+          <div>
+            <p class="etiqueta">${P.zona} · Ibiza &nbsp;—&nbsp; ${e[P.operacion]}</p>
+            <h1 class="titulo">${P.titulo[IDIOMA]}</h1>
+            <p class="cifras">${[P.dormitorios && `${P.dormitorios} ${e.dormitorios}`, P.banos && `${P.banos} ${e.banos}`, P.superficie && `${P.superficie} ${e.m2}`, P.terraza && `${e.terraza} ${P.terraza} ${e.m2}`].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
+            <div class="texto">${P.descripcion[IDIOMA].map(t => `<p style="font-size:17px;">${t}</p>`).join("")}</div>
+            <div class="detalles">${P.detalles.map(d => `<div class="servicio"><h3>${d.t[IDIOMA]}</h3><p>${d.d[IDIOMA]}</p></div>`).join("")}</div>
+            <div class="mapa-ficha"><img src="assets/mapa-ibiza.png" alt="Mapa de Ibiza"><span style="left:${P.mapa.x}%; top:${P.mapa.y}%"></span></div>
+          </div>
+          <aside class="panel">
+            <p class="etiqueta gris">${e.precio}${P.ref && !CIEGA ? ` · ${e.ref} ${P.ref}` : ""}</p>
+            ${verPrecio ? `<p class="precio">${precioDe(P, IDIOMA)}</p>` : CIEGA ? `<p class="precio bloqueado">${e.consultar}</p>` : `<p class="precio bloqueado">Precio disponible para miembros registrados.</p>`}
+            <ul class="lista-datos">${datosClave(P, IDIOMA).map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join("")}</ul>
+            ${CIEGA ? panelCiego() : esMiembro ? panelMiembro() : panelVisitante()}
+          </aside>
+        </div>
+      </section>`;
+    activarPanel();
+  }
+
+  function panelVisitante() {
+    return `<div class="acciones-panel" style="margin-top:28px;">
+      <a class="boton" href="#" data-miembros>Ver precio y descargar dossier</a>
+      <a class="boton linea" href="index.html?asunto=propiedades#contacto">Solicitar información</a></div>
+      <p class="nota-panel">El registro es gratuito y solo se pide una vez.</p>`;
+  }
+  function panelCiego() {
+    return `<div class="acciones-panel" style="margin-top:28px;"><button class="boton" type="button" data-accion="pdf">${IDIOMA === "es" ? "Descargar PDF" : "Download PDF"}</button></div>`;
+  }
+  function panelMiembro() {
+    return `<div class="opciones">
+        <div class="opcion"><p>Dossier PDF</p><div class="segmentos" data-grupo="ciego">
+          <button type="button" data-valor="1" aria-pressed="${opc.ciego}">Ficha ciega</button><button type="button" data-valor="0" aria-pressed="${!opc.ciego}">Con marca</button></div></div>
+        <div class="opcion"><p>Idioma del dossier</p><div class="segmentos" data-grupo="idioma">
+          <button type="button" data-valor="es" aria-pressed="${opc.idioma === "es"}">Español</button><button type="button" data-valor="en" aria-pressed="${opc.idioma === "en"}">English</button></div></div>
+        <label class="casilla"><input type="checkbox" data-grupo="precio" ${opc.conPrecio ? "checked" : ""}> Incluir el precio</label>
+      </div>
+      <div class="acciones-panel" style="margin-top:22px;">
+        <button class="boton" type="button" data-accion="pdf">Descargar PDF</button>
+        <button class="boton linea" type="button" data-accion="vista">Vista previa del dossier</button>
+        <button class="boton linea" type="button" data-accion="enlace">Copiar enlace ciego</button>
+        <a class="boton linea" data-accion="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+      <p class="nota-panel">La ficha ciega no lleva logotipo, marca ni datos de contacto. El enlace ciego abre esta misma ficha sin marca, lista para reenviar a colaboradores e inversores. Para el PDF, elige «Guardar como PDF» en la ventana de impresión.</p>`;
+  }
+
+  function enlaceCiego() {
+    const u = new URL(location.href);
+    u.search = ""; u.hash = "";
+    u.searchParams.set("id", P.id); u.searchParams.set("ciega", "1"); u.searchParams.set("lang", opc.idioma);
+    if (opc.conPrecio) u.searchParams.set("precio", "1");
+    return u.toString();
+  }
+
+  function prepararDossier() {
+    const d = document.getElementById("dossier");
+    d.innerHTML = construirDossier(P, { idioma: CIEGA ? IDIOMA : opc.idioma, ciego: CIEGA ? true : opc.ciego, conPrecio: CIEGA ? q.get("precio") === "1" : opc.conPrecio });
+    return Promise.all([...d.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  }
+
+  function activarPanel() {
+    document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+      IDIOMA = b.dataset.idioma; const u = new URL(location.href); u.searchParams.set("lang", IDIOMA); history.replaceState(null, "", u); pintar();
+    }));
+    document.querySelectorAll(".segmentos[data-grupo]").forEach(g => g.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (g.dataset.grupo === "ciego") opc.ciego = b.dataset.valor === "1";
+      if (g.dataset.grupo === "idioma") opc.idioma = b.dataset.valor;
+      actualizarWhatsapp();
+    }));
+    const cp = document.querySelector('[data-grupo="precio"]');
+    if (cp) cp.addEventListener("change", () => { opc.conPrecio = cp.checked; actualizarWhatsapp(); });
+    actualizarWhatsapp();
+
+    document.querySelectorAll("[data-accion]").forEach(b => b.addEventListener("click", async ev => {
+      const a = b.dataset.accion;
+      if (a === "pdf") { b.textContent = "Preparando…"; await prepararDossier(); await document.fonts.ready; b.textContent = "Descargar PDF"; window.print(); }
+      if (a === "vista") {
+        const d = document.getElementById("dossier");
+        if (d.classList.contains("vista")) { d.classList.remove("vista"); b.textContent = "Vista previa del dossier"; return; }
+        await prepararDossier(); d.classList.add("vista"); b.textContent = "Ocultar vista previa"; d.scrollIntoView({ behavior: "smooth" });
+      }
+      if (a === "enlace") {
+        try { await navigator.clipboard.writeText(enlaceCiego()); b.textContent = "Enlace copiado ✓"; }
+        catch (e) { prompt("Copia este enlace:", enlaceCiego()); }
+        setTimeout(() => b.textContent = "Copiar enlace ciego", 2200);
+      }
+    }));
+    // Galería
+    document.querySelectorAll("[data-foto]").forEach(el => el.addEventListener("click", ev => { ev.stopPropagation(); abrirVisor(+el.dataset.foto); }));
+  }
+  function actualizarWhatsapp() {
+    const w = document.querySelector('[data-accion="whatsapp"]');
+    if (w) w.href = "https://wa.me/?text=" + encodeURIComponent(P.titulo[opc.idioma] + " — " + enlaceCiego());
+  }
+
+  /* Visor de fotos a pantalla completa */
+  const visor = document.createElement("div");
+  visor.className = "visor"; visor.setAttribute("role", "dialog"); visor.setAttribute("aria-label", "Galería de fotos");
+  visor.innerHTML = `<img alt=""><button class="v-cerrar" aria-label="Cerrar">×</button><button class="v-ant" aria-label="Anterior">‹</button><button class="v-sig" aria-label="Siguiente">›</button><p class="v-num"></p>`;
+  document.body.appendChild(visor);
+  let fotoActual = 0;
+  function mostrar(i) { fotoActual = (i + P.fotos.length) % P.fotos.length; visor.querySelector("img").src = P.fotos[fotoActual]; visor.querySelector(".v-num").textContent = `${fotoActual + 1} / ${P.fotos.length}`; }
+  function abrirVisor(i) { mostrar(i); visor.classList.add("abierto"); document.body.style.overflow = "hidden"; }
+  function cerrarVisor() { visor.classList.remove("abierto"); document.body.style.overflow = ""; }
+  visor.querySelector(".v-cerrar").onclick = cerrarVisor;
+  visor.querySelector(".v-ant").onclick = () => mostrar(fotoActual - 1);
+  visor.querySelector(".v-sig").onclick = () => mostrar(fotoActual + 1);
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  addEventListener("keydown", e => { if (!visor.classList.contains("abierto")) return; if (e.key === "Escape") cerrarVisor(); if (e.key === "ArrowLeft") mostrar(fotoActual - 1); if (e.key === "ArrowRight") mostrar(fotoActual + 1); });
+
+  pintar();
+</script>
+</body>
+</html>

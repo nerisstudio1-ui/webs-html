@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listings — The Address Ibiza</title>
+<meta name="description" content="Villas, apartamentos y propiedades exclusivas en venta y alquiler en Ibiza y Madrid. Propiedades off-market para miembros.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+<script src="js/propiedades.js"></script>
+</head>
+<body>
+<main>
+  <header class="cab-pagina">
+    <div class="contenedor">
+      <p class="etiqueta">Listings</p>
+      <h1 class="titulo">Propiedades en Ibiza y Madrid</h1>
+      <p class="entradilla">Villas, apartamentos y propiedades exclusivas en venta y alquiler. Muchas de nuestras propiedades se comercializan solo en privado: regístrate como miembro para verlas.</p>
+    </div>
+  </header>
+  <section style="padding-top: clamp(40px, 5vw, 64px);">
+    <div class="contenedor">
+      <div class="filtros" role="group" aria-label="Filtrar propiedades">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filtro="venta" aria-pressed="false">Venta</button>
+        <button type="button" data-filtro="alquiler" aria-pressed="false">Alquiler</button>
+      </div>
+      <div class="rejilla-propiedades" id="rejilla"></div>
+    </div>
+  </section>
+</main>
+<script>
+  const rejilla = document.getElementById("rejilla");
+  function pintar(filtro) {
+    rejilla.innerHTML = "";
+    const esMiembro = !!miembro();
+    const lista = PROPIEDADES.filter(p => (filtro === "todas" || p.operacion === filtro) && (!p.offmarket || esMiembro));
+    lista.forEach(p => rejilla.appendChild(tarjetaPropiedad(p)));
+    if (!esMiembro) rejilla.appendChild(tarjetaPrivada());
+    rejilla.querySelectorAll(".aparece").forEach(el => requestAnimationFrame(() => el.classList.add("visible")));
+  }
+  document.querySelectorAll("[data-filtro]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filtro]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    pintar(b.dataset.filtro);
+  }));
+  pintar("todas");
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — The Address Ibiza</title>
+<meta name="description" content="Promociones y oportunidades de inversión inmobiliaria en desarrollo, presentadas en privado a los miembros de The Address Ibiza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+<script>
+  /* PROYECTOS — editar solo esta lista. Solo los ven los miembros registrados.
+     { titulo: "...", zona: "...", estado: "En desarrollo" | "Próximamente" | "Comercializando",
+       tipo: "Villas", unidades: 6, entrega: "2028", foto: "assets/proyectos/....jpg", resumen: "..." } */
+  const PROYECTOS = [];
+</script>
+</head>
+<body>
+<main>
+  <header class="cab-pagina">
+    <div class="contenedor">
+      <p class="etiqueta">Projects</p>
+      <h1 class="titulo">Proyectos e inversiones en desarrollo</h1>
+      <p class="entradilla">Promociones, rehabilitaciones y oportunidades de inversión que presentamos en privado a nuestros miembros y a una red seleccionada de inversores.</p>
+    </div>
+  </header>
+  <section style="padding-top: clamp(40px, 5vw, 64px);">
+    <div class="contenedor" id="proyectos"></div>
+  </section>
+  <section class="fondo-oscuro">
+    <div class="contenedor banda-miembros">
+      <div>
+        <p class="etiqueta">Developers</p>
+        <h2 class="titulo" style="margin:18px 0 22px;">¿Promotor, constructor o propietario de suelo?</h2>
+        <p class="entradilla">Financiamos y desarrollamos proyectos con banca privada y un equipo para cada fase.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="boton claro" href="developers.html">Descubrir Developers</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const cont = document.getElementById("proyectos");
+  if (!miembro()) {
+    cont.innerHTML = `<div class="banda-miembros" style="border:1px solid var(--linea); padding: clamp(28px, 4vw, 56px); background: var(--blanco);">
+      <div><p class="etiqueta">Acceso privado</p><h2 class="titulo m" style="margin:16px 0 18px;">Los proyectos se presentan solo a miembros</h2>
+      <p class="entradilla">Por confidencialidad con promotores e inversores, los detalles de cada proyecto están reservados a usuarios registrados.</p></div>
+      <div><a class="boton" href="#" data-miembros>Solicitar acceso</a></div></div>`;
+  } else if (!PROYECTOS.length) {
+    cont.innerHTML = `<div style="border:1px solid var(--linea); padding: clamp(28px, 4vw, 56px); background: var(--blanco);">
+      <p class="etiqueta">Members</p><h2 class="titulo m" style="margin:16px 0 18px;">Nuevos proyectos en preparación</h2>
+      <p class="entradilla">Estamos preparando la presentación de los próximos proyectos. Te avisaremos personalmente según tu perfil de inversión.</p>
+      <p style="margin-top:28px;"><a class="enlace" href="index.html?asunto=inversion#contacto">Contarnos qué tipo de inversión buscas</a></p></div>`;
+  } else {
+    cont.innerHTML = `<div class="rejilla-propiedades">${PROYECTOS.map(p => `
+      <article class="tarjeta"><figure><img src="${p.foto}" alt="" loading="lazy"><span class="sello">${p.estado}</span></figure>
+      <div class="info"><p class="zona">${p.zona}</p><h3>${p.titulo}</h3><p class="cifras">${[p.tipo, p.unidades && p.unidades + " unidades", p.entrega && "Entrega " + p.entrega].filter(Boolean).join(" · ")}</p>
+      <p style="color:var(--gris); font-size:15px; margin-top:10px;">${p.resumen || ""}</p></div></article>`).join("")}</div>`;
+  }
+</script>
+</body>
+</html>
