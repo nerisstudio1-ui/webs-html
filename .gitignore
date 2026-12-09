@@ -14,3 +14,7 @@ dist/medios-wordpress.zip
 
 # Las facturas llevan datos fiscales; el PDF se genera cuando hace falta.
 dist/factura-*.pdf
+
+# Los datos de la factura llevan el CIF y el número de cuenta del estudio, y
+# este repositorio se comparte entre clientes. Se parte de datos.ejemplo.json.
+build/factura/datos.json

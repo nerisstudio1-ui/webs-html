@@ -1,0 +1,38 @@
+{
+  "_comentario": [
+    "Copia de ejemplo, sin datos fiscales. La de verdad es datos.json, que no",
+    "se versiona: lleva el CIF y el número de cuenta del estudio, y este",
+    "repositorio se comparte entre clientes.",
+    "",
+    "La primera vez:  cp build/factura/datos.ejemplo.json build/factura/datos.json",
+    "Los datos del emisor están en cualquier factura ya emitida."
+  ],
+
+  "numero": "RELLENAR",
+  "fecha": "DD/MM/AAAA",
+
+  "emisor": {
+    "nombre": "Neris Studio S.L",
+    "nif": "RELLENAR",
+    "direccion": ["C/Madreselvas 4,", "La pobla de Vallbona", "46185"]
+  },
+
+  "cliente": {
+    "nombre": "NOMBRE DEL CLIENTE",
+    "nif": "NIF: 00000000X",
+    "direccion": ["CALLE Y NÚMERO", "CÓDIGO POSTAL, LOCALIDAD, PROVINCIA"]
+  },
+
+  "lineas": [
+    {
+      "concepto": ["Concepto principal", "Línea secundaria, opcional"],
+      "base": "RELLENAR"
+    }
+  ],
+
+  "iva": 21,
+  "irpf": 0,
+
+  "cuenta": "RELLENAR",
+  "formaPago": "Pago por transferencia bancaria"
+}

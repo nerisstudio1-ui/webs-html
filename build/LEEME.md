@@ -59,3 +59,21 @@ Después hay que volver a correr `empaquetar.py` y `medios.py`, que los
 llevan a `dist/`.
 
 Ver `docs/WORDPRESS.md` para el procedimiento de subida.
+
+## Facturas
+
+`factura/` saca en PDF una factura con el mismo diseño que las que ya emite
+el estudio: el azul, el amarillo, la marca y la caja de pago salen de una
+factura anterior.
+
+```bash
+cp build/factura/datos.ejemplo.json build/factura/datos.json   # la primera vez
+node build/factura/generar.js            # dist/factura-dominio.pdf
+node build/factura/generar.js borrador   # igual, con la marca de agua
+```
+
+Los importes los calcula el guion a partir de la base y el tipo de IVA: no se
+teclean. Lo que quede como `RELLENAR` sale marcado en el PDF y avisa por
+consola, para que no se mande una factura a medias.
+
+`datos.json` no se versiona y `dist/factura-*.pdf` tampoco.
