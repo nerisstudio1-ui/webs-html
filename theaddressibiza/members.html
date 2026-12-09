@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members — The Address Ibiza</title>
+<meta name="description" content="Registro gratuito para ver precios, propiedades off-market, proyectos en desarrollo y descargar dossiers.">
+<meta property="og:title" content="Members — The Address Ibiza">
+<meta property="og:description" content="Registro gratuito para ver precios, propiedades off-market, proyectos en desarrollo y descargar dossiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+</head>
+<body>
+
+<main>
+  <section class="portada interior">
+    <div class="diapo activa"><img src="assets/fotos/resort-noche.jpg" alt="" fetchpriority="high"></div>
+    <div class="contenido" style="right:var(--margen)">
+      <h1><span class="guion">the address</span>Members</h1>
+      <div class="linea-inf"><p>Un área privada para compradores, inversores, propietarios y colaboradores. El registro es gratuito y solo se pide una vez.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton lleno" href="#registro">Registrarme</a></div></div>
+    </div>
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+  <div id="zona-miembro"></div>
+  <section class="escena privilegios oscuro-2" data-escena="lista" style="height:410vh">
+    <div class="fijo">
+      <div>
+        <span class="etiqueta">The Address · Members</span>
+        <h2 class="titulo s" style="margin:16px 0 34px"><span class="guion" style="font-size:54px">Privilegios</span></h2>
+        <ol><li data-paso="0" data-desc="Precios, superficies y condiciones de cada propiedad, sin tener que pedirlos.">Precios y datos completos</li><li data-paso="1" data-desc="Propiedades que no se publican: solo se presentan a miembros registrados.">Colección off-market</li><li data-paso="2" data-desc="Promociones y oportunidades de inversión antes de que salgan al mercado.">Proyectos en desarrollo</li><li data-paso="3" data-desc="Dossiers sin logotipo ni contacto, en español o inglés, listos para reenviar.">Fichas ciegas en PDF</li><li data-paso="4" data-desc="Un acceso prioritario al Tailor-Made Concierge durante su estancia.">Concierge prioritario</li></ol>
+        <p class="desc">Precios, superficies y condiciones de cada propiedad, sin tener que pedirlos.</p>
+        
+      </div>
+      <div class="fotos"><span class="marco-linea"></span><div class="foto grande calida on" data-paso="0" style="--r:-2deg"><img src="assets/propiedades/talamanca/05.jpg" alt="" loading="lazy"></div><div class="foto grande calida" data-paso="1" style="--r:1.5deg"><img src="assets/fotos/villa-moderna.jpg" alt="" loading="lazy"></div><div class="foto grande calida" data-paso="2" style="--r:-1deg"><img src="assets/fotos/proyecto-aereo.jpg" alt="" loading="lazy"></div><div class="foto grande calida" data-paso="3" style="--r:2deg"><img src="assets/propiedades/talamanca/08.jpg" alt="" loading="lazy"></div><div class="foto grande calida" data-paso="4" style="--r:-1.5deg"><img src="assets/fotos/chofer.jpg" alt="" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="registro">
+    <div class="contenedor dividido" style="align-items:start">
+      <div>
+        <span class="etiqueta aparece" style="color:var(--bronce)">Registro</span>
+        <h2 class="titulo aparece">Solicite <span class="guion">su acceso</span></h2>
+        <div class="texto aparece"><p>Sus datos se tratan con total confidencialidad y solo se usan para atender su solicitud y enviarle información que encaje con su perfil.</p></div>
+        <ul class="lista-datos aparece" style="margin-top:40px">
+          <li><b>Coste</b><span>Gratuito</span></li><li><b>Perfiles</b><span>Compradores, inversores, propietarios, promotores y colaboradores</span></li><li><b>Baja</b><span>En cualquier momento, con un correo</span></li>
+        </ul>
+      </div>
+      <form class="form aparece" data-form="registro-pagina">
+        <div class="ancho"><button class="boton tinta" type="submit">Solicitar acceso</button></div>
+        <p class="aviso ancho" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const f = document.querySelector('[data-form="registro-pagina"]');
+    activarRegistro(f);
+    const m = miembro();
+    if (m) {
+      document.getElementById("registro").hidden = true;
+      document.getElementById("zona-miembro").innerHTML = `<section class="bloque corto papel"><div class="contenedor">
+        <div class="cab-fila"><div><span class="etiqueta" style="color:var(--bronce)">Bienvenido${m.nombre ? ", " + m.nombre : ""}</span><h2 class="titulo">Su área <span class="guion">privada</span></h2></div>
+        <a class="enlace" href="#" data-miembros data-sesion>Cerrar sesión</a></div>
+        <div class="rejilla-3">
+          <a class="residencia" href="propiedades.html"><div class="foto calida"><img src="assets/propiedades/talamanca/01.jpg" alt=""></div><div class="pie-tarjeta"><h3>Listings</h3><span class="zona">Precios y dossiers →</span></div></a>
+          <a class="residencia" href="proyectos.html"><div class="foto calida"><img src="assets/fotos/proyecto-aereo.jpg" alt=""></div><div class="pie-tarjeta"><h3>Projects</h3><span class="zona">En desarrollo →</span></div></a>
+          <a class="residencia" href="concierge.html"><div class="foto calida"><img src="assets/fotos/beach-club.jpg" alt=""></div><div class="pie-tarjeta"><h3>Concierge</h3><span class="zona">Prioritario →</span></div></a>
+        </div></div></section>`;
+    }
+  });
+</script>
+</body>
+</html>

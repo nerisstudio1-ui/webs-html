@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto — The Address Ibiza</title>
+<meta name="description" content="Contacte con The Address Ibiza: propiedades, inversión, developers, Private Office y concierge. Ibiza · Madrid.">
+<meta property="og:title" content="Contacto — The Address Ibiza">
+<meta property="og:description" content="Contacte con The Address Ibiza: propiedades, inversión, developers, Private Office y concierge. Ibiza · Madrid.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+</head>
+<body>
+
+<main>
+  <section class="portada interior">
+    <div class="diapo activa"><img src="assets/salon-terraza.jpg" alt="" fetchpriority="high"></div>
+    <div class="contenido" style="right:var(--margen)">
+      <h1><span class="guion">empiece una</span>Conversación</h1>
+      <div class="linea-inf"><p>Cada encargo empieza con una conversación tranquila y confidencial. Le responderemos personalmente en menos de 24 horas.</p></div>
+    </div>
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+  <section class="bloque">
+    <div class="contenedor dividido" style="align-items:start">
+      <div>
+        <span class="etiqueta aparece" style="color:var(--bronce)">Escríbanos</span>
+        <h2 class="titulo aparece">¿En qué <span class="guion">podemos ayudarle?</span></h2>
+        <ul class="datos-contacto aparece" style="margin-top:40px" id="datos"></ul>
+      </div>
+      <form class="form aparece" data-form="contacto">
+        <div><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" required autocomplete="name"></div>
+        <div><label for="c-email">Correo</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div><label for="c-asunto">Asunto</label>
+          <select id="c-asunto" name="asunto">
+            <option value="propiedades">Comprar o alquilar</option><option value="vender">Vender o alquilar mi propiedad</option><option value="visita">Visita privada</option>
+            <option value="inversion">Inversión</option><option value="developers">Developers · financiación</option><option value="colaborador">Colaborador</option>
+            <option value="private-office">Private Office</option><option value="concierge">Concierge</option><option value="otro">Otro</option>
+          </select></div>
+        <div class="ancho"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required></textarea></div>
+        <label class="casilla ancho"><input type="checkbox" required name="privacidad"> He leído y acepto la política de privacidad.</label>
+        <div class="ancho"><button class="boton tinta" type="submit">Enviar</button></div>
+        <p class="aviso ancho" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloque oscuro">
+    <div class="contenedor rejilla-2">
+      <div class="aparece"><span class="guion" style="font-size:60px">Ibiza</span><p style="color:var(--gris-claro);margin-top:10px">Oficina principal. Visitas con cita previa.</p></div>
+      <div class="aparece d1"><span class="guion" style="font-size:60px">Madrid</span><p style="color:var(--gris-claro);margin-top:10px">Clientes e inversores en la península. Con cita previa.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque corto blanco">
+    <div class="contenedor legal">
+      <h3 id="privacidad">Política de privacidad</h3>
+      <p>[PENDIENTE de redactar con el asesor legal] Responsable del tratamiento, finalidad (atender solicitudes y enviar información de propiedades y servicios), legitimación (consentimiento), conservación, destinatarios y derechos de acceso, rectificación, supresión, oposición y portabilidad.</p>
+      <h3 id="aviso">Aviso legal</h3>
+      <p>[PENDIENTE] Titular de la web, NIF, domicilio social, datos registrales y condiciones de uso.</p>
+    </div>
+  </section>
+</main>
+<script>
+  document.getElementById("datos").innerHTML = [
+    CONFIG.email && `<li><b>Correo</b><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>`,
+    CONFIG.telefono && `<li><b>Teléfono</b><a href="tel:${CONFIG.telefono.replace(/\s/g, "")}">${CONFIG.telefono}</a></li>`,
+    CONFIG.whatsapp && `<li><b>WhatsApp</b><a href="https://wa.me/${CONFIG.whatsapp}">Escribir</a></li>`,
+    `<li><b>Instagram</b><a href="https://instagram.com/${CONFIG.instagram}" rel="noopener">@${CONFIG.instagram}</a></li>`,
+    `<li><b>Oficinas</b><span>Ibiza · Madrid · Spain</span></li>`
+  ].filter(Boolean).join("");
+</script>
+</body>
+</html>

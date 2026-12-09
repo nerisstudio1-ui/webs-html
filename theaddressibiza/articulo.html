@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — The Address Ibiza</title>
+<meta name="description" content="Journal de The Address Ibiza.">
+<meta property="og:title" content="Journal — The Address Ibiza">
+<meta property="og:description" content="Journal de The Address Ibiza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+</head>
+<body>
+
+<main>
+  <article id="articulo"></article>
+</main>
+<script src="js/journal.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  const i = Math.max(0, ARTICULOS.findIndex(a => a.id === id)), a = ARTICULOS[i], sig = ARTICULOS[(i + 1) % ARTICULOS.length];
+  document.title = a.titulo + " — The Address Ibiza";
+  document.getElementById("articulo").innerHTML = `
+    <section class="portada interior"><div class="diapo activa"><img src="${a.foto}" alt=""></div>
+      <div class="contenido" style="right:var(--margen)"><span class="etiqueta" style="color:var(--crema)">Journal · ${a.categoria} · ${a.lectura}</span>
+      <h1 style="font-size:clamp(40px,5.6vw,92px);margin-top:20px;max-width:16ch">${a.titulo}</h1></div></section>
+    <section class="bloque blanco"><div class="contenedor"><div class="articulo-cuerpo">
+      <p style="font-size:21px;color:var(--gris)" class="sin-capital">${a.resumen}</p>
+      ${a.cuerpo.map(([t, x]) => t === "h" ? `<h2>${x}</h2>` : t === "q" ? `<blockquote>${x}</blockquote>` : `<p>${x}</p>`).join("")}
+      <p style="font-size:13px;color:var(--gris);border-top:1px solid var(--linea);padding-top:20px;margin-top:40px">Texto de carácter informativo. No sustituye al asesoramiento legal o fiscal de cada caso.</p>
+    </div></div></section>
+    <section class="bloque corto papel"><div class="contenedor" style="max-width:900px">
+      <span class="etiqueta" style="color:var(--bronce)">Siguiente artículo</span>
+      <a href="articulo.html?id=${sig.id}" style="display:block;margin-top:16px"><h2 class="titulo m">${sig.titulo}</h2></a>
+      <p style="margin-top:30px"><a class="enlace" href="journal.html">Todos los artículos</a></p></div></section>`;
+</script>
+</body>
+</html>

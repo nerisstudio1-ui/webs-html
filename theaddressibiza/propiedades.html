@@ -4,41 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listings — The Address Ibiza</title>
-<meta name="description" content="Villas, apartamentos y propiedades exclusivas en venta y alquiler en Ibiza y Madrid. Propiedades off-market para miembros.">
+<meta name="description" content="Propiedades exclusivas en venta y alquiler en Ibiza y Madrid, y una colección privada off-market para miembros.">
+<meta property="og:title" content="Listings — The Address Ibiza">
+<meta property="og:description" content="Propiedades exclusivas en venta y alquiler en Ibiza y Madrid, y una colección privada off-market para miembros.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/web.css">
 <script src="identidad/logo.js"></script>
 <script src="js/web.js"></script>
-<script src="js/propiedades.js"></script>
 </head>
 <body>
+
 <main>
-  <header class="cab-pagina">
-    <div class="contenedor">
-      <p class="etiqueta">Listings</p>
-      <h1 class="titulo">Propiedades en Ibiza y Madrid</h1>
-      <p class="entradilla">Villas, apartamentos y propiedades exclusivas en venta y alquiler. Muchas de nuestras propiedades se comercializan solo en privado: regístrate como miembro para verlas.</p>
+  <section class="portada interior">
+    <div class="diapo activa"><img src="assets/propiedades/talamanca/01.jpg" alt="Terraza con vistas en Talamanca" fetchpriority="high"></div>
+    <div class="contenido" style="right:var(--margen)">
+      <h1><span class="guion">residencias</span>Listings</h1>
+      <div class="linea-inf"><p>Venta y alquiler de propiedades exclusivas y villas de lujo en Ibiza, Madrid y mercados seleccionados. Los precios y los dossiers completos están reservados a miembros.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton" href="#" data-miembros>Acceso Members</a></div></div>
     </div>
-  </header>
-  <section style="padding-top: clamp(40px, 5vw, 64px);">
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+  <section class="bloque">
     <div class="contenedor">
-      <div class="filtros" role="group" aria-label="Filtrar propiedades">
-        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-filtro="venta" aria-pressed="false">Venta</button>
-        <button type="button" data-filtro="alquiler" aria-pressed="false">Alquiler</button>
+      <div class="cab-fila">
+        <div><span class="etiqueta" style="color:var(--bronce)">Colección</span><h2 class="titulo">Propiedades <span class="guion">disponibles</span></h2></div>
+        <div class="filtros" role="group" aria-label="Filtrar"><button type="button" data-filtro="todas" aria-pressed="true">Todas</button><button type="button" data-filtro="venta" aria-pressed="false">Venta</button><button type="button" data-filtro="alquiler" aria-pressed="false">Alquiler</button></div>
       </div>
-      <div class="rejilla-propiedades" id="rejilla"></div>
+      <div class="rejilla-3" id="rejilla"></div>
+    </div>
+  </section>
+
+  <section class="banda-foto" style="height:auto;min-height:0;padding:clamp(110px,14vw,200px) 0">
+    <div class="fondo" data-paralaje=".3"><img src="assets/fotos/villa-moderna.jpg" alt="" loading="lazy"></div>
+    <div class="contenido">
+      <span class="etiqueta aparece" style="color:var(--crema)">Off-market</span>
+      <p class="palabra aparece" style="font-size:clamp(80px,11vw,180px)">Colección privada</p>
+      <p class="aparece" style="max-width:52ch;margin:10px auto 34px;color:rgba(241,236,228,.8)">Una parte de nuestras propiedades no se publica. Se presentan solo a miembros registrados y con la autorización expresa de cada propietario.</p>
+      <a class="boton aparece" href="#" data-miembros>Solicitar acceso</a>
+    </div>
+  </section>
+
+  <section class="bloque blanco">
+    <div class="contenedor dividido">
+      <div>
+        <span class="etiqueta aparece" style="color:var(--bronce)">Propietarios</span>
+        <h2 class="titulo aparece">Venda o alquile <span class="guion">con discreción</span></h2>
+        <div class="texto aparece"><p>Definimos cómo, a quién y con qué discreción se presenta su propiedad para llegar al comprador o inquilino adecuado, sin exponerla más de lo necesario.</p></div>
+        <ul class="lista-grande aparece" style="margin-top:40px">
+          <li><em>i</em>Valoración confidencial</li><li><em>ii</em>Presentación editorial</li><li><em>iii</em>Fichas ciegas para colaboradores</li><li><em>iv</em>Negociación y cierre</li>
+        </ul>
+        <p class="aparece" style="margin-top:40px"><a class="boton tinta" href="contacto.html?asunto=vender">Solicitar una valoración</a></p>
+      </div>
+      <div class="foto alta aparece"><img src="assets/salon-terraza.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="visita">
+    <div class="fondo" data-paralaje=".25"><img src="assets/terraza-salon.jpg" alt="" loading="lazy"></div>
+    <div class="tarjeta-visita aparece">
+      <span class="etiqueta" style="color:var(--bronce)">Visita privada</span>
+      <h2 class="titulo m" style="margin-top:16px">Véala <span class="guion">en persona</span></h2>
+      <p>Organizamos visitas privadas y discretas, en el horario que mejor le convenga, también por videollamada.</p>
+      <a class="boton tinta" href="contacto.html?asunto=visita">Solicitar una visita</a>
     </div>
   </section>
 </main>
+<script src="js/propiedades.js"></script>
 <script>
   const rejilla = document.getElementById("rejilla");
   function pintar(filtro) {
     rejilla.innerHTML = "";
     const esMiembro = !!miembro();
-    const lista = PROPIEDADES.filter(p => (filtro === "todas" || p.operacion === filtro) && (!p.offmarket || esMiembro));
-    lista.forEach(p => rejilla.appendChild(tarjetaPropiedad(p)));
+    PROPIEDADES.filter(p => (filtro === "todas" || p.operacion === filtro) && (!p.offmarket || esMiembro)).forEach(p => rejilla.appendChild(tarjetaPropiedad(p)));
     if (!esMiembro) rejilla.appendChild(tarjetaPrivada());
+    rejilla.appendChild(tarjetaPropietario());
     rejilla.querySelectorAll(".aparece").forEach(el => requestAnimationFrame(() => el.classList.add("visible")));
   }
   document.querySelectorAll("[data-filtro]").forEach(b => b.addEventListener("click", () => {

@@ -74,23 +74,31 @@ function datosClave(p, idioma = "es", conPrecio = false) {
 
 function tarjetaPropiedad(p) {
   const a = document.createElement("a");
-  a.className = "tarjeta aparece"; a.href = "propiedad.html?id=" + p.id;
+  a.className = "residencia aparece"; a.href = "propiedad.html?id=" + p.id;
   a.innerHTML = `
-    <figure><img src="${p.fotos[0]}" alt="${p.titulo.es}" loading="lazy"><span class="sello">${ETQ.es[p.operacion]}</span></figure>
-    <div class="info">
-      <p class="zona">${p.zona} · Ibiza</p>
-      <h3>${p.titulo.es}</h3>
-      <p class="cifras">${[p.dormitorios && p.dormitorios + " dormitorios", p.banos && p.banos + " baños", p.superficie && p.superficie + " m²"].filter(Boolean).join("<span>·</span>")}</p>
-    </div>`;
+    <div class="foto calida"><img src="${p.fotos[0]}" alt="${p.titulo.es}" loading="lazy"><span class="sello">${ETQ.es[p.operacion]}</span></div>
+    <div class="pie-tarjeta"><h3>${p.tituloDossier.es}</h3><span class="zona">${p.zona}</span></div>
+    <p class="cifras">${[p.dormitorios && p.dormitorios + " dormitorios", p.banos && p.banos + " baños", p.superficie && p.superficie + " m²", p.terraza && "terraza " + p.terraza + " m²"].filter(Boolean).join("<span>·</span>")}</p>`;
   return a;
 }
 
 function tarjetaPrivada() {
   const a = document.createElement("a");
-  a.className = "tarjeta privada aparece"; a.href = "#"; a.dataset.miembros = "";
+  a.className = "residencia privada aparece d1"; a.href = "#"; a.dataset.miembros = "";
   a.innerHTML = `
-    <figure><div><span class="candado">Off-market</span><p>Propiedades exclusivas que no se publican. Disponibles solo para miembros registrados.</p></div></figure>
-    <div class="info"><p class="zona">Members</p><h3>Colección privada</h3><p class="cifras">Solicitar acceso →</p></div>`;
+    <div class="foto"><div><span class="etiqueta" style="color:var(--bronce)">Off-market</span><span class="guion">Colección privada</span><p>Propiedades que no se publican. Disponibles solo para miembros registrados.</p></div></div>
+    <div class="pie-tarjeta"><h3><em>solo</em>Members</h3><span class="zona">Solicitar acceso →</span></div>
+    <p class="cifras">Ibiza · Madrid</p>`;
+  return a;
+}
+
+function tarjetaPropietario() {
+  const a = document.createElement("a");
+  a.className = "residencia aparece d2"; a.href = "contacto.html?asunto=vender";
+  a.innerHTML = `
+    <div class="foto calida"><img src="assets/fotos/villa-moderna.jpg" alt="" loading="lazy"><span class="sello">Propietarios</span></div>
+    <div class="pie-tarjeta"><h3><em>su</em>Propiedad</h3><span class="zona">Valoración →</span></div>
+    <p class="cifras">Venta o alquiler, con total discreción</p>`;
   return a;
 }
 

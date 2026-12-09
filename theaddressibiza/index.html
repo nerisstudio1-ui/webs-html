@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Address Ibiza — Private Real Estate & Investment Advisory</title>
-<meta name="description" content="Consultora inmobiliaria independiente en Ibiza y Madrid. Propiedades exclusivas, oportunidades off-market, financiación y desarrollo de proyectos, y Tailor-Made Concierge.">
+<meta name="description" content="Consultora inmobiliaria independiente en Ibiza y Madrid. Propiedades exclusivas, oportunidades off-market, desarrollo y financiación de proyectos, Private Office y Tailor-Made Concierge.">
 <meta property="og:title" content="The Address Ibiza — Private Real Estate & Investment Advisory">
 <meta property="og:description" content="Propiedades exclusivas, off-market, desarrollo de proyectos y concierge en Ibiza y Madrid.">
 <meta property="og:image" content="assets/portada.jpg">
@@ -13,207 +13,370 @@
 <script src="identidad/logo.js"></script>
 <script src="js/web.js"></script>
 <script src="js/propiedades.js"></script>
+<style>
+  .collage-inicio .p1 { left: 0; top: 4%; width: 24%; height: 58%; }
+  .collage-inicio .p2 { left: 30%; top: 22%; width: 40%; height: 70%; }
+  .collage-inicio .p3 { right: 0; top: 0; width: 22%; height: 46%; }
+  .collage-inicio .p4 { right: 4%; bottom: 0; width: 18%; height: 34%; }
+  .collage-inicio .p5 { left: 8%; bottom: 2%; width: 15%; height: 28%; }
+  .intro-centro { text-align: center; max-width: 980px; margin: 0 auto clamp(60px, 8vw, 120px); }
+  .intro-centro .entradilla { margin: 30px auto 0; }
+  .banda-ciudades { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 70px); flex-wrap: wrap; }
+  .banda-ciudades span { font-family: var(--serif); font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 7vw, 120px); line-height: 1; }
+  .banda-ciudades i { font-family: var(--script); font-style: normal; font-size: clamp(40px, 5vw, 80px); color: var(--bronce); }
+  .equipo-inicio .persona .foto { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; background: var(--papel); }
+  .equipo-inicio .persona .foto span { font-family: var(--script); font-size: 90px; color: var(--bronce); }
+  .equipo-inicio .persona h3 { font-family: var(--serif); font-weight: 300; text-transform: uppercase; font-size: 26px; margin-top: 20px; }
+  .equipo-inicio .persona .cargo { font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--bronce); margin: 4px 0 12px; }
+  .equipo-inicio .persona p { color: var(--gris); font-size: 14px; }
+  .cab-fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(44px, 5vw, 80px); }
+  .dev-inicio .foto.ancha { aspect-ratio: 16 / 10; }
+</style>
 </head>
-<body data-cabecera="foto">
+<body data-carga>
 
 <main>
   <!-- PORTADA -->
-  <section class="hero">
-    <img src="assets/portada.jpg" alt="Terraza con vistas en Ibiza" fetchpriority="high">
+  <section class="portada">
+    <div class="diapo"><img src="assets/portada.jpg" alt="Terraza de una residencia en Ibiza" fetchpriority="high"></div>
+    <div class="diapo"><img src="assets/fotos/piscina-infinita.jpg" alt="Piscina infinita frente al mar" loading="lazy"></div>
+    <div class="diapo"><img src="assets/terraza-salon.jpg" alt="Salón abierto a la terraza" loading="lazy"></div>
+    <p class="cuenta-diapos"></p>
+    <div class="contenido">
+      <h1><span class="guion">el arte de vivir en</span>Ibiza</h1>
+      <div class="linea-inf">
+        <p>Private Real Estate &amp; Investment Advisory. Representamos, asesoramos e intermediamos en propiedades exclusivas en Ibiza y Madrid, con la discreción que exige cada operación.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton lleno" href="propiedades.html">Ver residencias</a><a class="boton" href="#" data-miembros>Acceso Members</a></div>
+      </div>
+    </div>
+    <a class="tarjeta-flotante" href="propiedad.html?id=talamanca-apartamento">
+      <div class="foto marco" style="padding:6px;background:rgba(241,236,228,.9)"><img src="assets/propiedades/talamanca/02.jpg" alt="Apartamento en Talamanca"></div>
+      <p><span>Talamanca</span><span>→</span></p>
+    </a>
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+
+  <!-- UNA DIRECCIÓN FUERA DE LO COMÚN -->
+  <section class="bloque textura">
     <div class="contenedor">
-      <p class="etiqueta">Private Real Estate &amp; Investment Advisory · Ibiza · Madrid</p>
-      <h1>Una dirección de confianza en Ibiza</h1>
-      <p>Consultora inmobiliaria independiente. Representamos, asesoramos e intermediamos en la compra, venta, alquiler e inversión de propiedades exclusivas, con la discreción que exige cada operación.</p>
-      <div class="acciones">
-        <a class="boton claro" href="propiedades.html">Ver propiedades</a>
-        <a class="boton claro" style="background:transparent; color:#fff;" href="#" data-miembros>Acceso Members</a>
+      <div class="intro-centro">
+        <span class="etiqueta aparece" style="color:var(--bronce)">The Address Ibiza</span>
+        <h2 class="titulo xl aparece" style="margin-top:22px">Una dirección <span class="guion">fuera de lo común</span></h2>
+        <p class="entradilla aparece">Veinte años en Real Estate y Hospitality nos han enseñado que las mejores propiedades no siempre se anuncian, y que las mejores decisiones se toman con calma, con información y con alguien de confianza al lado.</p>
+      </div>
+      <div class="collage collage-inicio">
+        <div class="pieza p1" data-paralaje=".5"><div class="foto calida"><img src="assets/fotos/atardecer-mar.jpg" alt="" loading="lazy"></div></div>
+        <div class="pieza p2" data-paralaje=".15"><div class="foto calida"><img src="assets/terraza-comedor.jpg" alt="Terraza de una residencia" loading="lazy"></div></div>
+        <div class="pieza p3" data-paralaje=".8"><div class="foto calida"><img src="assets/fotos/pergola-piscina.jpg" alt="" loading="lazy"></div></div>
+        <div class="pieza p4" data-paralaje="1.1"><div class="foto calida"><img src="assets/fotos/restaurante.jpg" alt="" loading="lazy"></div></div>
+        <div class="pieza p5" data-paralaje="1.3"><div class="foto calida"><img src="assets/fotos/yoga-mar.jpg" alt="" loading="lazy"></div></div>
       </div>
     </div>
   </section>
 
   <!-- LA FIRMA -->
-  <section>
+  <section class="bloque blanco">
     <div class="contenedor dividido">
-      <div class="aparece">
-        <p class="etiqueta">The Firm</p>
-        <h2 class="titulo">Independencia, discreción y veinte años de mercado</h2>
-        <div class="texto">
-          <p>THE ADDRESS IBIZA es una consultora inmobiliaria independiente especializada en representación, intermediación y asesoramiento inmobiliario en Ibiza y Madrid.</p>
-          <p>Con 20 años de experiencia en Real Estate y Hospitality, acompañamos a propietarios privados, family offices, promotores, arquitectos, despachos jurídicos y gestores patrimoniales de principio a fin: desde la identificación de oportunidades hasta la negociación y el cierre.</p>
+      <div class="foto alta aparece"><img src="assets/terraza-vertical.jpg" alt="Terraza con vistas" loading="lazy" data-paralaje=".12" style="height:116%;margin-top:-8%"></div>
+      <div>
+        <span class="etiqueta aparece" style="color:var(--bronce)">The Firm</span>
+        <h2 class="titulo aparece">Independencia <span class="guion">y discreción</span></h2>
+        <div class="texto aparece">
+          <p>THE ADDRESS IBIZA es una consultora inmobiliaria independiente especializada en representación, intermediación y asesoramiento en Ibiza y Madrid.</p>
+          <p>Acompañamos a propietarios privados, family offices, promotores, arquitectos, despachos jurídicos y gestores patrimoniales de principio a fin: desde la identificación de oportunidades hasta la negociación y el cierre.</p>
+          <p>Un único interlocutor, una red de profesionales de confianza y una forma de trabajar basada en la confidencialidad.</p>
         </div>
-        <ul class="lista-datos" style="margin-top:36px;">
-          <li><b>Experiencia</b><span>20 años en Real Estate y Hospitality</span></li>
-          <li><b>Oficinas</b><span>Ibiza · Madrid</span></li>
-          <li><b>Operaciones</b><span>Venta · Alquiler · Inversión · Off-market</span></li>
-        </ul>
-      </div>
-      <figure class="aparece"><img src="assets/terraza-vertical.jpg" alt="Terraza de una propiedad en Ibiza" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <!-- ÁREAS -->
-  <section class="fondo-blanco">
-    <div class="contenedor">
-      <div class="cab-seccion">
-        <div><p class="etiqueta">Áreas de actividad</p><h2 class="titulo">Todo lo que necesita un cliente exigente, en una sola dirección</h2></div>
-        <p class="entradilla">Un único interlocutor para comprar, vender, alquilar, invertir, desarrollar un proyecto o disfrutar de la isla.</p>
-      </div>
-      <div class="areas">
-        <a class="area aparece" href="propiedades.html"><span class="num">01</span><h3>Listings</h3><p>Compraventa y alquiler de villas, apartamentos y propiedades exclusivas en Ibiza y Madrid.</p><span class="enlace">Ver propiedades</span></a>
-        <a class="area aparece" href="developers.html"><span class="num">02</span><h3>Developers</h3><p>Financiación con banca privada y desarrollo de proyectos inmobiliarios, desde el suelo hasta la entrega.</p><span class="enlace">Descubrir</span></a>
-        <a class="area aparece" href="proyectos.html"><span class="num">03</span><h3>Projects</h3><p>Promociones y oportunidades de inversión en desarrollo, presentadas en privado a nuestros miembros.</p><span class="enlace">Ver proyectos</span></a>
-        <a class="area aparece" href="#private-office"><span class="num">04</span><h3>Private Office</h3><p>Asesoramiento confidencial en transacciones de alto valor, off-market y estrategia de cartera a largo plazo.</p><span class="enlace">Saber más</span></a>
-        <a class="area aparece" href="concierge.html"><span class="num">05</span><h3>Tailor-Made Concierge</h3><p>Yates, chófer, seguridad, chefs privados, bienestar… la gestión integral del estilo de vida en Ibiza.</p><span class="enlace">Descubrir</span></a>
-        <a class="area aparece" href="#" data-miembros><span class="num">06</span><h3>Members</h3><p>Acceso privado a precios, propiedades off-market, proyectos y dossiers completos.</p><span class="enlace">Solicitar acceso</span></a>
+        <p class="aparece" style="margin-top:40px"><a class="enlace" href="nosotros.html">Conocer la firma</a></p>
       </div>
     </div>
   </section>
 
-  <!-- PROPIEDADES DESTACADAS -->
-  <section>
-    <div class="contenedor">
-      <div class="cab-seccion">
-        <div><p class="etiqueta">Listings</p><h2 class="titulo">Propiedades seleccionadas</h2></div>
-        <p class="entradilla">Una selección cuidada, no un catálogo. Gran parte de nuestras propiedades se presentan solo en privado.</p>
-      </div>
-      <div class="rejilla-propiedades" id="destacadas"></div>
-      <p style="margin-top:44px;"><a class="enlace" href="propiedades.html">Ver todas las propiedades</a></p>
+  <!-- IBIZA · MADRID -->
+  <section class="banda-foto">
+    <div class="fondo" data-paralaje=".3"><img src="assets/fotos/puerto-barcos.jpg" alt="" loading="lazy"></div>
+    <div class="contenido">
+      <span class="etiqueta aparece" style="color:var(--crema)">Dos sedes, un mismo criterio</span>
+      <div class="banda-ciudades aparece" style="margin-top:26px"><span>Ibiza</span><i>&amp;</i><span>Madrid</span></div>
     </div>
   </section>
 
-  <!-- PRIVATE OFFICE -->
-  <section class="fondo-blanco" id="private-office">
-    <div class="contenedor dividido inverso">
-      <div class="aparece">
-        <p class="etiqueta">Private Office</p>
-        <h2 class="titulo">Asesoramiento privado para decisiones de alto valor</h2>
-        <div class="texto">
-          <p>Nuestra Private Office ofrece asesoramiento inmobiliario privado y personalizado a clientes que valoran la confidencialidad, la independencia y una visión estratégica del mercado.</p>
-          <p>Acompañamos transacciones de alto valor, oportunidades de inversión fuera del mercado y estrategias de inversión y gestión de cartera a largo plazo, bajo los más altos estándares de discreción.</p>
-          <p>Y a través de nuestra red de abogados urbanistas, asesores fiscales, arquitectos, gestores de proyectos y administradores de fincas, conectamos a cada cliente con el profesional adecuado en cada etapa.</p>
+  <!-- MANIFIESTO -->
+  <section class="escena manifiesto oscuro" data-escena="manifiesto" style="height:260vh">
+    <div class="fijo">
+      <p class="frase">Creemos que el verdadero lujo es el tiempo, la calma y la certeza de estar en buenas manos. Por eso trabajamos con pocos clientes, y con todos de la misma manera.</p>
+      <div class="lado">
+        <div class="foto calida"><img src="assets/fotos/meditacion.jpg" alt="" loading="lazy"></div>
+        <p class="firma">The Address</p>
+        <p style="margin-top:14px">Independencia, discreción, transparencia y conocimiento del mercado local e internacional. En cada operación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS: CARTAS -->
+  <section class="escena cartas oscuro-2" data-escena="cartas" style="height:340vh">
+    <div class="fijo">
+      <div class="cabeza">
+        <span class="etiqueta">Áreas de actividad</span>
+        <h2 class="titulo m" style="margin-top:16px">Todo, en <span class="guion">una sola dirección</span></h2>
+      </div>
+      <div class="mazo">
+        <a class="carta" href="propiedades.html">
+          <div class="cara delante"><em>i</em><span>Listings</span></div>
+          <div class="cara detras"><div class="foto"><img src="assets/propiedades/talamanca/01.jpg" alt="" loading="lazy"></div><div class="txt"><h3><em>i</em>Listings</h3><p>Venta y alquiler de propiedades exclusivas, y una colección privada off-market.</p></div></div>
+        </a>
+        <a class="carta" href="developers.html">
+          <div class="cara delante"><em>ii</em><span>Developers</span></div>
+          <div class="cara detras"><div class="foto"><img src="assets/fotos/planos.jpg" alt="" loading="lazy"></div><div class="txt"><h3><em>ii</em>Developers</h3><p>Financiación con banca privada y un equipo para cada fase del proyecto.</p></div></div>
+        </a>
+        <a class="carta" href="proyectos.html">
+          <div class="cara delante"><em>iii</em><span>Projects</span></div>
+          <div class="cara detras"><div class="foto"><img src="assets/fotos/proyecto-aereo.jpg" alt="" loading="lazy"></div><div class="txt"><h3><em>iii</em>Projects</h3><p>Promociones y oportunidades en desarrollo, reservadas a miembros.</p></div></div>
+        </a>
+        <a class="carta" href="private-office.html">
+          <div class="cara delante"><em>iv</em><span>Private Office</span></div>
+          <div class="cara detras"><div class="foto"><img src="assets/fotos/salon-historico.jpg" alt="" loading="lazy"></div><div class="txt"><h3><em>iv</em>Private Office</h3><p>Búsqueda, inversión y gestión patrimonial confidencial.</p></div></div>
+        </a>
+        <a class="carta" href="concierge.html">
+          <div class="cara delante"><em>v</em><span>Concierge</span></div>
+          <div class="cara detras"><div class="foto"><img src="assets/fotos/beach-club.jpg" alt="" loading="lazy"></div><div class="txt"><h3><em>v</em>Concierge</h3><p>Tailor-Made Concierge: la isla, gestionada por una persona de confianza.</p></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRE: EL ARCO -->
+  <section class="escena arco" data-escena="arco" style="height:300vh">
+    <div class="fijo">
+      <div class="titulo-arco">
+        <span class="etiqueta" style="color:var(--gris-claro)">Residencia destacada</span>
+        <h2 class="titulo m" style="margin-top:14px">Y ahora, <span class="guion">entre</span></h2>
+      </div>
+      <div class="ventana-arco" style="width:340px;height:64vh"><img src="assets/propiedades/talamanca/01.jpg" alt="Apartamento de lujo en Talamanca" loading="lazy"></div>
+      <div class="datos-arco">
+        <div>
+          <span class="etiqueta">Talamanca · Ibiza — Alquiler</span>
+          <h3 class="titulo m" style="margin:12px 0 0">Apartamento <span class="guion">de lujo</span></h3>
         </div>
-        <p style="margin-top:34px;"><a class="enlace" href="#contacto">Solicitar una conversación privada</a></p>
+        <div class="cifras">
+          <div><p class="numero">200<small>m²</small></p><span class="etiqueta">Superficie</span></div>
+          <div><p class="numero">4</p><span class="etiqueta">Dormitorios</span></div>
+          <div><p class="numero">40<small>m²</small></p><span class="etiqueta">Terraza</span></div>
+        </div>
+        <a class="boton lleno" href="propiedad.html?id=talamanca-apartamento">Ver la residencia</a>
       </div>
-      <figure class="aparece"><img src="assets/salon-terraza.jpg" alt="Salón abierto a la terraza" loading="lazy" style="aspect-ratio: 5 / 4;"></figure>
+    </div>
+  </section>
+
+  <!-- RESIDENCIAS -->
+  <section class="bloque">
+    <div class="contenedor">
+      <div class="cab-fila">
+        <div><span class="etiqueta" style="color:var(--bronce)">Listings</span><h2 class="titulo" style="margin-top:18px">Residencias <span class="guion">seleccionadas</span></h2></div>
+        <p class="entradilla">Una selección corta y cuidada. Los precios, los dossiers completos y la colección off-market están reservados a miembros.</p>
+      </div>
+      <div class="rejilla-3" id="residencias"></div>
+      <p style="margin-top:60px;text-align:center"><a class="boton tinta" href="propiedades.html">Todas las propiedades</a></p>
+    </div>
+  </section>
+
+  <!-- UN DÍA EN IBIZA -->
+  <section class="escena dia" data-escena="dia" style="height:520vh">
+    <div class="fijo">
+      <article class="momento m-amanecer activo">
+        <div class="foto calida"><img src="assets/fotos/yoga-mar.jpg" alt="Yoga frente al mar al amanecer" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">Un día en Ibiza · 07:00</span>
+          <h2 class="titulo">Amanecer <span class="guion">en calma</span></h2>
+          <p class="entradilla" style="color:var(--gris-claro)">El día empieza despacio: una clase privada de yoga frente al mar, un entrenador personal o un paseo antes de que despierte la isla.</p>
+          <ul><li>Yoga y entrenadores personales</li><li>Fisioterapia y masajes a domicilio</li></ul>
+        </div>
+      </article>
+      <article class="momento m-manana" data-tono="claro">
+        <div class="foto calida"><img src="assets/fotos/puerto-barcos.jpg" alt="Barcos en el puerto" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta" style="color:var(--gris)">Un día en Ibiza · 11:00</span>
+          <h2 class="titulo">Mañana <span class="guion">en el mar</span></h2>
+          <p class="entradilla">Un yate con patrón esperando en el puerto, rumbo a Formentera o a una cala que solo se alcanza por mar.</p>
+          <ul><li>Yates, veleros y lanchas</li><li>Coches de alta gama y chófer</li></ul>
+        </div>
+      </article>
+      <article class="momento m-tarde" data-tono="claro">
+        <div class="foto calida"><img src="assets/fotos/beach-club.jpg" alt="Beach club" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta" style="color:var(--gris)">Un día en Ibiza · 15:00</span>
+          <h2 class="titulo">Tarde <span class="guion">de beach club</span></h2>
+          <p class="entradilla">La mesa reservada, el chiringuito de siempre o la terraza del momento. Sin colas, sin llamadas, sin esperas.</p>
+          <ul><li>Beach clubs y chiringuitos</li><li>Belleza y peluquería a domicilio</li></ul>
+        </div>
+      </article>
+      <article class="momento m-atardecer">
+        <div class="foto calida"><img src="assets/fotos/atardecer-mar.jpg" alt="Atardecer en Ibiza" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">Un día en Ibiza · 20:30</span>
+          <h2 class="titulo">Atardecer <span class="guion">dorado</span></h2>
+          <p class="entradilla" style="color:var(--gris-claro)">Un chef privado en la villa, una cena en el restaurante más solicitado o la puesta de sol desde el agua.</p>
+          <ul><li>Chefs privados</li><li>Restaurantes y reservas</li></ul>
+        </div>
+      </article>
+      <article class="momento m-noche">
+        <div class="foto calida"><img src="assets/fotos/resort-noche.jpg" alt="Noche en Ibiza" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">Un día en Ibiza · 00:00</span>
+          <h2 class="titulo">Noche <span class="guion">privada</span></h2>
+          <p class="entradilla" style="color:var(--gris-claro)">Acceso y mesa en los clubs de la isla, traslados discretos y seguridad privada con profesionales autorizados.</p>
+          <ul><li>Clubs y eventos</li><li>Transfers y seguridad privada</li></ul>
+          <p style="margin-top:34px"><a class="boton" href="concierge.html">Tailor-Made Concierge</a></p>
+        </div>
+      </article>
+      <div class="reloj" aria-hidden="true">
+        <svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0,60 Q500,-54 1000,60"/><path class="recorrido" d="M0,60 Q500,-54 1000,60" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <span class="sol"></span>
+        <div class="horas"><span>amanecer</span><span>mañana</span><span>tarde</span><span>atardecer</span><span>noche</span></div>
+      </div>
     </div>
   </section>
 
   <!-- DEVELOPERS -->
-  <section class="fondo-oscuro">
+  <section class="bloque oscuro dev-inicio">
     <div class="contenedor">
-      <div class="cab-seccion">
-        <div><p class="etiqueta">Developers</p><h2 class="titulo">Financiación y desarrollo de proyectos, de principio a fin</h2></div>
-        <p class="entradilla">Con acceso a un banco privado que financia exclusivamente a promotores, constructores y empresas, y un equipo de profesionales para cada fase del proyecto.</p>
-      </div>
-      <div class="rejilla-servicios">
-        <div class="servicio aparece"><h3>Banca privada</h3><p>Financiación para promotores, constructores y empresas.</p></div>
-        <div class="servicio aparece"><h3>Promoción y construcción</h3><p>Promotores y constructores de confianza.</p></div>
-        <div class="servicio aparece"><h3>Arquitectura e ingeniería</h3><p>Arquitectos, aparejadores, ingenieros y técnicos.</p></div>
-        <div class="servicio aparece"><h3>Interiorismo</h3><p>Diseñadores de interiores para cada tipo de proyecto.</p></div>
-        <div class="servicio aparece"><h3>Legal y notarial</h3><p>Abogados y notarías especializados.</p></div>
-        <div class="servicio aparece"><h3>Administración</h3><p>Relación con ayuntamientos y organismos públicos.</p></div>
-      </div>
-      <p style="margin-top:52px;"><a class="boton claro" href="developers.html">Descubrir Developers</a></p>
-    </div>
-  </section>
-
-  <!-- VALORES -->
-  <section>
-    <div class="contenedor">
-      <div class="cab-seccion">
-        <div><p class="etiqueta">Nuestra forma de trabajar</p><h2 class="titulo">Cuatro principios, en cada operación</h2></div>
-      </div>
-      <div class="etapas">
-        <div class="etapa aparece"><div class="num">I</div><h3>Independencia</h3><p>Asesoramos sin conflictos de interés, defendiendo únicamente los intereses de nuestro cliente.</p></div>
-        <div class="etapa aparece"><div class="num">II</div><h3>Discreción</h3><p>Confidencialidad absoluta en cada conversación, cada propiedad y cada operación.</p></div>
-        <div class="etapa aparece"><div class="num">III</div><h3>Transparencia</h3><p>Información clara y honesta en todas las etapas del proceso.</p></div>
-        <div class="etapa aparece"><div class="num">IV</div><h3>Conocimiento</h3><p>Veinte años de experiencia y un profundo conocimiento del mercado local e internacional.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EQUIPO (textos provisionales: pendientes de validar por cada persona) -->
-  <section class="fondo-blanco" id="equipo">
-    <div class="contenedor">
-      <div class="cab-seccion">
-        <div><p class="etiqueta">Equipo</p><h2 class="titulo">Un equipo reducido, senior y cercano</h2></div>
-        <p class="entradilla">Trabajamos con una estructura ágil: pocas personas, mucha experiencia y una red de profesionales de confianza.</p>
-      </div>
-      <div class="equipo">
-        <article class="persona aparece"><div class="retrato" aria-hidden="true">TA</div><h3>Nombre Apellido</h3><p class="cargo">Fundadora · Dirección general</p>
-          <p>Más de 20 años en Real Estate y Hospitality. Dirige la relación con clientes, inversiones, ventas, alquileres y el desarrollo de negocio en Ibiza y Madrid.</p></article>
-        <article class="persona aparece"><div class="retrato" aria-hidden="true">R</div><h3>Rossana</h3><p class="cargo">Socia · Developers</p>
-          <p>Socia del área de Developers. Coordina la relación con la banca privada y la financiación de promotores, constructores y empresas.</p></article>
-        <article class="persona aparece"><div class="retrato" aria-hidden="true">R</div><h3>Roy</h3><p class="cargo">Tailor-Made Concierge</p>
-          <p>Gestiona y coordina los servicios de concierge: movilidad, seguridad, reservas y experiencias privadas en la isla.</p></article>
-        <article class="persona aparece"><div class="retrato" aria-hidden="true">ML</div><h3>María Lupotto</h3><p class="cargo">Comercial · Concierge</p>
-          <p>Apoya la gestión comercial y la atención a clientes de concierge, con un trato personal y discreto.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- MEMBERS -->
-  <section class="fondo-oscuro">
-    <div class="contenedor banda-miembros">
-      <div>
-        <p class="etiqueta">The Address · Members</p>
-        <h2 class="titulo" style="margin:18px 0 22px;">Lo mejor no siempre está publicado</h2>
-        <p class="entradilla">Regístrate una vez y accede a la información reservada a nuestros clientes y colaboradores.</p>
-        <p style="margin-top:34px;"><a class="boton claro" href="#" data-miembros>Solicitar acceso</a></p>
-      </div>
-      <ul>
-        <li>Precios y dossiers completos de cada propiedad</li>
-        <li>Propiedades off-market y en exclusiva</li>
-        <li>Proyectos e inversiones en desarrollo</li>
-        <li>Avisos personalizados según tu perfil</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <div class="contenedor contacto-rejilla">
-      <div>
-        <p class="etiqueta">Contacto</p>
-        <h2 class="titulo" style="margin:18px 0 22px;">Hablemos en privado</h2>
-        <p class="entradilla">Cuéntanos qué buscas. Te responderemos personalmente, con total confidencialidad.</p>
-        <div class="oficinas">
-          <div><h4>Ibiza</h4><p>Islas Baleares, España</p></div>
-          <div><h4>Madrid</h4><p>Madrid, España</p></div>
+      <div class="dividido" style="align-items:end">
+        <div>
+          <span class="etiqueta aparece">Developers</span>
+          <h2 class="titulo aparece" style="margin:20px 0 30px">Proyectos con <span class="guion">respaldo</span></h2>
+          <div class="texto aparece"><p>Acceso a un banco privado que financia exclusivamente a promotores, constructores y empresas, y un equipo de profesionales para cada fase: arquitectura, ingeniería, interiorismo, legal y relación con la administración.</p></div>
+          <p class="aparece" style="margin-top:40px"><a class="boton" href="developers.html">Descubrir Developers</a></p>
         </div>
+        <div class="foto ancha aparece"><img src="assets/fotos/planos.jpg" alt="Planos de un proyecto" loading="lazy"></div>
       </div>
-      <form class="form" data-form="contacto">
-        <div><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" required autocomplete="name"></div>
-        <div><label for="c-email">Correo</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-        <div><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
-        <div><label for="c-asunto">Asunto</label>
-          <select id="c-asunto" name="asunto">
-            <option value="propiedades">Busco una propiedad</option>
-            <option value="propietario">Quiero vender o alquilar mi propiedad</option>
-            <option value="inversion">Inversión / Private Office</option>
-            <option value="developers">Developers / financiación de proyectos</option>
-            <option value="concierge">Tailor-Made Concierge</option>
-            <option value="otro">Otro</option>
-          </select></div>
-        <div class="ancho"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required></textarea></div>
-        <label class="casilla ancho"><input type="checkbox" name="privacidad" required> Acepto que The Address Ibiza trate mis datos para responder a mi consulta.</label>
-        <div class="ancho"><button class="boton" type="submit">Enviar</button></div>
-        <p class="aviso ancho" aria-live="polite"></p>
-      </form>
+      <div class="cifras-grandes" style="margin-top:clamp(70px,8vw,120px)">
+        <div class="aparece"><p class="numero"><span data-cuenta="20">0</span><small>años</small></p><p>de experiencia en Real Estate y Hospitality.</p></div>
+        <div class="aparece d1"><p class="numero"><span data-cuenta="2">0</span><small>sedes</small></p><p>Ibiza y Madrid, con alcance nacional e internacional.</p></div>
+        <div class="aparece d2"><p class="numero"><span data-cuenta="1">0</span><small>interlocutor</small></p><p>para todo el proyecto, de la financiación a la entrega.</p></div>
+        <div class="aparece d3"><p class="numero"><span data-cuenta="7">0</span><small>disciplinas</small></p><p>coordinadas: banca, promoción, arquitectura, interiorismo, ingeniería, legal y administración.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS: PRIVILEGIOS -->
+  <section class="escena privilegios oscuro-2" data-escena="lista" data-grupos="1" style="height:400vh">
+    <div class="fijo">
+      <div>
+        <span class="etiqueta">The Address · Members</span>
+        <h2 class="titulo s" style="margin:16px 0 34px;color:var(--bronce)"><span class="guion" style="font-size:54px">Privilegios</span></h2>
+        <ol>
+          <li data-paso="0" data-desc="Precios, superficies y condiciones de cada propiedad, sin tener que pedirlos.">Precios y datos completos</li>
+          <li data-paso="1" data-desc="Propiedades que no se publican: solo se presentan a miembros registrados.">Colección off-market</li>
+          <li data-paso="2" data-desc="Promociones y oportunidades de inversión antes de que salgan al mercado.">Proyectos en desarrollo</li>
+          <li data-paso="3" data-desc="Dossiers en PDF sin logotipo ni contacto, en español o inglés, listos para reenviar.">Fichas ciegas en PDF</li>
+          <li data-paso="4" data-desc="Un acceso prioritario al Tailor-Made Concierge durante su estancia.">Concierge prioritario</li>
+        </ol>
+        <p class="desc"></p>
+        <p style="margin-top:20px"><a class="boton" href="#" data-miembros>Solicitar acceso</a></p>
+      </div>
+      <div class="fotos">
+        <span class="marco-linea"></span>
+        <div class="foto grande calida on" data-paso="0" style="--r:-2deg"><img src="assets/propiedades/talamanca/05.jpg" alt="" loading="lazy"></div>
+        <div class="foto grande calida" data-paso="1" style="--r:1.5deg"><img src="assets/fotos/villa-moderna.jpg" alt="" loading="lazy"></div>
+        <div class="foto grande calida" data-paso="2" style="--r:-1deg"><img src="assets/fotos/proyecto-aereo.jpg" alt="" loading="lazy"></div>
+        <div class="foto grande calida" data-paso="3" style="--r:2deg"><img src="assets/propiedades/talamanca/08.jpg" alt="" loading="lazy"></div>
+        <div class="foto grande calida" data-paso="4" style="--r:-1.5deg"><img src="assets/fotos/chofer.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONAS -->
+  <section class="bloque papel textura">
+    <div class="contenedor">
+      <div class="cab-fila">
+        <div><span class="etiqueta" style="color:var(--bronce)">La isla</span><h2 class="titulo" style="margin-top:18px">Zonas que <span class="guion">conocemos bien</span></h2></div>
+        <div class="controles-carrusel" data-carrusel="zonas"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button></div>
+      </div>
+    </div>
+    <div class="carrusel" id="zonas">
+      <article class="zona-card"><div class="foto calida"><img src="assets/propiedades/talamanca/03.jpg" alt="" loading="lazy"></div><h3><em>la ciudad</em>Ibiza · Talamanca</h3><p>A pocos minutos del puerto y de Dalt Vila, con la vida diaria de la isla a pie.</p></article>
+      <article class="zona-card"><div class="foto calida"><img src="assets/fotos/atardecer-mar.jpg" alt="" loading="lazy"></div><h3><em>el oeste</em>Sant Josep</h3><p>Calas, atardeceres y villas con vistas a Es Vedrà.</p></article>
+      <article class="zona-card"><div class="foto calida"><img src="assets/fotos/villa-moderna.jpg" alt="" loading="lazy"></div><h3><em>el interior</em>Santa Gertrudis</h3><p>Campo, fincas y casas payesas en el centro de la isla.</p></article>
+      <article class="zona-card"><div class="foto calida"><img src="assets/fotos/pergola-piscina.jpg" alt="" loading="lazy"></div><h3><em>el norte</em>Sant Joan</h3><p>La Ibiza más tranquila y natural, entre pinares y calas.</p></article>
+      <article class="zona-card"><div class="foto calida"><img src="assets/fotos/restaurante.jpg" alt="" loading="lazy"></div><h3><em>el este</em>Santa Eulària</h3><p>Ambiente familiar, puerto deportivo y buena gastronomía.</p></article>
+      <article class="zona-card"><div class="foto calida"><img src="assets/fotos/salon-historico.jpg" alt="" loading="lazy"></div><h3><em>la capital</em>Madrid</h3><p>Nuestra segunda sede, para clientes e inversores en la península.</p></article>
+    </div>
+  </section>
+
+  <!-- COMPROMISOS -->
+  <section class="escena compromisos blanco" data-escena="lista" style="height:340vh">
+    <div class="fijo">
+      <div>
+        <span class="etiqueta" style="color:var(--bronce)">Nuestra forma de trabajar</span>
+        <div class="comillas" aria-hidden="true" style="margin-top:30px">“</div>
+        <div class="cita-grande">
+          <blockquote data-paso="0" class="on"><p>Asesoramos sin conflictos de interés, defendiendo <em>únicamente</em> los intereses de nuestro cliente.</p><footer><span class="etiqueta">I · Independencia</span></footer></blockquote>
+          <blockquote data-paso="1"><p>Confidencialidad absoluta en cada conversación, cada propiedad y <em>cada</em> operación.</p><footer><span class="etiqueta">II · Discreción</span></footer></blockquote>
+          <blockquote data-paso="2"><p>Información clara y honesta en <em>todas</em> las etapas del proceso.</p><footer><span class="etiqueta">III · Transparencia</span></footer></blockquote>
+          <blockquote data-paso="3"><p>Veinte años de experiencia y un profundo conocimiento del mercado <em>local</em> e internacional.</p><footer><span class="etiqueta">IV · Conocimiento</span></footer></blockquote>
+        </div>
+        <div class="paginador"><span data-paso="0" class="on">I</span><span data-paso="1">II</span><span data-paso="2">III</span><span data-paso="3">IV</span></div>
+      </div>
+      <div class="fotos-cita">
+        <div class="foto a calida on" data-paso="0"><img src="assets/salon.jpg" alt="" loading="lazy"></div>
+        <div class="foto b calida on" data-paso="0"><img src="assets/fotos/bienestar.jpg" alt="" loading="lazy"></div>
+        <div class="foto a calida" data-paso="1"><img src="assets/fotos/interior-mar.jpg" alt="" loading="lazy"></div>
+        <div class="foto b calida" data-paso="1"><img src="assets/fotos/meditacion.jpg" alt="" loading="lazy"></div>
+        <div class="foto a calida" data-paso="2"><img src="assets/salon-terraza.jpg" alt="" loading="lazy"></div>
+        <div class="foto b calida" data-paso="2"><img src="assets/fotos/planos.jpg" alt="" loading="lazy"></div>
+        <div class="foto a calida" data-paso="3"><img src="assets/terraza-salon.jpg" alt="" loading="lazy"></div>
+        <div class="foto b calida" data-paso="3"><img src="assets/fotos/puerto-barcos.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="bloque" id="equipo">
+    <div class="contenedor">
+      <div class="cab-fila">
+        <div><span class="etiqueta" style="color:var(--bronce)">Equipo</span><h2 class="titulo" style="margin-top:18px">Pocas personas, <span class="guion">mucha experiencia</span></h2></div>
+        <p class="entradilla">Una estructura ágil y senior, con una red de profesionales de confianza para cada necesidad.</p>
+      </div>
+      <!-- Textos y retratos provisionales: pendientes de validar por cada persona -->
+      <div class="rejilla-4 equipo-inicio">
+        <article class="persona aparece"><div class="foto"><span>TA</span></div><h3>Dirección</h3><p class="cargo">Fundadora · Dirección general</p><p>Más de 20 años en Real Estate y Hospitality. Clientes, inversiones, ventas, alquileres y desarrollo de negocio.</p></article>
+        <article class="persona aparece d1"><div class="foto"><span>R</span></div><h3>Rossana</h3><p class="cargo">Socia · Developers</p><p>Coordina la relación con la banca privada y la financiación de promotores, constructores y empresas.</p></article>
+        <article class="persona aparece d2"><div class="foto"><span>R</span></div><h3>Roy</h3><p class="cargo">Tailor-Made Concierge</p><p>Gestiona y coordina los servicios de concierge y la red de proveedores en la isla.</p></article>
+        <article class="persona aparece d3"><div class="foto"><span>ML</span></div><h3>María Lupotto</h3><p class="cargo">Comercial · Concierge</p><p>Apoyo comercial y atención personal a los clientes de concierge, antes y durante su estancia.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="bloque papel">
+    <div class="contenedor">
+      <div class="cab-fila">
+        <div><span class="etiqueta" style="color:var(--bronce)">Journal</span><h2 class="titulo" style="margin-top:18px">Notas <span class="guion">desde la isla</span></h2></div>
+        <a class="enlace" href="journal.html">Todos los artículos</a>
+      </div>
+      <div class="rejilla-3" id="journal-inicio"></div>
+    </div>
+  </section>
+
+  <!-- VISITA PRIVADA -->
+  <section class="visita">
+    <div class="fondo" data-paralaje=".25"><img src="assets/fotos/interior-mar.jpg" alt="" loading="lazy"></div>
+    <div class="tarjeta-visita aparece">
+      <span class="etiqueta" style="color:var(--bronce)">Visita privada</span>
+      <h2 class="titulo m" style="margin-top:16px">Véala <span class="guion">en persona</span></h2>
+      <p>Organizamos visitas privadas y discretas, en el horario que mejor le convenga, también por videollamada.</p>
+      <a class="boton tinta" href="contacto.html?asunto=visita">Solicitar una visita</a>
     </div>
   </section>
 </main>
 
+<script src="js/journal.js"></script>
 <script>
-  const cont = document.getElementById("destacadas");
-  PROPIEDADES.filter(p => p.destacada && !p.offmarket).slice(0, 2).forEach(p => cont.appendChild(tarjetaPropiedad(p)));
-  cont.appendChild(tarjetaPrivada());
-  // Tarjeta para propietarios
-  const t = document.createElement("a");
-  t.className = "tarjeta privada aparece"; t.href = "index.html?asunto=propietario#contacto";
-  t.innerHTML = `<figure style="background: var(--piedra); color: var(--oscuro);"><div><span class="candado">Propietarios</span><p>Comercializamos tu propiedad con total discreción, con dossiers ciegos y una red privada de compradores.</p></div></figure>
-    <div class="info"><p class="zona">Vender o alquilar</p><h3>Confíanos tu propiedad</h3><p class="cifras">Contactar →</p></div>`;
-  if (cont.children.length < 3) cont.appendChild(t);
+  const r = document.getElementById("residencias");
+  PROPIEDADES.filter(p => !p.offmarket).slice(0, 2).forEach(p => r.appendChild(tarjetaPropiedad(p)));
+  r.appendChild(tarjetaPrivada());
+  if (r.children.length < 3) r.appendChild(tarjetaPropietario());
+  const j = document.getElementById("journal-inicio");
+  ARTICULOS.slice(0, 3).forEach((a, i) => j.appendChild(tarjetaArticulo(a, i)));
 </script>
 </body>
 </html>

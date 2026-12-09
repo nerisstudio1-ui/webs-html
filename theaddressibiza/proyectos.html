@@ -4,60 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — The Address Ibiza</title>
-<meta name="description" content="Promociones y oportunidades de inversión inmobiliaria en desarrollo, presentadas en privado a los miembros de The Address Ibiza.">
+<meta name="description" content="Promociones y oportunidades de inversión en desarrollo, presentadas en privado a miembros registrados.">
+<meta property="og:title" content="Projects — The Address Ibiza">
+<meta property="og:description" content="Promociones y oportunidades de inversión en desarrollo, presentadas en privado a miembros registrados.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/web.css">
 <script src="identidad/logo.js"></script>
 <script src="js/web.js"></script>
+</head>
+<body>
+
+<main>
+  <section class="portada interior">
+    <div class="diapo activa"><img src="assets/fotos/proyecto-aereo.jpg" alt="Vista aérea de una promoción" fetchpriority="high"></div>
+    <div class="contenido" style="right:var(--margen)">
+      <h1><span class="guion">en desarrollo</span>Projects</h1>
+      <div class="linea-inf"><p>Promociones y oportunidades de inversión antes de su lanzamiento. Por confidencialidad con promotores e inversores, se presentan solo a miembros.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton" href="#" data-miembros>Acceso Members</a></div></div>
+    </div>
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+  <section class="bloque textura">
+    <div class="contenedor">
+      <div class="cab-fila ">
+        <div><span class="etiqueta" style="color:var(--bronce)">Members</span><h2 class="titulo">Proyectos <span class="guion">seleccionados</span></h2></div>
+        <p class="entradilla">Cada proyecto se presenta con su dossier, su calendario y sus condiciones, en privado.</p>
+      </div>
+      <div id="proyectos"></div>
+    </div>
+  </section>
+
+  <section class="bloque oscuro">
+    <div class="contenedor">
+      <div class="cab-fila ">
+        <div><span class="etiqueta" style="color:var(--bronce)">Cómo trabajamos</span><h2 class="titulo">De la presentación <span class="guion">a la reserva</span></h2></div>
+        
+      </div>
+      <div class="servicios "><div class="servicio aparece"><h3><em>i</em>Selección</h3><p>Solo presentamos proyectos que hemos analizado: promotor, financiación, licencias y calendario.</p></div><div class="servicio aparece d1"><h3><em>ii</em>Presentación privada</h3><p>Dossier completo para miembros, con planos, calidades y condiciones.</p></div><div class="servicio aparece d2"><h3><em>iii</em>Acompañamiento</h3><p>Visitas, negociación y coordinación con abogados y asesores hasta la firma.</p></div></div>
+    </div>
+  </section>
+  <section class="visita">
+    <div class="fondo" data-paralaje=".25"><img src="assets/fotos/pergola-piscina.jpg" alt="" loading="lazy"></div>
+    <div class="tarjeta-visita aparece">
+      <span class="etiqueta" style="color:var(--bronce)">Inversores</span>
+      <h2 class="titulo m" style="margin-top:16px">Su perfil <span class="guion">de inversión</span></h2>
+      <p>Cuéntenos qué tipo de proyecto busca y le avisaremos personalmente cuando encaje con su perfil.</p>
+      <a class="boton tinta" href="contacto.html?asunto=inversion">Contarnos su perfil</a>
+    </div>
+  </section>
+</main>
 <script>
   /* PROYECTOS — editar solo esta lista. Solo los ven los miembros registrados.
      { titulo: "...", zona: "...", estado: "En desarrollo" | "Próximamente" | "Comercializando",
        tipo: "Villas", unidades: 6, entrega: "2028", foto: "assets/proyectos/....jpg", resumen: "..." } */
   const PROYECTOS = [];
-</script>
-</head>
-<body>
-<main>
-  <header class="cab-pagina">
-    <div class="contenedor">
-      <p class="etiqueta">Projects</p>
-      <h1 class="titulo">Proyectos e inversiones en desarrollo</h1>
-      <p class="entradilla">Promociones, rehabilitaciones y oportunidades de inversión que presentamos en privado a nuestros miembros y a una red seleccionada de inversores.</p>
-    </div>
-  </header>
-  <section style="padding-top: clamp(40px, 5vw, 64px);">
-    <div class="contenedor" id="proyectos"></div>
-  </section>
-  <section class="fondo-oscuro">
-    <div class="contenedor banda-miembros">
-      <div>
-        <p class="etiqueta">Developers</p>
-        <h2 class="titulo" style="margin:18px 0 22px;">¿Promotor, constructor o propietario de suelo?</h2>
-        <p class="entradilla">Financiamos y desarrollamos proyectos con banca privada y un equipo para cada fase.</p>
-      </div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="boton claro" href="developers.html">Descubrir Developers</a>
-      </div>
-    </div>
-  </section>
-</main>
-<script>
   const cont = document.getElementById("proyectos");
   if (!miembro()) {
-    cont.innerHTML = `<div class="banda-miembros" style="border:1px solid var(--linea); padding: clamp(28px, 4vw, 56px); background: var(--blanco);">
-      <div><p class="etiqueta">Acceso privado</p><h2 class="titulo m" style="margin:16px 0 18px;">Los proyectos se presentan solo a miembros</h2>
-      <p class="entradilla">Por confidencialidad con promotores e inversores, los detalles de cada proyecto están reservados a usuarios registrados.</p></div>
-      <div><a class="boton" href="#" data-miembros>Solicitar acceso</a></div></div>`;
+    cont.innerHTML = `<div class="caja-privada aparece"><span class="etiqueta" style="color:var(--bronce)">Acceso privado</span>
+      <h2 class="titulo m" style="margin-top:16px">Reservado <span class="guion">a miembros</span></h2>
+      <p class="entradilla">Por confidencialidad con promotores e inversores, los detalles de cada proyecto están reservados a usuarios registrados.</p>
+      <a class="boton tinta" href="#" data-miembros>Solicitar acceso</a></div>`;
   } else if (!PROYECTOS.length) {
-    cont.innerHTML = `<div style="border:1px solid var(--linea); padding: clamp(28px, 4vw, 56px); background: var(--blanco);">
-      <p class="etiqueta">Members</p><h2 class="titulo m" style="margin:16px 0 18px;">Nuevos proyectos en preparación</h2>
-      <p class="entradilla">Estamos preparando la presentación de los próximos proyectos. Te avisaremos personalmente según tu perfil de inversión.</p>
-      <p style="margin-top:28px;"><a class="enlace" href="index.html?asunto=inversion#contacto">Contarnos qué tipo de inversión buscas</a></p></div>`;
+    cont.innerHTML = `<div class="caja-privada aparece"><span class="etiqueta" style="color:var(--bronce)">Members</span>
+      <h2 class="titulo m" style="margin-top:16px">Nuevos proyectos <span class="guion">en preparación</span></h2>
+      <p class="entradilla">Estamos preparando la presentación de los próximos proyectos. Le avisaremos personalmente según su perfil de inversión.</p>
+      <a class="boton tinta" href="contacto.html?asunto=inversion">Contarnos su perfil</a></div>`;
   } else {
-    cont.innerHTML = `<div class="rejilla-propiedades">${PROYECTOS.map(p => `
-      <article class="tarjeta"><figure><img src="${p.foto}" alt="" loading="lazy"><span class="sello">${p.estado}</span></figure>
-      <div class="info"><p class="zona">${p.zona}</p><h3>${p.titulo}</h3><p class="cifras">${[p.tipo, p.unidades && p.unidades + " unidades", p.entrega && "Entrega " + p.entrega].filter(Boolean).join(" · ")}</p>
-      <p style="color:var(--gris); font-size:15px; margin-top:10px;">${p.resumen || ""}</p></div></article>`).join("")}</div>`;
+    cont.innerHTML = `<div class="rejilla-3">${PROYECTOS.map(p => `
+      <article class="residencia aparece"><div class="foto calida"><img src="${p.foto}" alt="" loading="lazy"><span class="sello">${p.estado}</span></div>
+      <div class="pie-tarjeta"><h3>${p.titulo}</h3><span class="zona">${p.zona}</span></div>
+      <p class="cifras">${[p.tipo, p.unidades && p.unidades + " unidades", p.entrega && "Entrega " + p.entrega].filter(Boolean).join(" · ")}</p>
+      <p style="color:var(--gris);font-size:14px;margin-top:10px">${p.resumen || ""}</p></article>`).join("")}</div>`;
   }
 </script>
 </body>

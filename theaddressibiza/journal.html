@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — The Address Ibiza</title>
+<meta name="description" content="Notas sobre el mercado inmobiliario de Ibiza, guías para comprar e invertir y la vida en la isla.">
+<meta property="og:title" content="Journal — The Address Ibiza">
+<meta property="og:description" content="Notas sobre el mercado inmobiliario de Ibiza, guías para comprar e invertir y la vida en la isla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script src="identidad/logo.js"></script>
+<script src="js/web.js"></script>
+</head>
+<body>
+
+<main>
+  <section class="portada interior">
+    <div class="diapo activa"><img src="assets/fotos/restaurante.jpg" alt="" fetchpriority="high"></div>
+    <div class="contenido" style="right:var(--margen)">
+      <h1><span class="guion">notas desde la isla</span>Journal</h1>
+      <div class="linea-inf"><p>Mercado, guías y vida en Ibiza. Textos breves, escritos con calma.</p></div>
+    </div>
+    <span class="indicador" aria-hidden="true"></span>
+  </section>
+  <section class="bloque papel">
+    <div class="contenedor"><div class="rejilla-2" id="lista-journal" style="row-gap:70px"></div></div>
+  </section>
+</main>
+<script src="js/journal.js"></script>
+<script>const l = document.getElementById("lista-journal"); ARTICULOS.forEach((a, i) => l.appendChild(tarjetaArticulo(a, i)));</script>
+</body>
+</html>
