@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Address Ibiza — Presentación</title>
+<meta name="description" content="THE ADDRESS IBIZA — Private Real Estate & Investment Advisory. Ibiza · Madrid · Spain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Formato dossier A4 apaisado, siguiendo el estilo del "Private Dossier" de la agencia */
+  :root {
+    --granate: #72182b;
+    --crema: #f6f2eb;
+    --linea: #d8cfc4;
+    --texto: #5f5a55;
+    --suave: #a49d95;
+    --mapa: #d3c6b8;
+  }
+  @page { size: 297mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e6e1d9; font-family: "Montserrat", system-ui, sans-serif; font-weight: 300; color: var(--texto);
+    -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  img { display: block; }
+
+  .pagina {
+    position: relative; width: 297mm; height: 210mm; overflow: hidden; background: var(--crema);
+    margin: 10mm auto; box-shadow: 0 4px 24px rgba(0,0,0,.08); page-break-after: always; break-after: page;
+  }
+  @media print { body { background: none; } .pagina { margin: 0; box-shadow: none; } }
+
+  /* Elementos comunes */
+  .titulo { font-size: 10.5pt; font-weight: 400; letter-spacing: .32em; text-transform: uppercase; color: var(--granate); }
+  .cabecera { position: absolute; left: 17mm; right: 17mm; top: 22mm; padding-bottom: 7mm; border-bottom: .4pt solid var(--linea); }
+  .pie {
+    position: absolute; left: 17mm; right: 17mm; bottom: 9mm; padding-top: 3mm; border-top: .4pt solid var(--linea);
+    display: flex; justify-content: space-between; font-size: 5.8pt; letter-spacing: .3em; text-transform: uppercase; color: var(--suave);
+  }
+  .texto p { font-size: 8.4pt; line-height: 1.85; margin-bottom: 4.2mm; }
+  .texto p:last-child { margin-bottom: 0; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Portada y contraportada */
+  .portada .foto { height: 78.5%; }
+  .banda {
+    position: absolute; left: 0; right: 0; bottom: 0; background: var(--granate); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .portada .banda { height: 21.5%; }
+  .contra .banda { top: 0; }
+  .marca { font-size: 17pt; font-weight: 300; letter-spacing: .42em; margin-right: -.42em; }
+  .banda .filete { width: 50mm; height: .5pt; background: rgba(255,255,255,.55); margin: 4.6mm 0 4mm; }
+  .banda .sub { font-size: 6.4pt; letter-spacing: .34em; margin-right: -.34em; color: rgba(255,255,255,.62); text-transform: uppercase; }
+  .banda .sub + .sub { margin-top: 2.6mm; }
+  .contra .marca { font-size: 19pt; }
+  .contra .servicios { max-width: 200mm; line-height: 2.3; margin-top: 8mm; }
+
+  /* Texto + foto (mitad y mitad) */
+  .mitad { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; }
+  .mitad img { width: 100%; height: 100%; object-fit: cover; }
+  .columna { position: absolute; left: 17mm; width: 113mm; top: 22mm; bottom: 9mm; }
+  .columna .titulo { padding-bottom: 4mm; position: relative; }
+  .columna .titulo::after { content: ""; position: absolute; left: 0; bottom: 0; width: 12mm; height: .4pt; background: var(--granate); opacity: .6; }
+  .columna .texto { margin-top: 20mm; max-width: 104mm; }
+  .columna .pie { left: 0; right: 0; bottom: 0; }
+
+  /* Tabla de datos (estilo "Key facts") */
+  .datos { position: absolute; left: 17mm; top: 56mm; width: 132mm; list-style: none; }
+  .datos li { display: grid; grid-template-columns: 50mm 1fr; align-items: baseline; padding: 4.6mm 0 3.6mm; border-bottom: .4pt solid var(--linea); }
+  .datos li:first-child { padding-top: 0; }
+  .datos b { font-weight: 500; font-size: 6.6pt; letter-spacing: .3em; text-transform: uppercase; color: var(--granate); }
+  .datos span { font-size: 7.6pt; letter-spacing: .2em; text-transform: uppercase; }
+  .mapa { position: absolute; right: 22mm; top: 66mm; width: 104mm; }
+  .mapa img { width: 100%; height: auto; }
+  .punto { position: absolute; width: 13mm; height: 13mm; border-radius: 50%; background: var(--granate); opacity: .82; transform: translate(-50%, -50%); }
+  .punto-leyenda { position: absolute; font-size: 6pt; letter-spacing: .3em; text-transform: uppercase; color: var(--granate); font-weight: 500; white-space: nowrap; }
+
+  /* Bloques 2 × 2 (estilo "Details") */
+  .bloques { position: absolute; left: 17mm; right: 17mm; top: 62mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 12mm; }
+  .bloque { border-top: .4pt solid var(--linea); padding-top: 4.4mm; }
+  .bloque h3 { font-size: 6.6pt; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--granate); margin-bottom: 3.4mm; }
+  .bloque p { font-size: 7.8pt; line-height: 1.8; max-width: 112mm; }
+
+  /* Lista de etapas */
+  .etapas { position: absolute; left: 17mm; right: 17mm; top: 70mm; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10mm; }
+  .etapa { border-top: .4pt solid var(--linea); padding-top: 5mm; }
+  .etapa .num { font-size: 22pt; font-weight: 300; color: var(--granate); letter-spacing: .05em; margin-bottom: 6mm; }
+  .etapa h3 { font-size: 6.6pt; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--granate); margin-bottom: 3.4mm; line-height: 1.7; }
+  .etapa p { font-size: 7.6pt; line-height: 1.8; }
+  .cita { position: absolute; left: 17mm; right: 17mm; bottom: 30mm; font-size: 9pt; line-height: 1.9; letter-spacing: .02em; max-width: 190mm; }
+
+  /* Valores */
+  .valores { position: absolute; left: 17mm; right: 17mm; top: 72mm; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .valor { text-align: center; padding: 0 6mm; border-left: .4pt solid var(--linea); }
+  .valor:first-child { border-left: 0; }
+  .valor h3 { font-size: 9pt; font-weight: 400; letter-spacing: .34em; text-transform: uppercase; color: var(--granate); margin: 0 0 6mm; }
+  .valor p { font-size: 7.6pt; line-height: 1.85; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pagina portada">
+  <img class="foto" src="../assets/portada.jpg" alt="">
+  <div class="banda">
+    <h1 class="marca">THE ADDRESS IBIZA</h1>
+    <div class="filete"></div>
+    <p class="sub">Private Real Estate &amp; Investment Advisory</p>
+    <p class="sub">Ibiza &nbsp; | &nbsp; Madrid &nbsp; | &nbsp; Spain</p>
+  </div>
+</section>
+
+<!-- 2 · LA FIRMA -->
+<section class="pagina">
+  <div class="columna">
+    <h2 class="titulo">The Firm</h2>
+    <div class="texto">
+      <p>THE ADDRESS IBIZA es una consultora inmobiliaria independiente especializada en representación, intermediación y asesoramiento inmobiliario en Ibiza y Madrid.</p>
+      <p>Con 20 años de experiencia en Real Estate y Hospitality, ofrecemos un servicio personalizado dirigido a propietarios privados, family offices, promotores, arquitectos, despachos jurídicos y gestores patrimoniales.</p>
+      <p>Un servicio basado en la independencia, la discreción, la transparencia y un profundo conocimiento del mercado inmobiliario local e internacional.</p>
+    </div>
+    <div class="pie"><span>The Address Ibiza</span><span></span></div>
+  </div>
+  <div class="mitad"><img src="../assets/terraza-vertical.jpg" alt=""></div>
+</section>
+
+<!-- 3 · EN CIFRAS -->
+<section class="pagina">
+  <div class="cabecera"><h2 class="titulo">Key Facts</h2></div>
+  <ul class="datos">
+    <li><b>Firma</b><span>Consultora independiente</span></li>
+    <li><b>Experiencia</b><span>20 años</span></li>
+    <li><b>Sectores</b><span>Real Estate &amp; Hospitality</span></li>
+    <li><b>Oficinas</b><span>Ibiza · Madrid</span></li>
+    <li><b>Mercados</b><span>Ibiza y mercados seleccionados</span></li>
+    <li><b>Operaciones</b><span>Venta · Alquiler · Inversión</span></li>
+    <li><b>Enfoque</b><span>Exclusivas · Off-market</span></li>
+  </ul>
+  <div class="mapa">
+    <img src="../assets/mapa-ibiza.png" alt="Mapa de Ibiza">
+    <span class="punto" style="left: 72.5%; top: 64%;"></span>
+  </div>
+  <div class="pie"><span>The Address Ibiza</span><span>Key Facts</span></div>
+</section>
+
+<!-- 4 · FOTO -->
+<section class="pagina"><img class="foto" src="../assets/terraza-comedor.jpg" alt=""></section>
+
+<!-- 5 · CÓMO TRABAJAMOS -->
+<section class="pagina">
+  <div class="cabecera"><h2 class="titulo">Our Approach</h2></div>
+  <div class="etapas">
+    <div class="etapa"><div class="num">01</div><h3>Identificación<br>de oportunidades</h3><p>Analizamos el mercado y localizamos las propiedades y operaciones que encajan con cada cliente, incluidas las que no salen al mercado.</p></div>
+    <div class="etapa"><div class="num">02</div><h3>Estrategia de<br>comercialización</h3><p>Definimos cómo, a quién y con qué discreción se presenta cada propiedad para llegar al comprador o inquilino adecuado.</p></div>
+    <div class="etapa"><div class="num">03</div><h3>Negociación</h3><p>Representamos los intereses de nuestro cliente con independencia, transparencia y conocimiento del mercado local e internacional.</p></div>
+    <div class="etapa"><div class="num">04</div><h3>Cierre<br>de la operación</h3><p>Coordinamos a abogados, asesores fiscales y demás profesionales hasta la firma y el cierre de la operación.</p></div>
+  </div>
+  <p class="cita">Acompañamos a nuestros clientes de principio a fin: compraventa y alquiler de propiedades exclusivas, villas de lujo, inversiones inmobiliarias y oportunidades off-market en Ibiza y otros mercados seleccionados.</p>
+  <div class="pie"><span>The Address Ibiza</span><span>Our Approach</span></div>
+</section>
+
+<!-- 6 · SERVICIOS -->
+<section class="pagina">
+  <div class="cabecera"><h2 class="titulo">Services</h2></div>
+  <div class="bloques">
+    <div class="bloque"><h3>Real Estate Brokerage</h3><p>Compraventa y alquiler de propiedades exclusivas y villas de lujo, inversiones inmobiliarias y oportunidades off-market en Ibiza, Madrid y otros mercados seleccionados.</p></div>
+    <div class="bloque"><h3>Private Office</h3><p>Asesoramiento inmobiliario privado y personalizado en transacciones de alto valor, inversión fuera del mercado y estrategia de cartera a largo plazo.</p></div>
+    <div class="bloque"><h3>Property &amp; Project Advisory</h3><p>Una red de abogados urbanistas, asesores fiscales, arquitectos, gestores de proyectos y administradores de fincas para cada etapa del proyecto.</p></div>
+    <div class="bloque"><h3>Concierge &amp; Hospitality</h3><p>Servicios personalizados de concierge y hospitality, con atención y soluciones adaptadas a clientes nacionales e internacionales.</p></div>
+  </div>
+  <div class="pie"><span>The Address Ibiza</span><span>Services</span></div>
+</section>
+
+<!-- 7 · PRIVATE OFFICE -->
+<section class="pagina">
+  <div class="columna">
+    <h2 class="titulo">Private Office</h2>
+    <div class="texto">
+      <p>Nuestra Private Office ofrece asesoramiento inmobiliario privado y personalizado a clientes que valoran la confidencialidad, la independencia y una visión estratégica del mercado.</p>
+      <p>Proporcionamos acompañamiento especializado en transacciones inmobiliarias de alto valor, oportunidades de inversión fuera del mercado y estrategias de inversión y gestión de cartera a largo plazo.</p>
+      <p>Todo ello bajo los más altos estándares de discreción y confidencialidad.</p>
+    </div>
+    <div class="pie"><span>The Address Ibiza</span><span></span></div>
+  </div>
+  <div class="mitad"><img src="../assets/salon-terraza.jpg" alt=""></div>
+</section>
+
+<!-- 8 · FOTO -->
+<section class="pagina"><img class="foto" src="../assets/terraza-salon.jpg" alt=""></section>
+
+<!-- 9 · PROPERTY & PROJECT ADVISORY + CONCIERGE -->
+<section class="pagina">
+  <div class="columna">
+    <h2 class="titulo">Advisory &amp; Hospitality</h2>
+    <div class="texto">
+      <p><b style="font-weight:500; color: var(--granate); letter-spacing: .26em; font-size: 6.6pt;">PROPERTY &amp; PROJECT ADVISORY</b></p>
+      <p>Contamos con una red de colaboradores especializados que incluye abogados urbanistas, asesores fiscales, arquitectos, gestores de proyectos y administradores de fincas, conectando a cada cliente con la experiencia profesional adecuada en cada etapa de su proyecto inmobiliario.</p>
+      <p style="margin-top: 9mm;"><b style="font-weight:500; color: var(--granate); letter-spacing: .26em; font-size: 6.6pt;">CONCIERGE &amp; HOSPITALITY</b></p>
+      <p>Completamos nuestra propuesta con servicios personalizados de concierge y hospitality, ofreciendo atención y soluciones adaptadas a las necesidades de nuestros clientes nacionales e internacionales.</p>
+    </div>
+    <div class="pie"><span>The Address Ibiza</span><span></span></div>
+  </div>
+  <div class="mitad"><img src="../assets/salon.jpg" alt=""></div>
+</section>
+
+<!-- 10 · CLIENTES -->
+<section class="pagina">
+  <div class="cabecera"><h2 class="titulo">Our Clients</h2></div>
+  <ul class="datos" style="width: 150mm;">
+    <li><b>01</b><span>Propietarios privados</span></li>
+    <li><b>02</b><span>Family offices</span></li>
+    <li><b>03</b><span>Promotores</span></li>
+    <li><b>04</b><span>Arquitectos</span></li>
+    <li><b>05</b><span>Despachos jurídicos</span></li>
+    <li><b>06</b><span>Gestores patrimoniales</span></li>
+    <li><b>07</b><span>Inversores nacionales e internacionales</span></li>
+  </ul>
+  <div class="mapa" style="right: 30mm; top: 64mm; width: 82mm;">
+    <div class="texto"><p>Un servicio personalizado, de principio a fin, para quienes buscan comprar, vender, alquilar o invertir con un único interlocutor de confianza.</p></div>
+  </div>
+  <div class="pie"><span>The Address Ibiza</span><span>Our Clients</span></div>
+</section>
+
+<!-- 11 · VALORES -->
+<section class="pagina">
+  <div class="cabecera"><h2 class="titulo">Our Values</h2></div>
+  <div class="valores">
+    <div class="valor"><h3>Independencia</h3><p>Asesoramos sin conflictos de interés, con el único objetivo de proteger los intereses de nuestro cliente.</p></div>
+    <div class="valor"><h3>Discreción</h3><p>Confidencialidad absoluta en cada conversación, cada propiedad y cada operación.</p></div>
+    <div class="valor"><h3>Transparencia</h3><p>Información clara y honesta en todas las etapas del proceso.</p></div>
+    <div class="valor"><h3>Conocimiento</h3><p>Veinte años en Real Estate y Hospitality y un profundo conocimiento del mercado local e internacional.</p></div>
+  </div>
+  <div class="pie"><span>The Address Ibiza</span><span>Our Values</span></div>
+</section>
+
+<!-- 12 · CONTRAPORTADA -->
+<section class="pagina contra">
+  <div class="banda">
+    <p class="marca">THE ADDRESS IBIZA</p>
+    <div class="filete"></div>
+    <p class="sub">Ibiza &nbsp; · &nbsp; Madrid &nbsp; · &nbsp; Spain</p>
+    <p class="sub servicios">Private Advisor &nbsp;|&nbsp; Luxury Real Estate Broker &nbsp;|&nbsp; Property Sales &amp; Rentals &nbsp;|&nbsp; Real Estate Investments &nbsp;|&nbsp; Exclusive Properties &nbsp;|&nbsp; Off-Market Opportunities &nbsp;|&nbsp; Private Office &nbsp;|&nbsp; Property &amp; Project Advisory &nbsp;|&nbsp; Concierge &amp; Hospitality</p>
+  </div>
+</section>
+
+</body>
+</html>

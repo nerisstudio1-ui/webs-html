@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Address Ibiza — Firmas de correo</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #faf8f4; color: #2b2622; font-family: "Montserrat", system-ui, sans-serif; font-weight: 300; font-size: 15px; line-height: 1.7; }
+  .contenedor { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-family: "Italiana", serif; font-weight: 400; font-size: 44px; margin: 8px 0 16px; line-height: 1.1; }
+  .etiqueta { font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: #77706a; margin: 0; }
+  p { margin: 0 0 12px; }
+  .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 8px; }
+  label { font-size: 12px; color: #77706a; display: block; }
+  input { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid #ddd5cb; background: #fff; box-sizing: border-box; }
+  .firma-caja { background: #fff; border: 1px solid #ddd5cb; padding: 28px; margin-top: 14px; }
+  .bloque { margin-top: 44px; }
+  button { font: inherit; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: 11px 18px; margin-top: 12px; border: 0; background: #2b2622; color: #fff; cursor: pointer; }
+  button.ok { background: #4c6b4f; }
+  ol { padding-left: 20px; } li { margin-bottom: 6px; }
+  .pasos { margin-top: 56px; border-top: 1px solid #ddd5cb; padding-top: 32px; }
+  .pasos h2 { font-family: "Italiana", serif; font-weight: 400; font-size: 28px; margin: 24px 0 8px; }
+  @media (max-width: 640px) { .datos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <p class="etiqueta">The Address Ibiza · Firma de correo</p>
+  <h1>Firmas de correo</h1>
+  <p>Escribe tus datos y la firma se actualiza sola. Después pulsa «Copiar firma» y pégala en Mail (Mac), en el iPhone o en el webmail de IONOS (instrucciones abajo).</p>
+
+  <div class="datos">
+    <div><label>Nombre y apellidos</label><input id="nombre" value="Nombre Apellido"></div>
+    <div><label>Cargo</label><input id="cargo" value="Founder &amp; Private Advisor"></div>
+    <div><label>Teléfono</label><input id="telefono" value="+34 600 000 000"></div>
+    <div><label>Correo</label><input id="email" value="nombre@dominio.com"></div>
+    <div><label>Web</label><input id="web" value="www.theaddressibiza.com"></div>
+    <div><label>Instagram</label><input id="instagram" value="@theaddressibiza"></div>
+  </div>
+
+  <div id="firmas"></div>
+
+  <div class="pasos">
+    <p class="etiqueta">Instrucciones</p>
+    <h2>Mail en el Mac</h2>
+    <ol>
+      <li>Abre Mail › Ajustes › Firmas y elige tu cuenta.</li>
+      <li>Pulsa «+», ponle un nombre y desmarca «Usar siempre mi tipo de letra por omisión».</li>
+      <li>Borra el texto de ejemplo y pega la firma (⌘V).</li>
+    </ol>
+    <h2>iPhone</h2>
+    <ol>
+      <li>Abre esta página en el iPhone, copia la firma y ve a Ajustes › Apps › Mail › Firma.</li>
+      <li>Pega la firma. Si pierde el formato, agita el móvil y pulsa «Deshacer cambio de atributos».</li>
+    </ol>
+    <h2>Webmail de IONOS</h2>
+    <ol>
+      <li>Entra en el webmail › Ajustes (rueda dentada) › Correo › Firmas.</li>
+      <li>Crea una firma nueva y pega la firma en el editor.</li>
+    </ol>
+    <p style="margin-top:20px; color:#77706a; font-size:13.5px;">La imagen del logo se carga desde la web publicada, así que la firma solo se verá completa cuando esta carpeta esté en línea.</p>
+  </div>
+</div>
+
+<script>
+  // Dirección pública del kit (las firmas necesitan una URL absoluta para la imagen)
+  const BASE = "https://nerisstudio1-ui.github.io/webs-html/theaddressibiza/identidad/kit/";
+  const OPC = {
+    a: { nombre: "Propuesta A · Signature", color: "#5a1418", suave: "#9a7f72" },
+    b: { nombre: "Propuesta B · Private Office", color: "#72182b", suave: "#8f8780" },
+    c: { nombre: "Propuesta C · Piedra & Mar", color: "#1f2b33", suave: "#8a8278" }
+  };
+  const v = id => document.getElementById(id).value.replace(/[<>]/g, "");
+
+  function firmaHTML(op, local) {
+    const O = OPC[op], tel = v("telefono"), email = v("email"), web = v("web"), ig = v("instagram");
+    const f = "font-family:Helvetica,Arial,sans-serif;";
+    return `<table cellpadding="0" cellspacing="0" border="0" style="${f}color:#3a3530;">
+  <tr><td style="padding:0 0 10px 0;">
+    <div style="${f}font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:${O.color};">${v("nombre")}</div>
+    <div style="${f}font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:${O.suave};padding-top:2px;">${v("cargo")}</div>
+  </td></tr>
+  <tr><td style="border-top:1px solid #ddd5cb;padding:12px 0 10px 0;">
+    <img src="${local ? "kit/" : BASE}${op}/firma.png" width="190" alt="THE ADDRESS IBIZA" style="display:block;width:190px;height:auto;border:0;">
+  </td></tr>
+  <tr><td style="${f}font-size:12px;line-height:19px;color:#5f5a55;">
+    <a href="tel:${tel.replace(/\s/g, "")}" style="color:#5f5a55;text-decoration:none;">${tel}</a><br>
+    <a href="mailto:${email}" style="color:#5f5a55;text-decoration:none;">${email}</a><br>
+    <a href="https://${web.replace(/^https?:\/\//, "")}" style="color:${O.color};text-decoration:none;">${web}</a> &nbsp;·&nbsp;
+    <a href="https://instagram.com/${ig.replace("@", "")}" style="color:${O.color};text-decoration:none;">${ig}</a>
+  </td></tr>
+  <tr><td style="${f}font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:${O.suave};padding-top:10px;">Private Real Estate &amp; Investment Advisory · Ibiza · Madrid</td></tr>
+</table>`;
+  }
+
+  const cont = document.getElementById("firmas");
+  for (const op of Object.keys(OPC)) {
+    const b = document.createElement("div"); b.className = "bloque";
+    b.innerHTML = `<p class="etiqueta">${OPC[op].nombre}</p><div class="firma-caja" id="f-${op}"></div><button type="button" data-op="${op}">Copiar firma</button>`;
+    cont.appendChild(b);
+  }
+  function pintar() { for (const op of Object.keys(OPC)) document.getElementById("f-" + op).innerHTML = firmaHTML(op, true); }
+  document.querySelectorAll("input").forEach(i => i.addEventListener("input", pintar));
+  pintar();
+
+  document.addEventListener("click", async e => {
+    const btn = e.target.closest("button[data-op]"); if (!btn) return;
+    const html = firmaHTML(btn.dataset.op);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([document.getElementById("f-" + btn.dataset.op).innerText], { type: "text/plain" }) })]);
+    } catch (err) {
+      // Alternativa para navegadores sin ClipboardItem: seleccionar y copiar
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("f-" + btn.dataset.op));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges();
+    }
+    btn.textContent = "Copiada ✓"; btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "Copiar firma"; btn.classList.remove("ok"); }, 2000);
+  });
+</script>
+</body>
+</html>

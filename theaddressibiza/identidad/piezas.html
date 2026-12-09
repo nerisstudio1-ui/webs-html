@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>The Address Ibiza — piezas de logo</title>
+<!-- Dibuja una sola pieza a tamaño real: piezas.html?op=a&pieza=avatar
+     Lo usa exportar.js para generar los PNG de la carpeta kit/. -->
+<script src="logo.js"></script>
+<style>
+  html, body { margin: 0; background: transparent; }
+  #lienzo { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .linea-banner { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .42em; text-transform: uppercase; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="lienzo"></div>
+<script>
+  cargarEstilosLogo();
+  const q = new URLSearchParams(location.search);
+  const op = q.get("op") || "a", pieza = q.get("pieza") || "avatar", O = OPCIONES[op];
+  const PIEZAS = {
+    // ancho, alto, fondo (null = transparente), color del logo, tipo, ancho del logo en px
+    "avatar":          [1080, 1080, O.fondoAvatar, O.tintaAvatar, op === "c" ? "dos" : "apilado", 720],
+    "avatar-claro":    [1080, 1080, O.claro, O.oscuro, op === "c" ? "dos" : "apilado", 720],
+    "monograma":       [1080, 1080, O.fondoAvatar, O.tintaAvatar, "mono", 620],
+    "logo-claro":      [2400, 1600, null, O.claro, "apilado", 2000],
+    "logo-oscuro":     [2400, 1600, null, O.oscuro, "apilado", 2000],
+    "logo-blanco":     [2400, 1600, null, "#ffffff", "apilado", 2000],
+    "horizontal-claro":  [3000, 700, null, O.claro, "horiz", 2700],
+    "horizontal-oscuro": [3000, 700, null, O.oscuro, "horiz", 2700],
+    "firma":           [1400, 300, null, O.oscuro, "horiz", 1200],
+    "banner-linkedin": [1584, 396, O.claro, O.oscuro, "horiz", 760],
+    "portada-facebook":[1640, 624, O.oscuro, O.claro, op === "c" ? "dos" : "apilado", 520]
+  };
+  const [w, h, fondo, tinta, tipo, ancho] = PIEZAS[pieza];
+  const lienzo = document.getElementById("lienzo");
+  Object.assign(lienzo.style, { width: w + "px", height: h + "px", background: fondo || "transparent", color: tinta });
+  const logo = crearLogo(op, tipo);
+  lienzo.appendChild(logo);
+  if (pieza === "banner-linkedin") {
+    lienzo.style.justifyContent = "flex-end"; lienzo.style.paddingRight = "120px"; lienzo.style.boxSizing = "border-box";
+  }
+  if (pieza === "portada-facebook" || pieza === "banner-linkedin") {
+    const t = document.createElement("div"); t.className = "linea-banner";
+    t.textContent = "Private Real Estate & Investment Advisory · Ibiza · Madrid";
+    if (pieza === "banner-linkedin") { t.style.bottom = "34px"; t.style.textAlign = "right"; t.style.right = "120px"; t.style.left = "auto"; t.style.fontSize = "12px"; }
+    lienzo.appendChild(t);
+  }
+  // Ajusta el tamaño de letra para que el logo mida exactamente "ancho" px
+  document.fonts.ready.then(() => {
+    if (tipo === "mono") { logo.style.fontSize = ancho + "px"; }
+    else {
+      logo.style.fontSize = "100px";
+      const r = logo.getBoundingClientRect();
+      logo.style.fontSize = Math.min(100 * ancho / r.width, 100 * (h * (w === h ? .62 : .7)) / r.height) + "px";
+    }
+    document.body.dataset.listo = "1";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Address Ibiza — Propuesta de identidad visual</title>
+<meta name="robots" content="noindex">
+<script src="logo.js"></script>
+<style>
+  :root { --tinta: #2b2622; --gris: #77706a; --linea: #ddd5cb; --fondo: #faf8f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Montserrat", system-ui, sans-serif; font-weight: 300; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  .contenedor { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+  .etiqueta { font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gris); }
+  h2 { font-family: "Italiana", serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; margin: 10px 0 18px; }
+  section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--linea); }
+
+  header.portada { padding: clamp(56px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); }
+  header.portada h1 { font-family: "Italiana", serif; font-weight: 400; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.05; margin: 14px 0 22px; }
+  .intro { max-width: 62ch; color: var(--gris); font-size: 16px; }
+  .intro + .intro { margin-top: 12px; }
+
+  /* Opinión sobre el logo actual */
+  .opinion { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 28px; }
+  .opinion h3 { font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 12px; }
+  .opinion ul { margin: 0; padding-left: 18px; }
+  .opinion li { margin-bottom: 8px; }
+
+  /* Propuestas */
+  .propuesta { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--linea); }
+  .prop-cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .prop-cab p { color: var(--gris); max-width: 56ch; }
+  .recomendada { display: inline-block; font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; padding: 6px 12px; border: 1px solid currentColor; font-family: "Montserrat", sans-serif; margin-left: 12px; vertical-align: middle; }
+  .lienzos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lienzo { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+  .lienzo .lg { font-size: clamp(38px, 5.4vw, 74px); }
+  .lienzo .lg-c { font-size: clamp(22px, 3.2vw, 42px); }
+  .aplicaciones { display: grid; grid-template-columns: 1.15fr .85fr 1fr; gap: 14px; margin-top: 14px; }
+  .aplic { background: #fff; border: 1px solid var(--linea); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .aplic .etiqueta { font-size: 10px; }
+
+  /* Simulación de perfil de Instagram */
+  .perfil { display: flex; align-items: center; gap: 18px; }
+  .perfil .circulo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: center; }
+  .perfil .circulo .lg { font-size: 19px; }
+  .perfil .circulo .lg-b { font-size: 16px; }
+  .perfil .circulo .lg-c { font-size: 14px; }
+  .perfil .circulo .lg-c .sub { display: none !important; }
+  .perfil b { display: block; font-weight: 500; font-size: 14px; }
+  .perfil small { color: var(--gris); font-size: 12.5px; line-height: 1.5; display: block; }
+  .mini-circulos { display: flex; gap: 12px; align-items: center; }
+  .mini-circulos > div { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .mini-circulos .mono { font-size: 34px; }
+
+  /* Historia de Instagram */
+  .historia { position: relative; aspect-ratio: 9 / 16; max-height: 360px; margin: 0 auto; overflow: hidden; border-radius: 10px; }
+  .historia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .historia::after { content: ""; position: absolute; inset: 45% 0 0 0; background: linear-gradient(to bottom, transparent, rgba(20,16,14,.55)); }
+  .historia .lg-c { font-size: 15px; }
+  .historia .lg { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); font-size: 26px; text-shadow: 0 1px 12px rgba(0,0,0,.18); z-index: 1; }
+
+  .paleta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color { flex: 1 1 70px; }
+  .color i { display: block; height: 54px; border: 1px solid rgba(0,0,0,.06); }
+  .color span { display: block; font-size: 11.5px; margin-top: 6px; line-height: 1.4; }
+  .color small { color: var(--gris); font-size: 11px; }
+  .tipos { font-size: 13px; color: var(--gris); }
+  .descargas { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+  .descargas a { text-decoration: none; border-bottom: 1px solid var(--linea); }
+  .descargas a:hover { border-color: currentColor; }
+
+  /* Tabla de uso */
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gris); }
+  td code { font-size: 12.5px; background: #f0ebe3; padding: 2px 6px; }
+  .nota { color: var(--gris); font-size: 13.5px; margin-top: 16px; max-width: 80ch; }
+  footer { padding: 40px 0 60px; color: var(--gris); font-size: 12.5px; border-top: 1px solid var(--linea); }
+
+  @media (max-width: 860px) {
+    .opinion, .lienzos, .aplicaciones { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="contenedor">
+    <p class="etiqueta">The Address Ibiza · Identidad visual · Propuesta 1</p>
+    <h1>Tres caminos para<br>una misma marca</h1>
+    <p class="intro">Partimos de tu logo y de los colores del dossier que te gusta (granate, crema y piedra). Hemos preparado tres alternativas: una que depura tu logo actual y dos que proponen otro camino. Cada una incluye ya los archivos para Instagram, LinkedIn, Facebook, historias y firma de correo.</p>
+    <p class="intro">Elige la que más te represente (o dinos qué mezclarías) y cerramos la identidad a partir de ahí.</p>
+  </div>
+</header>
+
+<section>
+  <div class="contenedor">
+    <p class="etiqueta">Nuestra opinión</p>
+    <h2>Sobre tu logo actual</h2>
+    <div class="opinion">
+      <div>
+        <h3>Lo que funciona</h3>
+        <ul>
+          <li>El granate y el crema son elegantes y encajan con el dossier que te gusta.</li>
+          <li>La letra fina de «ADDRESS» transmite lujo y calma.</li>
+          <li>El «Ibiza» manuscrito le da un punto personal y mediterráneo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que mejoraríamos</h3>
+        <ul>
+          <li>La letra manuscrita se lee mal en tamaños pequeños: foto de perfil, favicon, firma en el móvil.</li>
+          <li>El signo «+» entre ADDRESS e Ibiza no aporta y despista.</li>
+          <li>El manuscrito tiene un aire más de boda u hotel boutique que de asesoría de inversión. Para Developers (banca, promotores, family offices) conviene una imagen más sobria.</li>
+          <li>Hace falta una versión horizontal y un monograma para usos pequeños.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="propuestas"></div>
+
+<section>
+  <div class="contenedor">
+    <p class="etiqueta">Kit de archivos</p>
+    <h2>Qué archivo usar en cada sitio</h2>
+    <p class="intro">Cada propuesta tiene su carpeta de archivos con los mismos nombres. Los marcados como «transparente» no tienen fondo: son los que se pegan encima de fotos, historias o publicaciones.</p>
+    <table>
+      <thead><tr><th>Dónde</th><th>Archivo</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Foto de perfil de Instagram, LinkedIn, Facebook y WhatsApp Business</td><td><code>avatar.png</code></td><td>1080 × 1080. El logo está centrado para que no se corte en el círculo.</td></tr>
+        <tr><td>Perfil alternativo / favicon / sello pequeño</td><td><code>monograma.png</code></td><td>Para cuando el logo completo quede demasiado pequeño.</td></tr>
+        <tr><td>Historias y publicaciones sobre fotos</td><td><code>logo-claro.png</code> · <code>logo-blanco.png</code></td><td>Transparente. Sobre fotos luminosas, el oscuro.</td></tr>
+        <tr><td>Documentos, presentaciones y fondos claros</td><td><code>logo-oscuro.png</code></td><td>Transparente, en el color de la marca.</td></tr>
+        <tr><td>Cabecera de web, pie de PDF, marca de agua</td><td><code>horizontal-oscuro.png</code> · <code>horizontal-claro.png</code></td><td>Transparente, en una línea.</td></tr>
+        <tr><td>Fondo de perfil de LinkedIn</td><td><code>banner-linkedin.png</code></td><td>1584 × 396. El logo va a la derecha porque la foto de perfil tapa la izquierda.</td></tr>
+        <tr><td>Portada de Facebook</td><td><code>portada-facebook.png</code></td><td>1640 × 624.</td></tr>
+        <tr><td>Firma de correo (Mac, iPhone, IONOS)</td><td><code>firma.png</code> + <a href="firma.html">página de firmas</a></td><td>Firma lista para copiar y pegar en Mail, en el iPhone y en el webmail de IONOS.</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Las propuestas usan tipografías web con licencia libre para uso comercial (Google Fonts): Italiana, Herr Von Muellerhoff, Cormorant Garamond y Montserrat. Cuando elijas una, preparamos también la versión vectorial definitiva (SVG / PDF) para imprenta y tarjetas.</p>
+  </div>
+</section>
+
+<footer><div class="contenedor">Propuesta de trabajo · no publicar · Diciembre 2026</div></footer>
+
+<script>
+  cargarEstilosLogo();
+  const TEXTOS = {
+    a: "Mantiene lo que te gusta de tu logo: las letras finas, el «Ibiza» manuscrito y el granate. Quitamos el «+», equilibramos tamaños y añadimos versión horizontal y monograma «A» para los perfiles.",
+    b: "La más sobria. Sin manuscrito, con los colores exactos del dossier. Transmite «private office»: discreción, banca privada, inversión. Es la que mejor funciona en tamaños pequeños y en documentos para promotores e inversores.",
+    c: "Otro registro de color: azul noche y piedra, como el mar y la arquitectura de Ibiza. Clásica y atemporal, con un toque más internacional. Útil si quieres separarte del granate, muy presente en el sector."
+  };
+  const FOTO = "../assets/terraza-vertical.jpg";
+  const cont = document.getElementById("propuestas");
+  for (const op of ["a", "b", "c"]) {
+    const O = OPCIONES[op];
+    const s = document.createElement("div"); s.className = "propuesta";
+    s.innerHTML = `
+      <div class="contenedor">
+        <div class="prop-cab">
+          <div><p class="etiqueta">Propuesta ${op.toUpperCase()} · ${O.lema}</p>
+          <h2>${O.nombre.split(" · ")[1]}${op === "b" ? '<span class="recomendada">Nuestra recomendación</span>' : ""}</h2></div>
+          <p>${TEXTOS[op]}</p>
+        </div>
+        <div class="lienzos">
+          <div class="lienzo l-claro" style="background:${O.claro}; color:${O.oscuro}"></div>
+          <div class="lienzo l-oscuro" style="background:${O.oscuro}; color:${O.claro}"></div>
+        </div>
+        <div class="aplicaciones">
+          <div class="aplic">
+            <p class="etiqueta">Perfil de Instagram / LinkedIn</p>
+            <div class="perfil"><div class="circulo" style="background:${O.fondoAvatar}; color:${O.tintaAvatar}"></div>
+              <div><b>theaddressibiza</b><small>Private Real Estate &amp; Investment Advisory<br>Ibiza · Madrid · Spain</small></div></div>
+            <p class="etiqueta">Monograma y tamaños pequeños</p>
+            <div class="mini-circulos"><div style="background:${O.oscuro}; color:${O.claro}"></div><div style="background:${O.claro}; color:${O.oscuro}"></div></div>
+          </div>
+          <div class="aplic">
+            <p class="etiqueta">Historia (logo transparente)</p>
+            <div class="historia"><img src="${FOTO}" alt=""></div>
+          </div>
+          <div class="aplic">
+            <p class="etiqueta">Colores</p>
+            <div class="paleta">${O.colores.map(([n, c]) => `<div class="color"><i style="background:${c}"></i><span>${n}<br><small>${c}</small></span></div>`).join("")}</div>
+            <p class="etiqueta">Tipografías</p>
+            <p class="tipos">${O.tipos}</p>
+            <p class="etiqueta">Descargar archivos</p>
+            <div class="descargas">${["avatar", "monograma", "logo-claro", "logo-oscuro", "logo-blanco", "horizontal-oscuro", "horizontal-claro", "banner-linkedin", "portada-facebook", "firma"].map(n => `<a href="kit/${op}/${n}.png" download>${n}</a>`).join("")}</div>
+          </div>
+        </div>
+      </div>`;
+    cont.appendChild(s);
+    s.querySelector(".l-claro").appendChild(crearLogo(op));
+    s.querySelector(".l-oscuro").appendChild(crearLogo(op));
+    s.querySelector(".circulo").appendChild(crearLogo(op, op === "c" ? "dos" : "apilado"));
+    const mc = s.querySelectorAll(".mini-circulos > div");
+    mc.forEach(d => d.appendChild(crearLogo(op, "mono")));
+    const h = crearLogo(op); h.style.color = "#fff"; s.querySelector(".historia").appendChild(h);
+  }
+</script>
+</body>
+</html>
