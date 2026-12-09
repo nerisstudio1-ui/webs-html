@@ -200,8 +200,8 @@
   document.body.appendChild(visor);
   let fotoActual = 0;
   function mostrar(i) { fotoActual = (i + P.fotos.length) % P.fotos.length; visor.querySelector("img").src = P.fotos[fotoActual]; visor.querySelector(".v-num").textContent = `${fotoActual + 1} / ${P.fotos.length}`; }
-  function abrirVisor(i) { mostrar(i); visor.classList.add("abierto"); document.body.style.overflow = "hidden"; }
-  function cerrarVisor() { visor.classList.remove("abierto"); document.body.style.overflow = ""; }
+  function abrirVisor(i) { mostrar(i); visor.classList.add("abierto"); bloquear(true); }
+  function cerrarVisor() { visor.classList.remove("abierto"); bloquear(false); }
   visor.querySelector(".v-cerrar").onclick = cerrarVisor;
   visor.querySelector(".v-ant").onclick = () => mostrar(fotoActual - 1);
   visor.querySelector(".v-sig").onclick = () => mostrar(fotoActual + 1);

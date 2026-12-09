@@ -47,6 +47,24 @@ const paginaActual = () => location.pathname.split("/").pop() || "index.html";
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suavizar = t => 1 - Math.pow(1 - t, 3);
 const esMovil = () => matchMedia("(max-width: 900px)").matches;
+let lenis = null;
+/* Bloquea el scroll de la página (menú, ventana de miembros) */
+function bloquear(si) { document.body.style.overflow = si ? "hidden" : ""; if (lenis) si ? lenis.stop() : lenis.start(); }
+
+/* Desplazamiento suave con inercia (Lenis), solo con ratón o trackpad */
+function activarSuave() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
+  const s = document.createElement("script");
+  s.src = "js/lenis.min.js";
+  s.onload = () => {
+    if (!window.Lenis) return;
+    document.documentElement.style.scrollBehavior = "auto";
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: .95, anchors: { offset: -60 } });
+    const bucle = t => { lenis.raf(t); requestAnimationFrame(bucle); };
+    requestAnimationFrame(bucle);
+  };
+  document.head.appendChild(s);
+}
 
 /* ---------- Cabecera y menú a pantalla completa ---------- */
 function pintarCabecera() {
@@ -84,7 +102,7 @@ function pintarCabecera() {
   const verFoto = i => fotos.forEach(f => f.classList.toggle("activa", f.dataset.i == i));
   const abrir = si => {
     menu.classList.toggle("abierto", si); menu.setAttribute("aria-hidden", !si);
-    boton.setAttribute("aria-expanded", si); document.body.style.overflow = si ? "hidden" : "";
+    boton.setAttribute("aria-expanded", si); bloquear(si);
     if (si) verFoto(Math.max(0, PAGINAS.findIndex(p => p[0] === paginaActual())));
   };
   boton.addEventListener("click", () => abrir(true));
@@ -110,13 +128,18 @@ function pintarCabecera() {
     }
     return true;
   };
+  // El color se calcula como mucho cada 120 ms (y al parar), no en cada fotograma.
+  let ultTono = 0, finTono = 0;
+  const calcTono = () => { ultTono = performance.now(); cab.classList.toggle("sobre-claro", tono()); };
   const alDesplazar = () => {
     const y = scrollY;
-    cab.classList.toggle("sobre-claro", tono());
+    if (performance.now() - ultTono > 120) calcTono();
+    clearTimeout(finTono); finTono = setTimeout(calcTono, 140);
     cab.classList.toggle("oculta", y > ultimo && y > innerHeight * .9 && !menu.classList.contains("abierto"));
     ultimo = y;
   };
-  addEventListener("scroll", () => requestAnimationFrame(alDesplazar), { passive: true });
+  let pendCab = false;
+  addEventListener("scroll", () => { if (!pendCab) { pendCab = true; requestAnimationFrame(() => { pendCab = false; alDesplazar(); }); } }, { passive: true });
   addEventListener("load", alDesplazar); alDesplazar();
 }
 
@@ -237,7 +260,7 @@ function pintarVentanaMiembros() {
     </div>`;
   document.body.appendChild(velo);
 
-  const cerrar = () => { velo.classList.remove("abierto"); document.body.style.overflow = ""; };
+  const cerrar = () => { velo.classList.remove("abierto"); bloquear(false); };
   velo.querySelector(".cerrar").addEventListener("click", cerrar);
   velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
   addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
@@ -266,7 +289,7 @@ function pintarVentanaMiembros() {
     }
     if (miembro()) { location.href = "members.html"; return; }
     document.querySelector(".menu-total.abierto .cerrar-menu")?.click();
-    velo.classList.add("abierto"); document.body.style.overflow = "hidden";
+    velo.classList.add("abierto"); bloquear(true);
     velo.querySelector("input").focus();
   });
 }
@@ -343,11 +366,12 @@ const ESCENAS = {
   arco(p, el) {
     if (esMovil()) return;
     const v = el.querySelector(".ventana-arco"), t = suavizar(limitar(p / .72));
-    const w0 = Math.min(360, innerWidth * .3), h0 = innerHeight * .64;
-    const w = w0 + (innerWidth - w0) * t, h = h0 + (innerHeight - h0) * t;
-    v.style.width = w + "px"; v.style.height = h + "px";
-    v.style.borderRadius = `${(w / 2) * (1 - t)}px ${(w / 2) * (1 - t)}px 0 0`;
-    v.style.marginTop = (1 - t) * innerHeight * .16 + "px";
+    const W = innerWidth, H = innerHeight;
+    const w0 = Math.min(360, W * .3), h0 = H * .64, top0 = H * .3;
+    const w = w0 + (W - w0) * t, h = h0 + (H - h0) * t, top = top0 * (1 - t);
+    const lado = (W - w) / 2, abajo = H - top - h, r = (w / 2) * (1 - t);
+    v.style.clipPath = `inset(${top.toFixed(1)}px ${lado.toFixed(1)}px ${abajo.toFixed(1)}px ${lado.toFixed(1)}px round ${r.toFixed(1)}px ${r.toFixed(1)}px 0 0)`;
+    v.firstElementChild.style.transform = `scale(${(1.18 - .18 * t).toFixed(4)})`;
     const tit = el.querySelector(".titulo-arco"); if (tit) tit.style.opacity = 1 - limitar(p * 3);
     el.classList.toggle("final", p > .74);
   },
@@ -360,7 +384,7 @@ const ESCENAS = {
     const r = el.querySelector(".reloj"); if (!r) return;
     const t = limitar(p), W = r.offsetWidth, H = r.offsetHeight;
     const x = t * W, y = (1 - t) * (1 - t) * H + 2 * (1 - t) * t * (-H * 0.9) + t * t * H;
-    const sol = r.querySelector(".sol"); sol.style.left = x + "px"; sol.style.top = y + "px";
+    r.querySelector(".sol").style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
     r.querySelector(".recorrido").style.strokeDashoffset = 1 - t;
     r.querySelectorAll(".horas span").forEach((s, j) => s.classList.toggle("on", j === i));
   },
@@ -422,4 +446,5 @@ document.addEventListener("DOMContentLoaded", () => {
   activarPortada();
   activarEscenas();
   activarCarruseles();
+  activarSuave();
 });
