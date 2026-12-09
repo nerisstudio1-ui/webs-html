@@ -1,7 +1,9 @@
 <!-- ==========================================================
      Cristina Falcón Maldonado — para un bloque HTML personalizado
      Los estilos van encerrados bajo #cfm-web: no tocan el tema.
-     Imágenes y vídeos se sirven desde: https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/
+     Las imágenes y los vídeos se piden a /wp-content/uploads/ del
+     propio WordPress que sirve esta página: sin dominio, para que
+     siga funcionando el día que la web cambie de dirección.
      ========================================================== -->
 <div id="cfm-web">
 <script>
@@ -15,7 +17,7 @@
    nombre en las demas carpetas conocidas, una detras de otra. Si no esta en
    ninguna se deja como estaba y no se insiste mas. */
 (function () {
-  var CARPETAS = ["https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/", "https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/", "https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/"];
+  var CARPETAS = ["/wp-content/uploads/2026/09/", "/wp-content/uploads/2026/10/", "/wp-content/uploads/2026/12/"];
 
   function reintentar(img) {
     var src = img.getAttribute('src') || '';
@@ -1614,9 +1616,9 @@
        no hay reproducción automática en el móvil. -->
   <video class="hero__fondo" id="portada-fondo"
          autoplay muted loop playsinline webkit-playsinline disableremoteplayback
-         preload="auto" poster="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/portada-agua-v2.jpg"
+         preload="auto" poster="/wp-content/uploads/2026/09/portada-agua-v2.jpg"
          aria-hidden="true" tabindex="-1">
-    <source src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/portada-agua-v2.mp4" type="video/mp4">
+    <source src="/wp-content/uploads/2026/09/portada-agua-v2.mp4" type="video/mp4">
   </video>
 
   <div class="wrap wrap--wide hero__inner">
@@ -1645,7 +1647,7 @@
              porque a toda la columna, en el móvil, se comía la pantalla.
              Cuando mande la buena se quitan las dos clases --chica y
              --retrato-chico y vuelve a ocupar la columna entera. -->
-        <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/retrato-provisional.jpg" width="514" height="643" loading="lazy"
+        <img src="/wp-content/uploads/2026/12/retrato-provisional.jpg" width="514" height="643" loading="lazy"
              data-i18n-attr="alt:sobre.foto" alt="Cristina Falcón Maldonado">
       </div>
 
@@ -1680,7 +1682,7 @@
       </figure>
 
       <div class="verso__foto reveal" style="--delay:90ms">
-        <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/manos-poema.jpg" width="1800" height="703" loading="lazy"
+        <img src="/wp-content/uploads/2026/09/manos-poema.jpg" width="1800" height="703" loading="lazy"
              alt="" data-i18n-attr="alt:verso.foto">
       </div>
 
@@ -1700,7 +1702,7 @@
 
     <!-- Novedad destacada -->
     <article class="novedad reveal">
-      <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/sultan-khan.jpg" width="800" height="1200" loading="lazy"
+      <img src="/wp-content/uploads/2026/12/sultan-khan.jpg" width="800" height="1200" loading="lazy"
            data-i18n-attr="alt:obra.novedad.cover" alt="Portada del nuevo libro">
       <div>
         <p class="kicker" data-i18n="obra.novedad.kicker">Novedad · Noviembre 2026</p>
@@ -1732,7 +1734,7 @@
 
       <article class="libro reveal">
         <div class="libro__cover">
-          <img width="1091" height="1520" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/itaca-es-nunca-portada.jpg" loading="lazy" alt=""
+          <img width="1091" height="1520" src="/wp-content/uploads/2026/09/itaca-es-nunca-portada.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.p1.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.p1.titulo">—</h3>
@@ -1745,7 +1747,7 @@
 
       <article class="libro reveal" style="--delay:90ms">
         <div class="libro__cover">
-          <img width="259" height="361" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/borrar-el-paisaje.jpg" loading="lazy" alt=""
+          <img width="259" height="361" src="/wp-content/uploads/2026/09/borrar-el-paisaje.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.p2.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.p2.titulo">—</h3>
@@ -1758,7 +1760,7 @@
 
       <article class="libro reveal" style="--delay:180ms">
         <div class="libro__cover">
-          <img width="395" height="560" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/memoria-errante.jpg" loading="lazy" alt=""
+          <img width="395" height="560" src="/wp-content/uploads/2026/09/memoria-errante.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.p3.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.p3.titulo">—</h3>
@@ -1771,7 +1773,7 @@
 
       <article class="libro reveal" style="--delay:270ms">
         <div class="libro__cover">
-          <img width="900" height="1200" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/premura-sagrada.jpg" loading="lazy" alt=""
+          <img width="900" height="1200" src="/wp-content/uploads/2026/09/premura-sagrada.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.p4.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.p4.titulo">—</h3>
@@ -1787,7 +1789,7 @@
         <div class="ilustraciones__lista">
           <figure class="ilustracion">
             <img width="1644" height="1050" loading="lazy"
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/memoria-sello.jpg" alt=""
+                 src="/wp-content/uploads/2026/09/memoria-sello.jpg" alt=""
                  data-i18n-attr="alt:obra.ilus.p3.alt">
             <figcaption>
               <strong><a href="#lectura-memoria-errante" data-i18n="libro.p3.titulo">—</a></strong>
@@ -1796,7 +1798,7 @@
           </figure>
           <figure class="ilustracion">
             <img width="1500" height="828" loading="lazy"
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/borrar-tinta.jpg" alt=""
+                 src="/wp-content/uploads/2026/09/borrar-tinta.jpg" alt=""
                  data-i18n-attr="alt:obra.ilus.p2.alt">
             <figcaption>
               <strong><a href="#lectura-borrar-el-paisaje" data-i18n="libro.p2.titulo">—</a></strong>
@@ -1805,7 +1807,7 @@
           </figure>
           <figure class="ilustracion">
             <img width="1008" height="602" loading="lazy"
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/itaca-ballena.jpg" alt=""
+                 src="/wp-content/uploads/2026/09/itaca-ballena.jpg" alt=""
                  data-i18n-attr="alt:obra.ilus.p1.alt">
             <figcaption>
               <strong><a href="#lectura-itaca-es-nunca" data-i18n="libro.p1.titulo">—</a></strong>
@@ -1906,7 +1908,7 @@
 
       <article class="libro reveal">
         <div class="libro__cover">
-          <img width="900" height="780" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/al-otro-lado.jpg" loading="lazy" alt=""
+          <img width="900" height="780" src="/wp-content/uploads/2026/09/al-otro-lado.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i1.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i1.titulo">—</h3>
@@ -1919,7 +1921,7 @@
 
       <article class="libro reveal" style="--delay:90ms">
         <div class="libro__cover">
-          <img width="901" height="1233" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/siwar.jpg" loading="lazy" alt=""
+          <img width="901" height="1233" src="/wp-content/uploads/2026/09/siwar.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i2.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i2.titulo">—</h3>
@@ -1932,7 +1934,7 @@
 
       <article class="libro reveal" style="--delay:180ms">
         <div class="libro__cover">
-          <img width="1400" height="1867" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/la-palabra-encantada.jpg" loading="lazy" alt=""
+          <img width="1400" height="1867" src="/wp-content/uploads/2026/09/la-palabra-encantada.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i3.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i3.titulo">—</h3>
@@ -1945,7 +1947,7 @@
 
       <article class="libro reveal" style="--delay:270ms">
         <div class="libro__cover">
-          <img width="1400" height="1867" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/peperoncino.jpg" loading="lazy" alt=""
+          <img width="1400" height="1867" src="/wp-content/uploads/2026/09/peperoncino.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i4.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i4.titulo">—</h3>
@@ -1958,7 +1960,7 @@
 
       <article class="libro reveal">
         <div class="libro__cover">
-          <img width="900" height="733" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/letras-en-los-cordones.jpg" loading="lazy" alt=""
+          <img width="900" height="733" src="/wp-content/uploads/2026/09/letras-en-los-cordones.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i5.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i5.titulo">—</h3>
@@ -1972,7 +1974,7 @@
 
       <article class="libro reveal" style="--delay:90ms">
         <div class="libro__cover">
-          <img width="1400" height="1655" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/uno-dos-tres-de-repente.jpg" loading="lazy" alt=""
+          <img width="1400" height="1655" src="/wp-content/uploads/2026/09/uno-dos-tres-de-repente.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i6.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i6.titulo">—</h3>
@@ -1982,7 +1984,7 @@
 
       <article class="libro reveal" style="--delay:180ms">
         <div class="libro__cover">
-          <img width="1400" height="1853" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/guias-infantiles.jpg" loading="lazy" alt=""
+          <img width="1400" height="1853" src="/wp-content/uploads/2026/09/guias-infantiles.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i7.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i7.titulo">—</h3>
@@ -1992,7 +1994,7 @@
 
       <article class="libro reveal" style="--delay:270ms">
         <div class="libro__cover">
-          <img width="1400" height="1766" src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/caja-de-cuentos.jpg" loading="lazy" alt=""
+          <img width="1400" height="1766" src="/wp-content/uploads/2026/09/caja-de-cuentos.jpg" loading="lazy" alt=""
                data-i18n-attr="alt:libro.i8.titulo">
         </div>
         <h3 class="libro__title" data-i18n="libro.i8.titulo">—</h3>
@@ -2100,32 +2102,32 @@
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1024" height="768" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/11-infancia-sola.jpg" data-i18n-attr="alt:galeria.11">
+                 src="/wp-content/uploads/2026/09/11-infancia-sola.jpg" data-i18n-attr="alt:galeria.11">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="640" height="1136" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/12-con-su-hermano.jpg" data-i18n-attr="alt:galeria.12">
+                 src="/wp-content/uploads/2026/09/12-con-su-hermano.jpg" data-i18n-attr="alt:galeria.12">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="1050" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/07-paramo.jpg" data-i18n-attr="alt:galeria.07">
+                 src="/wp-content/uploads/2026/09/07-paramo.jpg" data-i18n-attr="alt:galeria.07">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="810" height="797" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/05-festival-trujillo.jpg" data-i18n-attr="alt:galeria.05">
+                 src="/wp-content/uploads/2026/09/05-festival-trujillo.jpg" data-i18n-attr="alt:galeria.05">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1181" height="886" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/20-con-ramon-palomares.jpg" data-i18n-attr="alt:galeria.20">
+                 src="/wp-content/uploads/2026/09/20-con-ramon-palomares.jpg" data-i18n-attr="alt:galeria.20">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1000" height="563" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/28-valle.jpg" data-i18n-attr="alt:galeria.28">
+                 src="/wp-content/uploads/2026/10/28-valle.jpg" data-i18n-attr="alt:galeria.28">
           </button>
         </div>
       </section>
@@ -2135,42 +2137,42 @@
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="1750" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/08-itaca-libreria.jpg" data-i18n-attr="alt:galeria.08">
+                 src="/wp-content/uploads/2026/09/08-itaca-libreria.jpg" data-i18n-attr="alt:galeria.08">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="1051" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/14-editora-cuadro.jpg" data-i18n-attr="alt:galeria.14">
+                 src="/wp-content/uploads/2026/09/14-editora-cuadro.jpg" data-i18n-attr="alt:galeria.14">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="2487" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/01-firmando.jpg" data-i18n-attr="alt:galeria.01">
+                 src="/wp-content/uploads/2026/09/01-firmando.jpg" data-i18n-attr="alt:galeria.01">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1280" height="853" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/29-mesa-casa-america.jpg" data-i18n-attr="alt:galeria.29">
+                 src="/wp-content/uploads/2026/10/29-mesa-casa-america.jpg" data-i18n-attr="alt:galeria.29">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="853" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/31-lectura-escenario.jpg" data-i18n-attr="alt:galeria.31">
+                 src="/wp-content/uploads/2026/10/31-lectura-escenario.jpg" data-i18n-attr="alt:galeria.31">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="787" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/23-aires-poetics.jpg" data-i18n-attr="alt:galeria.23">
+                 src="/wp-content/uploads/2026/09/23-aires-poetics.jpg" data-i18n-attr="alt:galeria.23">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="750" height="346" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/24-lectura-barcelona.jpg" data-i18n-attr="alt:galeria.24">
+                 src="/wp-content/uploads/2026/09/24-lectura-barcelona.jpg" data-i18n-attr="alt:galeria.24">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="931" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/21-libreria-amigos.jpg" data-i18n-attr="alt:galeria.21">
+                 src="/wp-content/uploads/2026/09/21-libreria-amigos.jpg" data-i18n-attr="alt:galeria.21">
           </button>
         </div>
       </section>
@@ -2180,17 +2182,17 @@
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/25-auditori-montcada.jpg" data-i18n-attr="alt:galeria.25">
+                 src="/wp-content/uploads/2026/09/25-auditori-montcada.jpg" data-i18n-attr="alt:galeria.25">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1212" height="548" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/26-programa-deria.jpg" data-i18n-attr="alt:galeria.26">
+                 src="/wp-content/uploads/2026/09/26-programa-deria.jpg" data-i18n-attr="alt:galeria.26">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="990" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/32-cartel-jamais-seul.jpg" data-i18n-attr="alt:galeria.32">
+                 src="/wp-content/uploads/2026/10/32-cartel-jamais-seul.jpg" data-i18n-attr="alt:galeria.32">
           </button>
         </div>
       </section>
@@ -2200,77 +2202,77 @@
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1280" height="960" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/37-sultan-khan-presentacion.jpg" data-i18n-attr="alt:galeria.37">
+                 src="/wp-content/uploads/2026/12/37-sultan-khan-presentacion.jpg" data-i18n-attr="alt:galeria.37">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="960" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/38-sultan-khan-con-lector.jpg" data-i18n-attr="alt:galeria.38">
+                 src="/wp-content/uploads/2026/12/38-sultan-khan-con-lector.jpg" data-i18n-attr="alt:galeria.38">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1080" height="810" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/39-sultan-khan-mesa.jpg" data-i18n-attr="alt:galeria.39">
+                 src="/wp-content/uploads/2026/12/39-sultan-khan-mesa.jpg" data-i18n-attr="alt:galeria.39">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="960" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/40-sultan-khan-firma.jpg" data-i18n-attr="alt:galeria.40">
+                 src="/wp-content/uploads/2026/12/40-sultan-khan-firma.jpg" data-i18n-attr="alt:galeria.40">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="960" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/41-sultan-khan-dedicatoria.jpg" data-i18n-attr="alt:galeria.41">
+                 src="/wp-content/uploads/2026/12/41-sultan-khan-dedicatoria.jpg" data-i18n-attr="alt:galeria.41">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="960" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/42-sultan-khan-cola.jpg" data-i18n-attr="alt:galeria.42">
+                 src="/wp-content/uploads/2026/12/42-sultan-khan-cola.jpg" data-i18n-attr="alt:galeria.42">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="960" height="1280" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/12/43-sultan-khan-lectores.jpg" data-i18n-attr="alt:galeria.43">
+                 src="/wp-content/uploads/2026/12/43-sultan-khan-lectores.jpg" data-i18n-attr="alt:galeria.43">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1400" height="933" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/22-presentacion-cuenca.jpg" data-i18n-attr="alt:galeria.22">
+                 src="/wp-content/uploads/2026/09/22-presentacion-cuenca.jpg" data-i18n-attr="alt:galeria.22">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/15-con-siwar.jpg" data-i18n-attr="alt:galeria.15">
+                 src="/wp-content/uploads/2026/09/15-con-siwar.jpg" data-i18n-attr="alt:galeria.15">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="768" height="1024" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/19-firma-akiara.jpg" data-i18n-attr="alt:galeria.19">
+                 src="/wp-content/uploads/2026/09/19-firma-akiara.jpg" data-i18n-attr="alt:galeria.19">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1048" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/17-firma-letras.jpg" data-i18n-attr="alt:galeria.17">
+                 src="/wp-content/uploads/2026/09/17-firma-letras.jpg" data-i18n-attr="alt:galeria.17">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="765" height="1024" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/18-bolonia-kalandraka.jpg" data-i18n-attr="alt:galeria.18">
+                 src="/wp-content/uploads/2026/09/18-bolonia-kalandraka.jpg" data-i18n-attr="alt:galeria.18">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/33-stand-kalandraka.jpg" data-i18n-attr="alt:galeria.33">
+                 src="/wp-content/uploads/2026/10/33-stand-kalandraka.jpg" data-i18n-attr="alt:galeria.33">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/16-feria-bolonia.jpg" data-i18n-attr="alt:galeria.16">
+                 src="/wp-content/uploads/2026/09/16-feria-bolonia.jpg" data-i18n-attr="alt:galeria.16">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1050" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/34-mesa-libros.jpg" data-i18n-attr="alt:galeria.34">
+                 src="/wp-content/uploads/2026/10/34-mesa-libros.jpg" data-i18n-attr="alt:galeria.34">
           </button>
         </div>
       </section>
@@ -2280,22 +2282,22 @@
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="1051" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/30-presentacion-cuenca-2.jpg" data-i18n-attr="alt:galeria.30">
+                 src="/wp-content/uploads/2026/10/30-presentacion-cuenca-2.jpg" data-i18n-attr="alt:galeria.30">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="788" height="1400" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/35-haciendo-papel-2.jpg" data-i18n-attr="alt:galeria.35">
+                 src="/wp-content/uploads/2026/10/35-haciendo-papel-2.jpg" data-i18n-attr="alt:galeria.35">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="473" height="697" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/09-luna.jpg" data-i18n-attr="alt:galeria.09">
+                 src="/wp-content/uploads/2026/09/09-luna.jpg" data-i18n-attr="alt:galeria.09">
           </button>
           <button class="galeria__item" data-i18n-attr="aria-label:galeria.ampliar"
                   aria-label="Ampliar imagen">
             <img width="531" height="798" loading="lazy" alt=""
-                 src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/36-con-su-perra.jpg" data-i18n-attr="alt:galeria.36">
+                 src="/wp-content/uploads/2026/10/36-con-su-perra.jpg" data-i18n-attr="alt:galeria.36">
           </button>
         </div>
       </section>
@@ -2331,9 +2333,9 @@
 
       <article class="video reveal">
         <button class="video__frame"
-                data-src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/recital-itaca.mp4"
+                data-src="/wp-content/uploads/2026/09/recital-itaca.mp4"
                 data-i18n-attr="aria-label:videos.reproducir" aria-label="Reproducir vídeo">
-          <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/video-recital.jpg" width="640" height="352" loading="lazy" alt=""
+          <img src="/wp-content/uploads/2026/09/video-recital.jpg" width="640" height="352" loading="lazy" alt=""
                data-i18n-attr="alt:video.1.titulo">
           <span class="video__play" aria-hidden="true">
             <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor"><path d="M19 9.27a2 2 0 0 1 0 3.46L3 21.99a2 2 0 0 1-3-1.73V1.74A2 2 0 0 1 3 .01z"/></svg>
@@ -2345,9 +2347,9 @@
 
       <article class="video reveal" style="--delay:100ms">
         <button class="video__frame"
-                data-src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/conversacion.mp4"
+                data-src="/wp-content/uploads/2026/09/conversacion.mp4"
                 data-i18n-attr="aria-label:videos.reproducir" aria-label="Reproducir vídeo">
-          <img src="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/video-conversacion.jpg" width="848" height="480" loading="lazy" alt=""
+          <img src="/wp-content/uploads/2026/09/video-conversacion.jpg" width="848" height="480" loading="lazy" alt=""
                data-i18n-attr="alt:video.2.titulo">
           <span class="video__play" aria-hidden="true">
             <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor"><path d="M19 9.27a2 2 0 0 1 0 3.46L3 21.99a2 2 0 0 1-3-1.73V1.74A2 2 0 0 1 3 .01z"/></svg>
@@ -2387,9 +2389,9 @@
           <span data-i18n="descarga.1.meta">PDF · 2 MB</span>
         </span>
         <span class="descarga__acciones">
-          <a href="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/cristina-falcon-dossier.pdf" target="_blank"
+          <a href="/wp-content/uploads/2026/10/cristina-falcon-dossier.pdf" target="_blank"
              rel="noopener" data-i18n="descarga.ver">Ver</a>
-          <a href="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/10/cristina-falcon-dossier.pdf" download
+          <a href="/wp-content/uploads/2026/10/cristina-falcon-dossier.pdf" download
              data-i18n="descarga.bajar">Descargar</a>
         </span>
       </div>
@@ -2401,9 +2403,9 @@
           <span data-i18n="descarga.2.meta">PDF · 300 KB</span>
         </span>
         <span class="descarga__acciones">
-          <a href="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/cristina-falcon-biografia-larga.pdf" target="_blank"
+          <a href="/wp-content/uploads/2026/09/cristina-falcon-biografia-larga.pdf" target="_blank"
              rel="noopener" data-i18n="descarga.ver">Ver</a>
-          <a href="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/cristina-falcon-biografia-larga.pdf" download
+          <a href="/wp-content/uploads/2026/09/cristina-falcon-biografia-larga.pdf" download
              data-i18n="descarga.bajar">Descargar</a>
         </span>
       </div>
@@ -2416,7 +2418,7 @@
           <span data-i18n="descarga.3.meta">ZIP · 12 MB</span>
         </span>
         <span class="descarga__acciones">
-          <a href="https://deepskyblue-salmon-196955.hostingersite.com/wp-content/uploads/2026/09/fotografias.zip" download
+          <a href="/wp-content/uploads/2026/09/fotografias.zip" download
              data-i18n="descarga.bajar">Descargar</a>
         </span>
       </div>

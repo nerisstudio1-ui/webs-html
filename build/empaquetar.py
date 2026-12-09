@@ -143,6 +143,24 @@ def url_de(nombre):
     return UBICACIONES.get(nombre, BASE + nombre)
 
 
+def a_ruta_de_raiz(texto):
+    """Quita el dominio de las direcciones de la biblioteca de medios.
+
+    En el widget las imágenes viven en el MISMO WordPress que sirve la
+    página, así que no hace falta nombrar el dominio: basta con la ruta
+    desde la raíz. Y conviene no nombrarlo, porque el dominio cambia.
+
+    Pasó en diciembre de 2026: la web se dejó de servir desde la dirección
+    temporal de Hostinger, esa quedó aparcada, y las sesenta y tantas
+    imágenes seguían pidiéndose allí. La página se veía entera —el HTML va
+    pegado dentro de la entrada— pero no cargaba ni una foto.
+
+    Con la ruta desde la raíz da igual desde qué dominio se sirva: hoy, el
+    día que se conecte el definitivo y el día que se mude otra vez.
+    """
+    return re.sub(r'https?://[^/"\'\s]+/wp-content/uploads/', '/wp-content/uploads/', texto)
+
+
 def carpetas_de_medios():
     """Todas las carpetas de la biblioteca que se usan, sin repetir."""
     bases = [BASE]
@@ -256,7 +274,12 @@ def construir(widget, destino):
     cuerpo = medios(cuerpo, empotrar_imagenes=not widget)
     css = medios(css, empotrar_imagenes=not widget)
 
-    rescate = RESCATE % {"carpetas": repr(carpetas_de_medios()).replace("'", '"')}
+    carpetas = carpetas_de_medios()
+    if widget:
+        cuerpo = a_ruta_de_raiz(cuerpo)
+        css = a_ruta_de_raiz(css)
+        carpetas = [a_ruta_de_raiz(c) for c in carpetas]
+    rescate = RESCATE % {"carpetas": repr(carpetas).replace("'", '"')}
 
     if widget:
         # Dentro de una página de WordPress hay que renunciar a un par de
@@ -306,7 +329,9 @@ def construir(widget, destino):
             "<!-- ==========================================================\n"
             "     Cristina Falcón Maldonado — para un bloque HTML personalizado\n"
             "     Los estilos van encerrados bajo #cfm-web: no tocan el tema.\n"
-            f"     Imágenes y vídeos se sirven desde: {BASE}\n"
+            "     Las imágenes y los vídeos se piden a /wp-content/uploads/ del\n"
+            "     propio WordPress que sirve esta página: sin dominio, para que\n"
+            "     siga funcionando el día que la web cambie de dirección.\n"
             "     ========================================================== -->\n"
             f'<div id="{ENVOLTORIO}">\n'
             f"<script>\n{rescate}\n</script>\n"
