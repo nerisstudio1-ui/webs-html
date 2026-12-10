@@ -124,7 +124,38 @@
 			}
 		}
 	},
-	"templateParts": [],
+	"templateParts": [
+		{
+			"name": "cabecera",
+			"area": "header",
+			"title": "Cabecera (castellano)"
+		},
+		{
+			"name": "cabecera-ca",
+			"area": "header",
+			"title": "Cabecera (catalán)"
+		},
+		{
+			"name": "pie",
+			"area": "footer",
+			"title": "Pie (castellano)"
+		},
+		{
+			"name": "pie-ca",
+			"area": "footer",
+			"title": "Pie (catalán)"
+		},
+		{
+			"name": "error-404",
+			"area": "uncategorized",
+			"title": "Contenido del error 404 (castellano)"
+		},
+		{
+			"name": "error-404-ca",
+			"area": "uncategorized",
+			"title": "Contenido del error 404 (catalán)"
+		}
+	],
 	"customTemplates": [
 		{
 			"name": "legal",

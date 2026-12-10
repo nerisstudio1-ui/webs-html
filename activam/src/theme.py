@@ -24,11 +24,29 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
-LEGAL_SLUGS = ["/aviso-legal/", "/privacidad/", "/cookies/"]
+LEGAL = {lang: [slug for slug, _, _ in pages] for lang, pages in L.PAGES.items()}  # slugs de las páginas legales por idioma
+# Frases suavizadas en las preguntas frecuentes (versión 1.2); también se cambian en las páginas ya creadas.
+REWORDS = {
+    "es": [
+        ("es la herramienta más eficaz para eliminar el dolor de espalda crónico", "es una de las herramientas más eficaces para reducir el dolor de espalda crónico"),
+        ("de forma 100% segura, devolviéndote la calidad de vida sin riesgos.", "de forma segura y progresiva, para que recuperes calidad de vida."),
+        ("que se basa únicamente en masajes y tratamientos pasivos", "que a menudo se centra en masajes y tratamientos pasivos"),
+        ("para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?", "para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema."),
+        ("eliminar ese dolor de espalda", "aliviar ese dolor de espalda"),
+    ],
+    "ca": [
+        ("és l'eina més eficaç per eliminar el mal d'esquena crònic", "és una de les eines més eficaces per reduir el mal d'esquena crònic"),
+        ("de manera 100% segura, i et tornen la qualitat de vida sense riscos.", "de manera segura i progressiva, perquè recuperis qualitat de vida."),
+        ("que es basa únicament en massatges i tractaments passius", "que sovint se centra en massatges i tractaments passius"),
+        ("perquè el dolor no torni. És l'única manera de solucionar el problema. Vols un resultat de debò?", "per reduir el risc que el dolor torni. És la manera més duradora d'abordar el problema."),
+        ("eliminar aquest mal d'esquena", "alleujar aquest mal d'esquena"),
+    ],
+}
+
 IMAGES = ["logotipo-burdeos.png", "logo-beige.png", "simbolo-burdeos.png", "hero-wide.jpg", "arco-1.jpg", "arco-2.jpg",
           "svc-entrenamiento.jpg", "svc-rehabilitacion.jpg", "svc-nutricion.jpg", "grupo.jpg", "og.jpg",
           "video-poster.jpg"]
@@ -131,33 +149,70 @@ def strip_svg(s):
     return re.sub(r"<svg.*?</svg>", "", s).strip()
 
 
+PILATES = "https://www.activampilates.cat/"
+INSTA_URL = "https://www.instagram.com/activamstandreu/"
+FB_URL = "https://www.facebook.com/activamsantandreu/"
+
+
+def head_nav(lang, home=""):
+    """Barra de la cabecera. En la página, los enlaces son anclas (#...); en las partes de plantilla
+    (páginas legales y 404) van a la portada de su idioma: home = "/" o "/ca/" (el tema los corrige al pintar)."""
+    t = B.LANGS[lang]
+    wa = B.WA + quote(t["wa_general"])
+    langs = " ".join(f"<strong>{o['label']}</strong>" if code == lang else
+                     f'<a href="{PAGE_URL[code]}" hreflang="{code}">{o["label"]}</a>' for code, o in B.LANGS.items())
+    return group([
+        f"<!-- wp:navigation{attrs({'overlayMenu': 'mobile', 'className': 'main-nav', 'layout': {'type': 'flex', 'justifyContent': 'left'}})} -->\n"
+        + nav_link(t["nav_about"], home + "#" + t["id_about"])
+        + nav_link(t["nav_services"], home + "#" + t["id_services"])
+        + nav_link(t["steps_h2"], home + "#" + t["id_how"])
+        + nav_link(t["nav_groups"], PILATES, True)
+        + nav_link(t["nav_faq"], home + "#" + t["id_faq"])
+        + "<!-- /wp:navigation -->\n",
+        image("logotipo-burdeos.png", "Activa'M · Entrenament personal &amp; rehabilitació", "logo", home or "#top"),
+        group([para(langs, "langs"), buttons(button(t["cta_short"], wa, "solid", True), cls_name="head-cta")], "nav-right"),
+    ], "wrap nav")
+
+
+def foot_grid(lang, home=""):
+    t = B.LANGS[lang]
+    h = lambda anchor: f'{home}#{t[anchor]}'
+    return group([
+        group([image("logo-beige.png", "Activa'M", "foot-logo", home or "#top"), para(t["foot_p"])]),
+        group([heading(t["nav_services"], 4), ulist([
+            f'<a href="{h("id_pt")}">{t["pt_title"]}</a>', f'<a href="{h("id_rehab")}">{t["rh_title"]}</a>',
+            f'<a href="{h("id_nutri")}">{t["nu_title"]}</a>',
+            f'<a href="{PILATES}" target="_blank" rel="noreferrer noopener">{t["gr_title"]}</a>'])]),
+        group([heading("Activa'M", 4), ulist([
+            f'<a href="{h("id_about")}">{t["nav_about"]}</a>', f'<a href="{h("id_faq")}">{t["nav_faq"]}</a>',
+            f'<a href="{INSTA_URL}" target="_blank" rel="noreferrer noopener">Instagram</a>',
+            f'<a href="{FB_URL}" target="_blank" rel="noreferrer noopener">Facebook</a>'])]),
+        group([heading(t["nav_contact"], 4),
+               para("Carrer de Malats, 22<br>08030 Sant Andreu, Barcelona"), para(t["hours"]),
+               para('<a href="https://wa.me/34626660770">WhatsApp +34 626 660 770</a><br>'
+                    '<a href="mailto:info@activam.es">info@activam.es</a>')]),
+    ], "foot-grid")
+
+
+def foot_legal(lang):
+    """Línea final con los enlaces legales. Los enlaces van a /slug/ y el tema los cambia por la página real
+    del idioma que se esté viendo; también añade "Configurar cookies"."""
+    t = B.LANGS[lang]
+    links = " · ".join(f'<a href="/{slug}/">{label}</a>' for slug, (_, label) in zip(LEGAL[lang], t["legal"]))
+    return group([para("© 2026 Activa'M · Sant Andreu, Barcelona"), para(links)], "legal")
+
+
 # --------------------------------------------------------------------------- la página
 def page(lang):
     t = B.LANGS[lang]
     wa = {k: B.WA + quote(t[k]) for k in ("wa_general", "wa_pt", "wa_rh", "wa_nu")}
     em = B.em_last
-    langs = " ".join(f"<strong>{o['label']}</strong>" if code == lang else
-                     f'<a href="{PAGE_URL[code]}" hreflang="{code}">{o["label"]}</a>' for code, o in B.LANGS.items())
-    pilates = "https://www.activampilates.cat/"
-    insta_url = "https://www.instagram.com/activamstandreu/"
+    pilates, insta_url = PILATES, INSTA_URL
     feats = lambda rows: ulist([f"<strong>{h}</strong>{p}" for h, p in rows], "feats")
     out = []
 
     # Cabecera
-    out.append(group([
-        group([
-            f"<!-- wp:navigation{attrs({'overlayMenu': 'mobile', 'className': 'main-nav', 'layout': {'type': 'flex', 'justifyContent': 'left'}})} -->\n"
-            + nav_link(t["nav_about"], "#" + t["id_about"])
-            + nav_link(t["nav_services"], "#" + t["id_services"])
-            + nav_link(t["steps_h2"], "#" + t["id_how"])
-            + nav_link(t["nav_groups"], pilates, True)
-            + nav_link(t["nav_faq"], "#" + t["id_faq"])
-            + "<!-- /wp:navigation -->\n",
-            image("logotipo-burdeos.png", "Activa'M · Entrenament personal &amp; rehabilitació", "logo", "#top"),
-            group([para(langs, "langs"), buttons(button(t["cta_short"], wa["wa_general"], "solid", True), cls_name="head-cta")],
-                  "nav-right"),
-        ], "wrap nav"),
-    ], "site-head", "header", "top"))
+    out.append(group([head_nav(lang)], "site-head", "header", "top"))
 
     # Hero (bloque Portada: la foto de fondo se cambia desde el editor)
     hero_inner = group([
@@ -179,7 +234,7 @@ def page(lang):
     out.append(group([group([
         group([image("arco-1.jpg", t["alt_hero"]), image("arco-2.jpg", t["alt_intro1"])], "stack"),
         group([para(t["intro_eyebrow"], "kicker"), para(t["intro_lead"], "lead"), feats(t["feats"]),
-               buttons(button(t["cta_long"], "#" + t["id_book"], "solid"))]),
+               buttons(button(t["cta_form"], "#" + t["id_book"], "solid"))]),
     ], "wrap intro-grid")], "intro", "section", t["id_about"]))
 
     # Servicios
@@ -187,7 +242,7 @@ def page(lang):
         return group([
             image(photo, alt, "svc-img"),
             heading(em(title), 3),
-            details(t["lbl_start"], para(short), True),
+            para(short, "svc-lead"),
             details(t["lbl_how"], para(long_)),
             details(sub, ulist(items)),
             buttons(button(t["cta_short"], link, "solid", True)),
@@ -222,7 +277,7 @@ def page(lang):
     out.append(group([group([
         group([para(t["fw_eyebrow"], "kicker"), heading(t["fw_h2_em"]), para(t["fw_p"], "lead"),
                image("og.jpg", t["alt_hero"], "fw-photo")]),
-        group([feats(t["fw_cards"]), buttons(button(t["cta_long"], "#" + t["id_book"], "solid"))]),
+        group([feats(t["fw_cards"]), buttons(button(t["cta_form"], "#" + t["id_book"], "solid"))]),
     ], "wrap fw-grid")], "forwhom", "section"))
 
     # Vídeo: de momento una foto con el título encima; cuando llegue el vídeo se cambia por un bloque Vídeo
@@ -250,7 +305,6 @@ def page(lang):
 
     # Pie: llamada final + formulario de cita + datos
     maps = "https://www.google.com/maps/search/?api=1&amp;query=Carrer%20de%20Malats%2022%2C%2008030%20Barcelona"
-    legal = " · ".join(f'<a href="{s}">{l}</a>' for s, (_, l) in zip(LEGAL_SLUGS, t["legal"]))
     out.append(group([group([
         group([
             group([heading(t["cta_h2_em"]), para(f"{t['hours']} · Carrer de Malats, 22"),
@@ -258,22 +312,8 @@ def page(lang):
                            button(t["directions"], maps, "ghost", True), cls_name="hero-btns")]),
             shortcode(f'[activam_cita idioma="{lang}"]'),
         ], "foot-cta"),
-        group([
-            group([image("logo-beige.png", "Activa'M", "foot-logo", "#top"), para(t["foot_p"])]),
-            group([heading(t["nav_services"], 4), ulist([
-                f'<a href="#{t["id_pt"]}">{t["pt_title"]}</a>', f'<a href="#{t["id_rehab"]}">{t["rh_title"]}</a>',
-                f'<a href="#{t["id_nutri"]}">{t["nu_title"]}</a>',
-                f'<a href="{pilates}" target="_blank" rel="noreferrer noopener">{t["gr_title"]}</a>'])]),
-            group([heading("Activa'M", 4), ulist([
-                f'<a href="#{t["id_about"]}">{t["nav_about"]}</a>', f'<a href="#{t["id_faq"]}">{t["nav_faq"]}</a>',
-                f'<a href="{insta_url}" target="_blank" rel="noreferrer noopener">Instagram</a>',
-                '<a href="https://www.facebook.com/activamsantandreu/" target="_blank" rel="noreferrer noopener">Facebook</a>'])]),
-            group([heading(t["nav_contact"], 4),
-                   para("Carrer de Malats, 22<br>08030 Sant Andreu, Barcelona"), para(t["hours"]),
-                   para('<a href="https://wa.me/34626660770">WhatsApp +34 626 660 770</a><br>'
-                        '<a href="mailto:info@activam.es">info@activam.es</a>')]),
-        ], "foot-grid"),
-        group([para("© 2026 Activa'M · Sant Andreu, Barcelona"), para(legal)], "legal"),
+        foot_grid(lang),
+        foot_legal(lang),
     ], "wrap")], "site-foot", "footer", t["id_contact"]))
 
     return "".join(out)
@@ -285,8 +325,8 @@ def fragments(lang):
     wa = {k: B.WA + quote(t[k]) for k in ("wa_general",)}
     chip = lambda name, val, checked=False: (f'<label><input type="radio" name="{name}" value="{val}"'
                                             + (' checked' if checked else '') + f'><span>{val}</span></label>')
-    f_services = "".join(chip("service", x, i == 0) for i, x in
-                         enumerate([t["pt_title"], t["rh_title"], t["nu_title"], t["gr_title"], t["svc_chip_extra"]]))
+    f_services = "".join(chip("service", x) for x in
+                         ([t["pt_title"], t["rh_title"], t["nu_title"], t["gr_title"], t["svc_chip_extra"]]))
     f_whens = "".join(chip("when", x, i == 2) for i, x in enumerate(t["whens"]))
     form = (f'<form class="book" id="{t["id_book"]}" data-wa="34626660770" data-tpl="{t["f_tpl"]}" data-any="{t["f_any"]}">\n'
             f'  <h2>{t["book_h2_em"]}</h2>\n  <p>{t["book_p"]}</p>\n'
@@ -314,12 +354,73 @@ def fragments_php():
             out.append(f"\t\t'{k}' => <<<'ACTIVAM_EOT'\n{v}\nACTIVAM_EOT\n\t\t,\n")
         out.append("\t),\n")
     out.append("\t'legal' => array(\n")
-    for slug, title, items in L.PAGES:
-        body = "".join(heading(x) if k == "h" else para(x) for k, x in items)
-        out.append(f"\t\tarray( 'slug' => '{slug}', 'title' => '{title}', 'content' => <<<'ACTIVAM_EOT'\n{body}ACTIVAM_EOT\n\t\t),\n")
+    for lang, pages in L.PAGES.items():
+        out.append(f"\t\t'{lang}' => array(\n")
+        for slug, title, items in pages:
+            body = "".join(heading(x) if k == "h" else para(x) for k, x in items)
+            assert "ACTIVAM_EOT" not in body
+            out.append(f"\t\t\tarray( 'slug' => '{slug}', 'title' => {php_str(title)}, 'content' => <<<'ACTIVAM_EOT'\n{body}ACTIVAM_EOT\n\t\t\t),\n")
+        out.append("\t\t),\n")
     out.append("\t),\n")
+    out.append(f"\t'legal_v11' => {php_val(L.V11_MD5)},\n")
+    out.append(f"\t'legal_v11_marca' => {php_str(L.V11_COOKIES_MARK)},\n")
+    out.append(f"\t'titular' => {php_val(L.TITULAR)},\n")
+    out.append(f"\t'redir' => {php_val(redirects())},\n")
+    out.append(f"\t'migrar' => {php_val(migrations())},\n")
     out.append(");\n")
     return "".join(out)
+
+
+def php_str(v):
+    return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def php_val(v):
+    if isinstance(v, dict):
+        return "array( " + ", ".join(f"{php_str(str(k))} => {php_val(x)}" for k, x in v.items()) + " )"
+    if isinstance(v, (list, tuple)):
+        return "array( " + ", ".join(php_val(x) for x in v) + " )"
+    return php_str(v)
+
+
+def redirects():
+    """Direcciones de la web antigua -> ancla de la portada de su idioma (o página legal)."""
+    es, ca = B.LANGS["es"], B.LANGS["ca"]
+    anchors = {
+        "es": {"nosotros": es["id_about"], "quienes-somos": es["id_about"], "sobre-nosotros": es["id_about"],
+               "servicios": es["id_services"], "entrenamiento-personal": es["id_pt"], "entrenador-personal": es["id_pt"],
+               "rehabilitacion": es["id_rehab"], "fisioterapia": es["id_rehab"], "readaptacion": es["id_rehab"],
+               "nutricion": es["id_nutri"], "preguntas-frecuentes": es["id_faq"], "faq": es["id_faq"],
+               "contacto": es["id_contact"], "contactar": es["id_contact"], "cita": es["id_book"],
+               "pide-cita": es["id_book"], "reservar": es["id_book"], "como-funciona": es["id_how"],
+               "opiniones": "", "inicio": "", "home": "", "entrenamiento-en-grupo": "", "pilates": ""},
+        "ca": {"nosaltres": ca["id_about"], "qui-som": ca["id_about"], "serveis": ca["id_services"],
+               "entrenament-personal": ca["id_pt"], "entrenador-personal": ca["id_pt"], "rehabilitacio": ca["id_rehab"],
+               "fisioterapia": ca["id_rehab"], "readaptacio": ca["id_rehab"], "nutricio": ca["id_nutri"],
+               "preguntes-frequents": ca["id_faq"], "faq": ca["id_faq"], "contacte": ca["id_contact"],
+               "contacta": ca["id_contact"], "contactar": ca["id_contact"], "cita": ca["id_book"],
+               "demana-cita": ca["id_book"], "com-funciona": ca["id_how"], "opinions": "", "inici": "",
+               "entrenament-en-grup": "", "pilates": ""},
+    }
+    # Páginas legales antiguas -> índice de la página legal (0 aviso, 1 privacidad, 2 cookies)
+    legal = {"es": {"aviso-legal": "0", "politica-de-privacidad": "1", "privacy-policy": "1", "privacidad": "1",
+                    "politica-de-cookies": "2", "cookies": "2"},
+             "ca": {"avis-legal": "0", "politica-de-privacitat": "1", "privacitat": "1", "politica-de-cookies": "2",
+                    "politica-de-galetes": "2", "galetes": "2", "cookies": "2"}}
+    return {"ancla": anchors, "legal": legal}
+
+
+def migrations():
+    """Cambios de la 1.2 que se aplican solos a las páginas ya creadas (solo donde el texto sigue igual)."""
+    out = {}
+    for lang in B.LANGS:
+        t = B.LANGS[lang]
+        pairs = [(details(t["lbl_start"], para(t[k]), True), para(t[k], "svc-lead"))
+                 for k in ("pt_short", "rh_short", "nu_short")]
+        pairs.append((button(t["cta_long"], "#" + t["id_book"], "solid"), button(t["cta_form"], "#" + t["id_book"], "solid")))
+        pairs += REWORDS[lang]
+        out[lang] = [list(p) for p in pairs]
+    return out
 
 
 # --------------------------------------------------------------------------- CSS
@@ -349,7 +450,7 @@ Text Domain: activam
 
 FUNCTIONS = r"""<?php
 /**
- * Tema Activa'M: estilos, script del formulario de cita y estilos de botón.
+ * Tema Activa'M: estilos, formulario de cita, idiomas, páginas legales, 404 y redirecciones de la web antigua.
  */
 
 add_action( 'after_setup_theme', function () {
@@ -386,26 +487,248 @@ add_action( 'wp_head', function () {
 	echo '<meta name="theme-color" content="#49252f">' . "\n";
 } );
 
-// Enlaces del pie a las páginas legales: siempre a la página real aunque cambie su dirección.
-add_filter( 'render_block_core/paragraph', function ( $html ) {
-	if ( false === strpos( $html, 'href="/aviso-legal/"' ) ) {
+/* ------------------------------------------------------------------ datos e idiomas */
+
+function activam_piezas() {
+	static $piezas = null;
+	if ( null === $piezas ) {
+		$piezas = require get_theme_file_path( 'inc/piezas.php' );
+	}
+	return $piezas;
+}
+
+function activam_pieza( $clave, $idioma = '' ) {
+	$piezas = activam_piezas();
+	$idioma = isset( $piezas[ $idioma ][ $clave ] ) ? $idioma : activam_idioma();
+	return $piezas[ $idioma ][ $clave ];
+}
+
+// Ruta pedida sin la dirección del sitio ni barras: "ca/contacte".
+function activam_ruta() {
+	$ruta = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( $base && 0 === strpos( $ruta, $base ) ) {
+		$ruta = substr( $ruta, strlen( $base ) );
+	}
+	return trim( rawurldecode( $ruta ), '/' );
+}
+
+// ID de la página publicada que lleva el patrón de ese idioma (la busca por el formulario [activam_cita idioma="..."]).
+function activam_pagina_idioma( $idioma, $refrescar = false ) {
+	static $ids = array();
+	if ( $refrescar || ! array_key_exists( $idioma, $ids ) ) {
+		global $wpdb;
+		$ids[ $idioma ] = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID DESC LIMIT 1",
+			'%' . $wpdb->esc_like( 'activam_cita idioma="' . $idioma . '"' ) . '%'
+		) );
+	}
+	return $ids[ $idioma ];
+}
+
+// Dirección de la portada de cada idioma (la página de inicio del sitio sale como "/").
+function activam_url_idioma( $idioma ) {
+	$id = activam_pagina_idioma( $idioma );
+	if ( ! $id ) {
+		return home_url( 'ca' === $idioma ? '/ca/' : '/' );
+	}
+	return (int) get_option( 'page_on_front' ) === $id ? home_url( '/' ) : get_permalink( $id );
+}
+
+// Idioma de la portada del sitio.
+function activam_idioma_portada() {
+	$portada = (int) get_option( 'page_on_front' );
+	return $portada && false !== strpos( (string) get_post_field( 'post_content', $portada ), 'idioma="ca"' ) ? 'ca' : 'es';
+}
+
+// Si la página actual es una página legal: array( idioma, posición ) — 0 aviso, 1 privacidad, 2 cookies.
+function activam_legal_actual() {
+	if ( ! is_page() ) {
+		return null;
+	}
+	$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	foreach ( activam_piezas()['legal'] as $idioma => $paginas ) {
+		foreach ( $paginas as $i => $legal ) {
+			if ( $legal['slug'] === $slug ) {
+				return array( $idioma, $i );
+			}
+		}
+	}
+	return null;
+}
+
+// Dirección de una página legal en un idioma (si no existe en ese idioma, la de castellano).
+function activam_url_legal( $i, $idioma ) {
+	$legal = activam_piezas()['legal'];
+	foreach ( array_unique( array( $idioma, 'es', 'ca' ) ) as $l ) {
+		$slug = $legal[ $l ][ $i ]['slug'] ?? '';
+		$page = $slug ? get_page_by_path( $slug ) : null;
+		if ( $page && 'publish' === $page->post_status ) {
+			return get_permalink( $page );
+		}
+	}
+	return activam_url_idioma( $idioma );
+}
+
+// Idioma de lo que se está viendo: portada catalana (lleva [activam_cita idioma="ca"]), páginas legales
+// catalanas y errores 404 de direcciones /ca/...; el resto, castellano.
+function activam_idioma() {
+	if ( is_404() ) {
+		if ( preg_match( '#^(ca|es)(/|$)#', activam_ruta(), $m ) ) {
+			return $m[1];
+		}
+		return activam_idioma_portada();
+	}
+	if ( is_page() ) {
+		$legal = activam_legal_actual();
+		if ( $legal ) {
+			return $legal[0];
+		}
+		if ( false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'idioma="ca"' ) ) {
+			return 'ca';
+		}
+	}
+	return 'es';
+}
+
+add_filter( 'language_attributes', function ( $output ) {
+	if ( 'ca' === activam_idioma() ) {
+		return preg_replace( '/lang="[^"]*"/', 'lang="ca"', $output );
+	}
+	return $output;
+} );
+
+/* ------------------------------------------------------------------ enlaces */
+
+// Botones ES / CA: llevan a la otra portada o, en una página legal, a la misma página en el otro idioma.
+add_filter( 'render_block_core/paragraph', function ( $html, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'langs' ) ) {
 		return $html;
 	}
-	foreach ( array( 'aviso-legal', 'privacidad', 'cookies' ) as $slug ) {
-		$page = get_page_by_path( $slug );
-		if ( $page && 'publish' === $page->post_status ) {
-			$html = str_replace( 'href="/' . $slug . '/"', 'href="' . esc_url( get_permalink( $page ) ) . '"', $html );
+	$legal = activam_legal_actual();
+	$url   = function ( $l ) use ( $legal ) {
+		return esc_url( $legal ? activam_url_legal( $legal[1], $l ) : activam_url_idioma( $l ) );
+	};
+	return strtr( $html, array( 'href="/ca/"' => 'href="' . $url( 'ca' ) . '"', 'href="/"' => 'href="' . $url( 'es' ) . '"' ) );
+}, 10, 2 );
+
+// Enlaces legales del pie: a la página real del idioma que se está viendo, más "Configurar cookies" (CookieYes).
+add_filter( 'render_block_core/paragraph', function ( $html ) {
+	$legal = activam_piezas()['legal'];
+	if ( false === strpos( $html, 'href="/' . $legal['es'][0]['slug'] . '/"' ) && false === strpos( $html, 'href="/' . $legal['ca'][0]['slug'] . '/"' ) ) {
+		return $html;
+	}
+	$idioma = activam_idioma();
+	$cambio = array();
+	foreach ( $legal as $paginas ) {
+		foreach ( $paginas as $i => $p ) {
+			$cambio[ 'href="/' . $p['slug'] . '/"' ] = 'href="' . esc_url( activam_url_legal( $i, $idioma ) ) . '"';
 		}
+	}
+	$html = strtr( $html, $cambio );
+	if ( false === strpos( $html, 'cky-banner-element' ) ) {
+		$texto = 'ca' === $idioma ? 'Configurar galetes' : 'Configurar cookies';
+		$html  = preg_replace( '#</p>(\s*)$#', ' · <a href="#" class="cky-banner-element">' . $texto . '</a></p>$1', $html, 1 );
 	}
 	return $html;
 } );
 
+// Cabecera, pie y contenido del 404 (partes de plantilla): versión catalana cuando toca.
+add_filter( 'render_block_data', function ( $block ) {
+	if ( 'core/template-part' === ( $block['blockName'] ?? '' )
+		&& in_array( $block['attrs']['slug'] ?? '', array( 'cabecera', 'pie', 'error-404' ), true )
+		&& 'ca' === activam_idioma() ) {
+		$block['attrs']['slug'] .= '-ca';
+	}
+	return $block;
+} );
+
+// En las partes de plantilla, "/" y "/ca/" (con o sin #ancla) apuntan a la portada real de cada idioma.
+add_filter( 'render_block_core/template-part', function ( $html ) {
+	$es = esc_url( activam_url_idioma( 'es' ) );
+	$ca = esc_url( activam_url_idioma( 'ca' ) );
+	return strtr( $html, array(
+		'href="/ca/#' => 'href="' . $ca . '#',
+		'href="/ca/"' => 'href="' . $ca . '"',
+		'href="/#'    => 'href="' . $es . '#',
+		'href="/"'    => 'href="' . $es . '"',
+		// Las imágenes de las partes apuntan a la carpeta del tema aunque se renombre o WordPress esté en una subcarpeta.
+		'src="/wp-content/themes/activam/assets/img/' => 'src="' . esc_url( get_theme_file_uri( 'assets/img/' ) ),
+	) );
+} );
+
+/* ------------------------------------------------------------------ web antigua y 404 */
+
+// Direcciones de la web antigua (/contacto/, /ca/contacte/, /nosotros/...): redirección 301 a su apartado.
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$partes  = explode( '/', strtolower( activam_ruta() ) );
+	$prefijo = in_array( $partes[0], array( 'es', 'ca' ), true ) ? $partes[0] : '';
+	$slug    = end( $partes );
+	if ( '' === $slug || $slug === $prefijo ) {
+		return;
+	}
+	$r       = activam_piezas()['redir'];
+	$destino = '';
+	foreach ( 'ca' === $prefijo ? array( 'ca', 'es' ) : array( 'es', 'ca' ) as $l ) {
+		if ( isset( $r['legal'][ $l ][ $slug ] ) ) {
+			$destino = activam_url_legal( (int) $r['legal'][ $l ][ $slug ], $l );
+			break;
+		}
+		if ( isset( $r['ancla'][ $l ][ $slug ] ) ) {
+			$ancla   = $r['ancla'][ $l ][ $slug ];
+			$destino = activam_url_idioma( $l ) . ( $ancla ? '#' . $ancla : '' );
+			break;
+		}
+	}
+	if ( $destino ) {
+		wp_safe_redirect( $destino, 301, "Activa'M" );
+		exit;
+	}
+}, 5 );
+
+/* ------------------------------------------------------------------ datos legales */
+
+// Ajustes > Generales: razón social y NIF; sustituyen al texto entre corchetes de las páginas legales.
+add_action( 'admin_init', function () {
+	$campos = array(
+		'activam_titular' => "Titular de la web (Activa'M)",
+		'activam_nif'     => 'NIF / CIF del titular',
+	);
+	foreach ( $campos as $opcion => $etiqueta ) {
+		register_setting( 'general', $opcion, array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		add_settings_field( $opcion, $etiqueta, function () use ( $opcion ) {
+			printf( '<input type="text" class="regular-text" name="%1$s" id="%1$s" value="%2$s">', esc_attr( $opcion ), esc_attr( get_option( $opcion, '' ) ) );
+			if ( 'activam_titular' === $opcion ) {
+				echo '<p class="description">Razón social o nombre y apellidos. Sale en el aviso legal y la política de privacidad (castellano y catalán).</p>';
+			}
+		}, 'general', 'default', array( 'label_for' => $opcion ) );
+	}
+} );
+
+add_filter( 'the_content', function ( $html ) {
+	$titular = trim( (string) get_option( 'activam_titular', '' ) );
+	$nif     = trim( (string) get_option( 'activam_nif', '' ) );
+	if ( $titular ) {
+		$html = str_replace( array_values( activam_piezas()['titular'] ), esc_html( $titular ), $html );
+	}
+	if ( $nif ) {
+		$html = str_replace( '[NIF/CIF]', esc_html( $nif ), $html );
+	}
+	return $html;
+}, 5 );
+
+/* ------------------------------------------------------------------ puesta en marcha */
+
 /*
- * Puesta en marcha automática (una vez por versión del tema, al entrar en el escritorio):
- * - Página en castellano y en catalán con su diseño (reutiliza la portada y la página "ca" existentes;
- *   lo que tenían queda guardado en Revisiones).
- * - La página en castellano como portada del sitio.
- * - Páginas Aviso legal, Privacidad y Cookies si no existen.
+ * Una vez por versión del tema, al entrar en el escritorio:
+ * - Página en castellano y en catalán con su diseño si no existen (reutiliza la portada y la página "ca"
+ *   antiguas; lo que tenían queda en Revisiones).
+ * - Portada: si la página de inicio no es ninguna de las dos, pone la de castellano. Si ya es una de ellas, no la toca.
+ * - Aplica a las dos páginas los cambios de texto de esta versión, solo donde el texto sigue igual que lo dejó el tema.
+ * - Crea las páginas legales que falten (castellano y catalán) y actualiza las que siguen tal como las creó el tema.
  */
 add_action( 'admin_init', function () {
 	$version = wp_get_theme()->get( 'Version' );
@@ -414,9 +737,10 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'activam_setup', $version );
 	$registro = WP_Block_Patterns_Registry::get_instance();
+	$piezas   = activam_piezas();
 
 	foreach ( array( 'es', 'ca' ) as $idioma ) {
-		if ( activam_pagina_idioma( $idioma ) ) {
+		if ( activam_pagina_idioma( $idioma, true ) ) {
 			continue;
 		}
 		$patron = $registro->get_registered( 'activam/inicio-' . $idioma );
@@ -436,95 +760,63 @@ add_action( 'admin_init', function () {
 			}
 		}
 		if ( $destino ) {
-			wp_update_post( array( 'ID' => $destino, 'post_content' => $patron['content'], 'post_status' => 'publish', 'page_template' => '' ) );
+			wp_update_post( wp_slash( array( 'ID' => $destino, 'post_content' => $patron['content'], 'post_status' => 'publish', 'page_template' => '' ) ) );
 		} else {
-			wp_insert_post( array(
+			wp_insert_post( wp_slash( array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
 				'post_title'   => 'es' === $idioma ? 'Inicio' : 'Inici',
 				'post_name'    => 'es' === $idioma ? 'inicio' : 'ca',
 				'post_content' => $patron['content'],
-			) );
+			) ) );
 		}
 	}
 
-	$es = activam_pagina_idioma( 'es' );
-	if ( ! $es ) {
-		global $wpdb;
-		$es = (int) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE '%activam_cita idioma=\"es\"%' ORDER BY ID DESC LIMIT 1" );
-	}
-	if ( $es ) {
+	$ids     = array( 'es' => activam_pagina_idioma( 'es', true ), 'ca' => activam_pagina_idioma( 'ca', true ) );
+	$portada = (int) get_option( 'page_on_front' );
+	if ( $ids['es'] && ( 'page' !== get_option( 'show_on_front' ) || ! in_array( $portada, array_values( $ids ), true ) ) ) {
 		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $es );
+		update_option( 'page_on_front', $ids['es'] );
 	}
 
-	$piezas = require get_theme_file_path( 'inc/piezas.php' );
-	foreach ( $piezas['legal'] as $legal ) {
-		if ( ! get_page_by_path( $legal['slug'] ) ) {
-			wp_insert_post( array(
-				'post_type'     => 'page',
-				'post_status'   => 'publish',
-				'post_title'    => $legal['title'],
-				'post_name'     => $legal['slug'],
-				'post_content'  => $legal['content'],
-				'page_template' => 'legal',
-			) );
+	foreach ( $ids as $idioma => $id ) {
+		if ( ! $id ) {
+			continue;
+		}
+		$antes   = (string) get_post_field( 'post_content', $id );
+		$despues = $antes;
+		foreach ( $piezas['migrar'][ $idioma ] as $par ) {
+			$despues = str_replace( $par[0], $par[1], $despues );
+		}
+		if ( $despues !== $antes ) {
+			wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $despues ) ) );
+		}
+	}
+
+	foreach ( $piezas['legal'] as $idioma => $paginas ) {
+		foreach ( $paginas as $legal ) {
+			$pagina = get_page_by_path( $legal['slug'] );
+			if ( ! $pagina ) {
+				wp_insert_post( wp_slash( array(
+					'post_type'     => 'page',
+					'post_status'   => 'publish',
+					'post_title'    => $legal['title'],
+					'post_name'     => $legal['slug'],
+					'post_content'  => $legal['content'],
+					'page_template' => 'legal',
+				) ) );
+				continue;
+			}
+			$actual = trim( $pagina->post_content );
+			$v11    = $piezas['legal_v11'][ $legal['slug'] ] ?? '';
+			if ( ( $v11 && md5( $actual ) === $v11 ) || ( 'cookies' === $legal['slug'] && false !== strpos( $actual, $piezas['legal_v11_marca'] ) ) ) {
+				wp_update_post( wp_slash( array( 'ID' => $pagina->ID, 'post_content' => $legal['content'] ) ) );
+			}
 		}
 	}
 } );
 
-// Idioma de la página actual: la página con slug "ca" (o "inici") es la versión en catalán.
-// Idioma de la página actual: es catalán la página que lleva el formulario en catalán
-// ([activam_cita idioma="ca"]), tenga el slug que tenga.
-function activam_idioma() {
-	if ( is_page() ) {
-		$contenido = (string) get_post_field( 'post_content', get_queried_object_id() );
-		if ( false !== strpos( $contenido, 'idioma="ca"' ) ) {
-			return 'ca';
-		}
-	}
-	return 'es';
-}
-
-// Dirección de cada versión: castellano = página de inicio; catalán = la página con el patrón en catalán.
-function activam_url_idioma( $idioma ) {
-	$id = activam_pagina_idioma( $idioma );
-	if ( ! $id || (int) get_option( 'page_on_front' ) === $id ) {
-		return 'ca' === $idioma && ! $id ? home_url( '/ca/' ) : home_url( '/' );
-	}
-	return get_permalink( $id );
-}
-
-// ID de la página publicada que lleva el patrón de ese idioma (la busca por el formulario [activam_cita idioma="..."]).
-function activam_pagina_idioma( $idioma ) {
-	static $ids = array();
-	if ( ! array_key_exists( $idioma, $ids ) ) {
-		global $wpdb;
-		$ids[ $idioma ] = (int) $wpdb->get_var( $wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID DESC LIMIT 1",
-			'%' . $wpdb->esc_like( 'activam_cita idioma="' . $idioma . '"' ) . '%'
-		) );
-	}
-	return $ids[ $idioma ];
-}
-
-// Los enlaces ES / CA de la cabecera apuntan siempre a la página correcta.
-add_filter( 'render_block_core/paragraph', function ( $html, $block ) {
-	if ( false === strpos( $block['attrs']['className'] ?? '', 'langs' ) ) {
-		return $html;
-	}
-	$html = str_replace( 'href="/ca/"', 'href="' . esc_url( activam_url_idioma( 'ca' ) ) . '"', $html );
-	return str_replace( 'href="/"', 'href="' . esc_url( activam_url_idioma( 'es' ) ) . '"', $html );
-}, 10, 2 );
-
-function activam_pieza( $clave, $idioma = '' ) {
-	static $piezas = null;
-	if ( null === $piezas ) {
-		$piezas = require get_theme_file_path( 'inc/piezas.php' );
-	}
-	$idioma = isset( $piezas[ $idioma ] ) ? $idioma : activam_idioma();
-	return $piezas[ $idioma ][ $clave ];
-}
+/* ------------------------------------------------------------------ piezas que pinta el tema */
 
 // [activam_cita idioma="es"]: formulario que prepara el mensaje de WhatsApp.
 add_shortcode( 'activam_cita', function ( $atts ) {
@@ -551,17 +843,10 @@ add_action( 'wp_footer', function () {
 
 // Datos estructurados para Google (centro, servicios y preguntas frecuentes) en las dos portadas.
 add_action( 'wp_head', function () {
-	if ( is_front_page() || 'ca' === activam_idioma() ) {
+	$id = get_queried_object_id();
+	if ( is_front_page() || ( is_page() && $id && in_array( $id, array( activam_pagina_idioma( 'es' ), activam_pagina_idioma( 'ca' ) ), true ) ) ) {
 		echo '<script type="application/ld+json">' . activam_pieza( 'jsonld' ) . "</script>\n";
 	}
-} );
-
-// Idioma de la página: la página con la plantilla en catalán (slug "ca") se marca como lang="ca".
-add_filter( 'language_attributes', function ( $output ) {
-	if ( 'ca' === activam_idioma() ) {
-		return preg_replace( '/lang="[^"]*"/', 'lang="ca"', $output );
-	}
-	return $output;
 } );
 """
 
@@ -583,14 +868,10 @@ document.querySelectorAll('form.book').forEach(function (form) {
 CANVAS = """<!-- wp:post-content {"tagName":"main","layout":{"type":"default"}} /-->
 """
 
-LEGAL_TEMPLATE = """<!-- wp:group {"tagName":"header","className":"site-head","layout":{"type":"default"}} -->
-<header class="wp-block-group site-head"><!-- wp:group {"className":"wrap nav nav-legal","layout":{"type":"default"}} -->
-<div class="wp-block-group wrap nav nav-legal"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"logo"} -->
-<figure class="wp-block-image size-full logo"><a href="/"><img src="/wp-content/themes/activam/assets/img/logotipo-burdeos.png" alt="Activa'M"/></a></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group --></header>
-<!-- /wp:group -->
+HEAD_PART = '<!-- wp:template-part {"slug":"cabecera","tagName":"header","className":"site-head"} /-->\n'
+FOOT_PART = '<!-- wp:template-part {"slug":"pie","tagName":"footer","className":"site-foot"} /-->\n'
 
+LEGAL_TEMPLATE = HEAD_PART + """
 <!-- wp:group {"tagName":"main","className":"legal-page","layout":{"type":"default"}} -->
 <main class="wp-block-group legal-page"><!-- wp:group {"className":"wrap legal-wrap","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap legal-wrap"><!-- wp:post-title {"level":1} /-->
@@ -598,42 +879,74 @@ LEGAL_TEMPLATE = """<!-- wp:group {"tagName":"header","className":"site-head","l
 <!-- wp:post-content {"layout":{"type":"default"}} /--></div>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
-"""
 
-README = """TEMA ACTIVA'M PARA WORDPRESS
-============================
+""" + FOOT_PART
 
-INSTALAR
-1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema.
-2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
+NOTFOUND_TEMPLATE = HEAD_PART + """
+<!-- wp:template-part {"slug":"error-404","tagName":"main","className":"notfound"} /-->
 
-LO QUE HACE SOLO EL TEMA (la primera vez que entras al escritorio tras subirlo)
-- Pone el diseño en castellano en la portada y el catalán en la página "ca" (si ya tenían otro
-  contenido, queda guardado en Revisiones de esa página).
-- Deja la página en castellano como página de inicio (Ajustes > Lectura).
-- Crea las páginas Aviso legal, Política de privacidad y Política de cookies, enlazadas en el pie.
-  Son un borrador: completa la razón social y el NIF donde pone [ ... ].
-Después borra la caché (LiteSpeed Cache > Purgar todo).
+""" + FOOT_PART
 
-SI ALGO NO CUADRA
-- La portada debe ser la página con el diseño en castellano (Ajustes > Lectura).
-- Los botones ES / CA encuentran solos cada página, tenga el slug que tenga.
-- Los diseños están en el editor: "+" > Patrones > Activa'M.
+TEXT_404 = {
+    "es": ("Error 404", "Esta página <em>no existe</em>",
+           "Puede que el enlace sea de la web antigua o que la dirección esté mal escrita. Vuelve al inicio o escríbenos y te ayudamos.",
+           "Volver al inicio", "Ver servicios"),
+    "ca": ("Error 404", "Aquesta pàgina <em>no existeix</em>",
+           "Potser l'enllaç és del web antic o l'adreça està mal escrita. Torna a l'inici o escriu-nos i t'ajudem.",
+           "Torna a l'inici", "Mira els serveis"),
+}
+
+PARTS = [("cabecera", "Cabecera", "header"), ("pie", "Pie", "footer"), ("error-404", "Contenido del error 404", "uncategorized")]
+
+
+def part(name, lang):
+    t = B.LANGS[lang]
+    home = PAGE_URL[lang]
+    if name == "cabecera":
+        return head_nav(lang, home)
+    if name == "pie":
+        return group([foot_grid(lang, home), foot_legal(lang)], "wrap")
+    kicker, h1, p, back, svc = TEXT_404[lang]
+    return group([
+        para(kicker, "kicker"), heading(h1, 1), para(p, "lead"),
+        buttons(button(back, home, "solid"), button(svc, home + "#" + t["id_services"], "outline"),
+                button(t["cta_long"], B.WA + quote(t["wa_general"]), "outline", True)),
+    ], "wrap notfound-wrap")
+
+
+README = """TEMA ACTIVA'M PARA WORDPRESS (versión 1.2)
+==========================================
+
+INSTALAR / ACTUALIZAR
+1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema > activam.zip.
+2. Si ya estaba instalado, elige "Reemplazar el instalado por el subido".
+3. Entra una vez en el escritorio (el tema hace la puesta en marcha solo) y borra la caché
+   (LiteSpeed Cache > Purgar todo).
+
+LO QUE HACE SOLO EL TEMA
+- Página en castellano y en catalán con su diseño (si ya existen, no las vuelve a crear).
+- Portada: si la página de inicio ya es una de las dos, la respeta.
+- Cambios de la 1.2 en las páginas ya creadas, solo donde el texto sigue como lo dejó el tema
+  (frase visible en cada servicio, botones "Solicitar cita", preguntas frecuentes suavizadas).
+  Lo anterior queda en Revisiones.
+- Páginas legales en castellano (aviso-legal, privacidad, cookies) y catalán (avis-legal,
+  privacitat, politica-de-galetes). Las que seguían tal como las creó la 1.1 se actualizan.
+- Direcciones de la web antigua (/contacto/, /nosotros/, /ca/contacte/...) redirigen (301) a su apartado.
+- Página 404 con menú, idioma y pie.
+
+DATOS LEGALES
+Ajustes > Generales > "Titular de la web" y "NIF / CIF": se ponen solos en las páginas legales
+de los dos idiomas en lugar de [RAZÓN SOCIAL...] y [NIF/CIF].
 
 EDITAR
-- Textos: haz clic sobre cualquier texto en el editor de la página y escribe.
-- Fotos: haz clic en la foto > "Reemplazar" > sube otra desde la Biblioteca de medios.
-- Foto grande de arriba: es un bloque "Portada"; selecciónalo y usa "Reemplazar".
-- Botones: clic en el botón para cambiar texto y enlace; en la barra lateral, "Estilos" cambia el color.
-- Preguntas frecuentes y servicios: son desplegables; se pueden añadir, borrar o reordenar.
-- Vídeo del centro: de momento es una foto con el título "Conoce el centro". Cuando tengáis el vídeo,
-  añade un bloque "Vídeo" justo encima, súbelo, ponle la clase adicional video-frame (Avanzado) y borra la foto.
-- Formulario de cita e Instagram: son bloques "Código corto" ([activam_cita] y [activam_instagram]).
-  El formulario se mueve o se borra como cualquier bloque. Si cambiáis de feed en Behold, cambiad feed="...".
-- Menú de arriba: bloque "Navegación"; clic en cada enlace para cambiarlo.
-
-PÁGINAS LEGALES
-Se editan como cualquier página (Páginas > Aviso legal, etc.). Usan la plantilla "Página legal".
+- Textos y fotos: en el editor de cada página (clic y escribir; foto > "Reemplazar").
+- Foto grande de arriba: bloque "Portada" > "Reemplazar".
+- Botones: clic para cambiar texto y enlace; "Estilos" en la barra lateral cambia el color.
+- Cabecera, pie y página 404 de las páginas legales: Apariencia > Editor > Patrones > Partes de plantilla
+  (una versión en castellano y otra en catalán).
+- Formulario de cita e Instagram: bloques "Código corto" ([activam_cita] y [activam_instagram]).
+- Vídeo del centro: de momento es una foto. Cuando haya vídeo, añade un bloque "Vídeo" encima,
+  ponle la clase adicional video-frame (Avanzado) y borra la foto.
 """
 
 
@@ -675,7 +988,9 @@ def theme_json():
                            "fontWeight": "500", "lineHeight": "1.6"},
             "spacing": {"blockGap": "0px", "padding": {"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"}},
         },
-        "templateParts": [],
+        "templateParts": [{"name": n + ("-ca" if lang == "ca" else ""), "area": area,
+                           "title": f"{title} ({'catalán' if lang == 'ca' else 'castellano'})"}
+                          for n, title, area in PARTS for lang in ("es", "ca")],
         "customTemplates": [{"name": "legal", "title": "Página legal", "postTypes": ["page"]}],
     }
 
@@ -705,6 +1020,12 @@ def main():
     for name in ("index.html", "page.html", "front-page.html"):
         (THEME / "templates" / name).write_text(CANVAS)
     (THEME / "templates" / "legal.html").write_text(LEGAL_TEMPLATE)
+    (THEME / "templates" / "404.html").write_text(NOTFOUND_TEMPLATE)
+    (THEME / "parts").mkdir()
+    for n, _, _ in PARTS:
+        for lang in ("es", "ca"):
+            (THEME / "parts" / f"{n}{'-ca' if lang == 'ca' else ''}.html").write_text(
+                re.sub(r"@@IMG:([\w.-]+)@@", r"/wp-content/themes/activam/assets/img/\1", part(n, lang)))
     for lang in B.LANGS:
         (THEME / "patterns" / f"inicio-{lang}.php").write_text(pattern_file(lang))
     (THEME / "assets" / "js" / "activam.js").write_text(JS)

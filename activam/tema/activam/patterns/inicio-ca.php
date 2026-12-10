@@ -93,7 +93,7 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-solid"} -->
-<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Demana cita per WhatsApp</a></div>
+<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Sol·licitar cita</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -122,12 +122,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Entrenament <em>personal</em></h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Per començar</summary><!-- wp:paragraph -->
-<p>Un pla individualitzat segons els teus objectius, el teu nivell i la teva salut, i un entrenador al teu costat a cada sessió.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">Un pla individualitzat segons els teus objectius, el teu nivell i la teva salut, i un entrenador al teu costat a cada sessió.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Com treballem</summary><!-- wp:paragraph -->
 <p>El teu entrenador personal dissenya un pla a mida a partir del teu punt de partida i del que vols aconseguir. T'acompanya a cada sessió perquè entrenis amb bona tècnica i de manera segura, ajusta el pla segons la teva evolució i et prepara una rutina personalitzada perquè també puguis entrenar fora del centre.</p>
@@ -173,12 +170,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Rehabilitació</h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Per començar</summary><!-- wp:paragraph -->
-<p>Lesió o dolor? Et recuperes a través del treball muscular, amb fisios especialitzats en exercici i entrenadors en readaptació.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">Lesió o dolor? Et recuperes a través del treball muscular, amb fisios especialitzats en exercici i entrenadors en readaptació.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Com treballem</summary><!-- wp:paragraph -->
 <p>No fem una rehabilitació convencional: estem especialitzats en un procés molt més eficaç, a través del treball muscular i l'exercici guiat. Fisioterapeutes especialitzats en exercici i entrenadors especialitzats en readaptació t'acompanyen des de la valoració fins que tornes a la teva activitat amb seguretat, i t'ajuden a no tornar-te a lesionar.</p>
@@ -224,12 +218,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Nutrició</h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Per començar</summary><!-- wp:paragraph -->
-<p>Plans d'alimentació personalitzats: nutrició esportiva, educació nutricional, pèrdua de pes i massa muscular.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">Plans d'alimentació personalitzats: nutrició esportiva, educació nutricional, pèrdua de pes i massa muscular.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Com treballem</summary><!-- wp:paragraph -->
 <p>Els nostres dietistes-nutricionistes elaboren un pla d'alimentació adaptat a tu, als teus objectius i al teu dia a dia, i el coordinen amb el teu entrenament perquè els resultats arribin abans i es mantinguin.</p>
@@ -387,7 +378,7 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-solid"} -->
-<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Demana cita per WhatsApp</a></div>
+<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Sol·licitar cita</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -462,13 +453,13 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Tinc mal d'esquena o una hèrnia, puc fer entrenament de força?</summary><!-- wp:paragraph -->
-<p>Sí, totalment. De fet, l'entrenament de força adaptat és l'eina més eficaç per eliminar el mal d'esquena crònic i protegir la columna si tens una hèrnia discal, protrusió o lumbàlgia. A Activa'M no et donarem una taula genèrica: els nostres fisioterapeutes i entrenadors especialitzats dissenyen exercicis específics per reforçar la musculatura del core i l'esquena de manera 100% segura, i et tornen la qualitat de vida sense riscos.</p>
+<p>Sí, totalment. De fet, l'entrenament de força adaptat és una de les eines més eficaces per reduir el mal d'esquena crònic i protegir la columna si tens una hèrnia discal, protrusió o lumbàlgia. A Activa'M no et donarem una taula genèrica: els nostres fisioterapeutes i entrenadors especialitzats dissenyen exercicis específics per reforçar la musculatura del core i l'esquena de manera segura i progressiva, perquè recuperis qualitat de vida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>En què es diferencia la vostra rehabilitació de la fisioteràpia convencional?</summary><!-- wp:paragraph -->
-<p>A diferència de la fisioteràpia tradicional, que es basa únicament en massatges i tractaments passius a la llitera, a Activa'M ens centrem en la readaptació de lesions a través de l'exercici terapèutic i l'activació muscular. Si pateixes dolors recurrents de genoll, espatlla o esquena, no només alleugem el símptoma: corregim la causa reforçant els músculs debilitats perquè el dolor no torni. És l'única manera de solucionar el problema. Vols un resultat de debò?</p>
+<p>A diferència de la fisioteràpia tradicional, que sovint se centra en massatges i tractaments passius a la llitera, a Activa'M ens centrem en la readaptació de lesions a través de l'exercici terapèutic i l'activació muscular. Si pateixes dolors recurrents de genoll, espatlla o esquena, no només alleugem el símptoma: corregim la causa reforçant els músculs debilitats per reduir el risc que el dolor torni. És la manera més duradora d'abordar el problema.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
@@ -492,7 +483,7 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Quant costa una sessió d'entrenament personal o fisioteràpia a Activa'M?</summary><!-- wp:paragraph -->
-<p>Depèn. Tenim preus de 40 a 60 euros la sessió, però depèn només de tu i del que necessitis. A Activa'M no et volem vendre res més del necessari. El nostre objectiu no és acumular bons, sinó ajudar-te a reforçar la musculatura, eliminar aquest mal d'esquena o recuperar-te de la lesió de la manera més eficient possible. Explica'ns què necessites i quin és el teu cas, i mirem junts la millor manera d'ajudar-te amb un pla a mida.</p>
+<p>Depèn. Tenim preus de 40 a 60 euros la sessió, però depèn només de tu i del que necessitis. A Activa'M no et volem vendre res més del necessari. El nostre objectiu no és acumular bons, sinó ajudar-te a reforçar la musculatura, alleujar aquest mal d'esquena o recuperar-te de la lesió de la manera més eficient possible. Explica'ns què necessites i quin és el teu cas, i mirem junts la millor manera d'ajudar-te amb un pla a mida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
@@ -602,7 +593,7 @@
 <p>© 2026 Activa'M · Sant Andreu, Barcelona</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><a href="/aviso-legal/">Avís legal</a> · <a href="/privacidad/">Privacitat</a> · <a href="/cookies/">Galetes</a></p>
+<p><a href="/avis-legal/">Avís legal</a> · <a href="/privacitat/">Privacitat</a> · <a href="/politica-de-galetes/">Galetes</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

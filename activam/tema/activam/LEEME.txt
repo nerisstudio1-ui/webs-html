@@ -1,34 +1,33 @@
-TEMA ACTIVA'M PARA WORDPRESS
-============================
+TEMA ACTIVA'M PARA WORDPRESS (versión 1.2)
+==========================================
 
-INSTALAR
-1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema.
-2. Elige activam.zip, pulsa "Instalar ahora" y luego "Activar".
+INSTALAR / ACTUALIZAR
+1. WordPress > Apariencia > Temas > Añadir nuevo tema > Subir tema > activam.zip.
+2. Si ya estaba instalado, elige "Reemplazar el instalado por el subido".
+3. Entra una vez en el escritorio (el tema hace la puesta en marcha solo) y borra la caché
+   (LiteSpeed Cache > Purgar todo).
 
-LO QUE HACE SOLO EL TEMA (la primera vez que entras al escritorio tras subirlo)
-- Pone el diseño en castellano en la portada y el catalán en la página "ca" (si ya tenían otro
-  contenido, queda guardado en Revisiones de esa página).
-- Deja la página en castellano como página de inicio (Ajustes > Lectura).
-- Crea las páginas Aviso legal, Política de privacidad y Política de cookies, enlazadas en el pie.
-  Son un borrador: completa la razón social y el NIF donde pone [ ... ].
-Después borra la caché (LiteSpeed Cache > Purgar todo).
+LO QUE HACE SOLO EL TEMA
+- Página en castellano y en catalán con su diseño (si ya existen, no las vuelve a crear).
+- Portada: si la página de inicio ya es una de las dos, la respeta.
+- Cambios de la 1.2 en las páginas ya creadas, solo donde el texto sigue como lo dejó el tema
+  (frase visible en cada servicio, botones "Solicitar cita", preguntas frecuentes suavizadas).
+  Lo anterior queda en Revisiones.
+- Páginas legales en castellano (aviso-legal, privacidad, cookies) y catalán (avis-legal,
+  privacitat, politica-de-galetes). Las que seguían tal como las creó la 1.1 se actualizan.
+- Direcciones de la web antigua (/contacto/, /nosotros/, /ca/contacte/...) redirigen (301) a su apartado.
+- Página 404 con menú, idioma y pie.
 
-SI ALGO NO CUADRA
-- La portada debe ser la página con el diseño en castellano (Ajustes > Lectura).
-- Los botones ES / CA encuentran solos cada página, tenga el slug que tenga.
-- Los diseños están en el editor: "+" > Patrones > Activa'M.
+DATOS LEGALES
+Ajustes > Generales > "Titular de la web" y "NIF / CIF": se ponen solos en las páginas legales
+de los dos idiomas en lugar de [RAZÓN SOCIAL...] y [NIF/CIF].
 
 EDITAR
-- Textos: haz clic sobre cualquier texto en el editor de la página y escribe.
-- Fotos: haz clic en la foto > "Reemplazar" > sube otra desde la Biblioteca de medios.
-- Foto grande de arriba: es un bloque "Portada"; selecciónalo y usa "Reemplazar".
-- Botones: clic en el botón para cambiar texto y enlace; en la barra lateral, "Estilos" cambia el color.
-- Preguntas frecuentes y servicios: son desplegables; se pueden añadir, borrar o reordenar.
-- Vídeo del centro: de momento es una foto con el título "Conoce el centro". Cuando tengáis el vídeo,
-  añade un bloque "Vídeo" justo encima, súbelo, ponle la clase adicional video-frame (Avanzado) y borra la foto.
-- Formulario de cita e Instagram: son bloques "Código corto" ([activam_cita] y [activam_instagram]).
-  El formulario se mueve o se borra como cualquier bloque. Si cambiáis de feed en Behold, cambiad feed="...".
-- Menú de arriba: bloque "Navegación"; clic en cada enlace para cambiarlo.
-
-PÁGINAS LEGALES
-Se editan como cualquier página (Páginas > Aviso legal, etc.). Usan la plantilla "Página legal".
+- Textos y fotos: en el editor de cada página (clic y escribir; foto > "Reemplazar").
+- Foto grande de arriba: bloque "Portada" > "Reemplazar".
+- Botones: clic para cambiar texto y enlace; "Estilos" en la barra lateral cambia el color.
+- Cabecera, pie y página 404 de las páginas legales: Apariencia > Editor > Patrones > Partes de plantilla
+  (una versión en castellano y otra en catalán).
+- Formulario de cita e Instagram: bloques "Código corto" ([activam_cita] y [activam_instagram]).
+- Vídeo del centro: de momento es una foto. Cuando haya vídeo, añade un bloque "Vídeo" encima,
+  ponle la clase adicional video-frame (Avanzado) y borra la foto.

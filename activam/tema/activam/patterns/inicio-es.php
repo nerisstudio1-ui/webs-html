@@ -93,7 +93,7 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-solid"} -->
-<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Pide tu cita por WhatsApp</a></div>
+<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Solicitar cita</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -122,12 +122,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Entrenamiento <em>personal</em></h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Para empezar</summary><!-- wp:paragraph -->
-<p>Un plan individualizado según tus objetivos, tu nivel y tu salud, y un entrenador a tu lado en cada sesión.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">Un plan individualizado según tus objetivos, tu nivel y tu salud, y un entrenador a tu lado en cada sesión.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Cómo trabajamos</summary><!-- wp:paragraph -->
 <p>Tu entrenador personal diseña un plan a medida a partir de tu punto de partida y de lo que quieres conseguir. Te acompaña en cada sesión para que entrenes con buena técnica y de forma segura, va ajustando el plan según tu evolución y te prepara una rutina personalizada para que también puedas entrenar fuera del centro.</p>
@@ -173,12 +170,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Rehabilitación</h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Para empezar</summary><!-- wp:paragraph -->
-<p>¿Lesión o dolor? Te recuperas a través del trabajo muscular, con fisios especializados en ejercicio y entrenadores en readaptación.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">¿Lesión o dolor? Te recuperas a través del trabajo muscular, con fisios especializados en ejercicio y entrenadores en readaptación.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Cómo trabajamos</summary><!-- wp:paragraph -->
 <p>No hacemos una rehabilitación convencional: estamos especializados en un proceso mucho más eficaz, a través del trabajo muscular y el ejercicio guiado. Fisioterapeutas especializados en ejercicio y entrenadores especializados en readaptación te acompañan desde la valoración hasta que vuelves a tu actividad con seguridad, y te ayudan a no volver a lesionarte.</p>
@@ -224,12 +218,9 @@
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Nutrición</h3>
 <!-- /wp:heading -->
-<!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Para empezar</summary><!-- wp:paragraph -->
-<p>Planes de alimentación personalizados: nutrición deportiva, educación nutricional, pérdida de peso y masa muscular.</p>
+<!-- wp:paragraph {"className":"svc-lead"} -->
+<p class="svc-lead">Planes de alimentación personalizados: nutrición deportiva, educación nutricional, pérdida de peso y masa muscular.</p>
 <!-- /wp:paragraph -->
-</details>
-<!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Cómo trabajamos</summary><!-- wp:paragraph -->
 <p>Nuestros dietistas-nutricionistas elaboran un plan de alimentación adaptado a ti, a tus objetivos y a tu día a día, y lo coordinan con tu entrenamiento para que los resultados lleguen antes y se mantengan.</p>
@@ -387,7 +378,7 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-solid"} -->
-<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Pide tu cita por WhatsApp</a></div>
+<div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Solicitar cita</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -462,13 +453,13 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Tengo dolor de espalda o una hernia, ¿puedo hacer entrenamiento de fuerza?</summary><!-- wp:paragraph -->
-<p>Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado es la herramienta más eficaz para eliminar el dolor de espalda crónico y proteger la columna si tienes una hernia discal, protrusión o lumbago. En Activa'M no te daremos una tabla genérica: nuestros fisioterapeutas y entrenadores especializados diseñan ejercicios específicos para reforzar la musculatura del core y la espalda de forma 100% segura, devolviéndote la calidad de vida sin riesgos.</p>
+<p>Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado es una de las herramientas más eficaces para reducir el dolor de espalda crónico y proteger la columna si tienes una hernia discal, protrusión o lumbago. En Activa'M no te daremos una tabla genérica: nuestros fisioterapeutas y entrenadores especializados diseñan ejercicios específicos para reforzar la musculatura del core y la espalda de forma segura y progresiva, para que recuperes calidad de vida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>¿En qué se diferencia vuestra rehabilitación de la fisioterapia convencional?</summary><!-- wp:paragraph -->
-<p>A diferencia de la fisioterapia tradicional, que se basa únicamente en masajes y tratamientos pasivos en camilla, en Activa'M nos enfocamos en la readaptación de lesiones a través del ejercicio terapéutico y la activación muscular. Si sufres dolores recurrentes de rodilla, hombro o espalda, no solo aliviamos el síntoma: corregimos la causa reforzando los músculos debilitados para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?</p>
+<p>A diferencia de la fisioterapia tradicional, que a menudo se centra en masajes y tratamientos pasivos en camilla, en Activa'M nos enfocamos en la readaptación de lesiones a través del ejercicio terapéutico y la activación muscular. Si sufres dolores recurrentes de rodilla, hombro o espalda, no solo aliviamos el síntoma: corregimos la causa reforzando los músculos debilitados para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
@@ -492,7 +483,7 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>¿Cuánto cuesta una sesión de entrenamiento personal o fisioterapia en Activa'M?</summary><!-- wp:paragraph -->
-<p>Depende. Tenemos precios de 40 a 60 euros la sesión, pero depende solo de ti y de lo que necesites. En Activa'M no queremos venderte nada más de lo necesario. Nuestro objetivo no es acumular bonos, sino ayudarte a reforzar tu musculatura, eliminar ese dolor de espalda o recuperarte de tu lesión de la forma más eficiente posible. Explícanos qué necesitas y cuál es tu caso, y miramos juntos la mejor manera de ayudarte con un plan a tu medida.</p>
+<p>Depende. Tenemos precios de 40 a 60 euros la sesión, pero depende solo de ti y de lo que necesites. En Activa'M no queremos venderte nada más de lo necesario. Nuestro objetivo no es acumular bonos, sino ayudarte a reforzar tu musculatura, aliviar ese dolor de espalda o recuperarte de tu lesión de la forma más eficiente posible. Explícanos qué necesitas y cuál es tu caso, y miramos juntos la mejor manera de ayudarte con un plan a tu medida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
