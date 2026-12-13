@@ -3,7 +3,7 @@ Theme Name: Activa'M
 Theme URI: https://activam.es/
 Author: Neris Studio
 Description: Tema de bloques a medida para Activa'M (entrenamiento personal, rehabilitación y nutrición en Sant Andreu, Barcelona). Toda la página se edita desde el editor de WordPress.
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.6
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -155,6 +155,9 @@ p { margin: 0; }
 .video-frame.wp-block-video, .video-frame.wp-block-image { margin: 0; }
 .video-frame figcaption { position: absolute; left: 30px; bottom: 26px; margin: 0; text-align: left; color: var(--card); font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
 .video-frame figcaption em { font-style: normal; color: var(--beige); }
+
+/* ===== Equipo ===== */
+.team { padding: 0 0 110px; }
 
 /* ===== Instagram ===== */
 .insta { padding: 0 0 56px; }

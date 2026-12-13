@@ -36,10 +36,10 @@ ACTIVAM_EOT
 <h2 class="wp-block-heading">Datos del titular</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que este sitio web es titularidad de <strong>[RAZÓN SOCIAL O NOMBRE DEL TITULAR]</strong>, con NIF [NIF/CIF], que opera con el nombre comercial Activa'M, con domicilio en Carrer de Malats, 22, 08030 Barcelona.</p>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que este sitio web es titularidad de <strong>Activa'M Entrenament per a la Salut, S.L.</strong>, con CIF B16897860, que opera con el nombre comercial Activa'M, con domicilio en C/ Malats, 22, local, 08030 Barcelona.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Correo electrónico: info@activam.es · Teléfono / WhatsApp: +34 626 660 770.</p>
+<p>Correo electrónico: activamsl@gmail.com · Teléfono / WhatsApp: +34 626 660 770.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Objeto</h2>
@@ -77,47 +77,56 @@ ACTIVAM_EOT
 ACTIVAM_EOT
 			),
 			array( 'slug' => 'privacidad', 'title' => 'Política de privacidad', 'content' => <<<'ACTIVAM_EOT'
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Responsable del tratamiento</h2>
-<!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>[RAZÓN SOCIAL O NOMBRE DEL TITULAR] (Activa'M), NIF [NIF/CIF], Carrer de Malats, 22, 08030 Barcelona. Contacto: info@activam.es · +34 626 660 770.</p>
+<p>Según lo establecido en el RGPD (Reglamento (UE) 2016/679), les proporcionamos la Información Detallada de Protección de Datos que se expone a continuación:</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Qué datos tratamos y para qué</h2>
+<h2 class="wp-block-heading">Responsable</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Esta web no tiene formularios que guarden datos en el servidor. Cuando nos escribes por WhatsApp (también desde el formulario de cita, que solo prepara el mensaje), tratamos tu nombre, tu teléfono y lo que nos cuentes para responderte, darte cita y prestarte el servicio que solicitas. Te pedimos que no nos envíes datos de salud por WhatsApp: los hablamos en persona en la primera visita.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Si eres cliente, los datos de salud que nos facilites se tratan con la máxima confidencialidad y solo para prestarte el servicio de entrenamiento, rehabilitación o nutrición.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Si aceptas las cookies de análisis, Google Analytics recoge datos de navegación (páginas vistas, dispositivo, ubicación aproximada) para elaborar estadísticas de visitas. Más detalles en la Política de cookies.</p>
+<p>Razón Social: Activa’M Entrenament per a la Salut, S.L.<br>C.I.F.: B16897860.<br>Dirección: C/ Malats, 22, Local, 08030 - Barcelona.<br>Correo Electrónico: activamsl@gmail.com.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Base legal</h2>
+<h2 class="wp-block-heading">Finalidad</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Tu consentimiento al contactarnos o al aceptar las cookies de análisis y, en su caso, la ejecución del servicio que contratas. Los datos de salud se tratan con tu consentimiento explícito y para la prestación de asistencia sanitaria.</p>
+<p>Le informamos que los Datos de Carácter Personal recogidos, serán incorporados a un Fichero bajo nuestra responsabilidad, con la finalidad de gestionar el envío de la información que nos soliciten y facilitar a los interesados ofertas de productos y servicios de su interés. Los datos proporcionados se conservarán mientras se mantenga la relación comercial, durante los años necesarios para cumplir con las obligaciones legales o se solicite su supresión por el interesado.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Cuánto tiempo los conservamos</h2>
+<h2 class="wp-block-heading">Legitimación</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Mientras dure la relación y, después, durante los plazos que exija la ley (por ejemplo, la historia clínica se conserva el tiempo que marca la normativa sanitaria).</p>
+<p>Los Datos de Carácter Personal obtenidos en esta Página Web, así como la oferta de productos y servicios ofrecidos, está basada en el consentimiento que se le solicita al interesado.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El interesado tendrá derecho a retirar su consentimiento en cualquier momento. La retirada del consentimiento no afectará a la licitud del tratamiento basada en el consentimiento previo a su retirada.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A quién se comunican</h2>
+<h2 class="wp-block-heading">Destinatarios</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>No cedemos tus datos a terceros salvo obligación legal. WhatsApp (Meta) trata los mensajes y Google trata los datos de Google Analytics como proveedores de esos servicios, según sus propias condiciones. Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD.</p>
+<p>No se cederán datos a terceros, salvo obligación legal.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Tus derechos</h2>
+<h2 class="wp-block-heading">Derechos</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@activam.es. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+<p>Usted como interesado directo, tiene derecho a obtener confirmación sobre si en Activa’M Entrenament per a la Salut, S.L. estamos tratando datos personales que le conciernen, o no. Usted tiene derecho a acceder a sus datos personales, así como a solicitar la rectificación de los datos inexactos o, en su caso, solicitar su supresión cuando, entre otros motivos, los datos ya no sean necesarios para los fines que fueron recogidos.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinadas circunstancias, usted podrá solicitar la limitación del tratamiento de sus datos, en cuyo caso únicamente los conservaremos para el ejercicio o la defensa de reclamaciones.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinadas circunstancias y por motivos relacionados con su situación particular, usted podrá oponerse al tratamiento de sus datos. Activa’M Entrenament per a la Salut, S.L. dejará de tratar los datos, salvo por motivos legítimos imperiosos, o el ejercicio o la defensa de posibles reclamaciones.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinadas circunstancias, usted tendrá derecho a recibir los datos personales que le incumban y que nos haya facilitado, y transmitirlos o solicitar que se los proporcionemos a un tercero sin objeción por nuestra parte (derecho a la portabilidad de datos).</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinadas circunstancias, le informamos que tendrá derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos sobre usted o le afecte significativamente de modo similar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Por otra parte le informamos que si considera que se ha cometido una infracción respecto al tratamiento de sus datos personales, tiene derecho a presentar una reclamación ante la Autoridad de Control, la Agencia Española de Protección de Datos, C/ Jorge Juan, 6, 28001 – Madrid.</p>
 <!-- /wp:paragraph -->
 ACTIVAM_EOT
 			),
@@ -173,10 +182,10 @@ ACTIVAM_EOT
 <h2 class="wp-block-heading">Dades del titular</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>En compliment de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), s'informa que aquest lloc web és titularitat de <strong>[RAÓ SOCIAL O NOM DEL TITULAR]</strong>, amb NIF [NIF/CIF], que opera amb el nom comercial Activa'M, amb domicili a Carrer de Malats, 22, 08030 Barcelona.</p>
+<p>En compliment de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), s'informa que aquest lloc web és titularitat de <strong>Activa'M Entrenament per a la Salut, S.L.</strong>, amb CIF B16897860, que opera amb el nom comercial Activa'M, amb domicili a C/ Malats, 22, local, 08030 Barcelona.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Correu electrònic: info@activam.es · Telèfon / WhatsApp: +34 626 660 770.</p>
+<p>Correu electrònic: activamsl@gmail.com · Telèfon / WhatsApp: +34 626 660 770.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Objecte</h2>
@@ -213,48 +222,54 @@ ACTIVAM_EOT
 <!-- /wp:paragraph -->
 ACTIVAM_EOT
 			),
-			array( 'slug' => 'privacitat', 'title' => 'Política de privacitat', 'content' => <<<'ACTIVAM_EOT'
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Responsable del tractament</h2>
-<!-- /wp:heading -->
+			array( 'slug' => 'privacitat', 'title' => 'Política de privadesa', 'content' => <<<'ACTIVAM_EOT'
 <!-- wp:paragraph -->
-<p>[RAÓ SOCIAL O NOM DEL TITULAR] (Activa'M), NIF [NIF/CIF], Carrer de Malats, 22, 08030 Barcelona. Contacte: info@activam.es · +34 626 660 770.</p>
+<p>Segons el que estableix el RGPD (Reglament (UE) 2016/679), els proporcionem la informació detallada de Protecció de Dades que s'exposa a continuació:</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Quines dades tractem i per a què</h2>
+<h2 class="wp-block-heading">Responsable</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Aquest web no té formularis que desin dades al servidor. Quan ens escrius per WhatsApp (també des del formulari de cita, que només prepara el missatge), tractem el teu nom, el teu telèfon i el que ens expliquis per respondre't, donar-te cita i prestar-te el servei que demanes. Et demanem que no ens enviïs dades de salut per WhatsApp: en parlem en persona a la primera visita.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Si ets client, les dades de salut que ens facilitis es tracten amb la màxima confidencialitat i només per prestar-te el servei d'entrenament, rehabilitació o nutrició.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Si acceptes les galetes d'anàlisi, Google Analytics recull dades de navegació (pàgines vistes, dispositiu, ubicació aproximada) per elaborar estadístiques de visites. Més detalls a la Política de galetes.</p>
+<p>Raó Social: Activa’M Entrenament per a la Salut, S.L.<br>C.I.F.: B16897860.<br>Adreça: C/ Malats, 22, Local, 08030 - Barcelona.<br>Correu Electrònic: activamsl@gmail.com.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Base legal</h2>
+<h2 class="wp-block-heading">Finalitat</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>El teu consentiment en contactar-nos o en acceptar les galetes d'anàlisi i, si escau, l'execució del servei que contractes. Les dades de salut es tracten amb el teu consentiment explícit i per a la prestació d'assistència sanitària.</p>
+<p>L'informem que les dades de caràcter personal recollides, seran incorporades a un fitxer sota la nostra responsabilitat, amb la finalitat de gestionar l'enviament de la informació que ens sol·licitin i facilitar als interessats ofertes de serveis del seu interès. Les dades proporcionades es conservaran mentre es mantingui la relació comercial, durant els anys necessaris per complir amb les obligacions legals o fins que l’interessat sol·liciti la seva supressió.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Quant de temps les conservem</h2>
+<h2 class="wp-block-heading">Legitimació</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Mentre duri la relació i, després, durant els terminis que exigeixi la llei (per exemple, la història clínica es conserva el temps que marca la normativa sanitària).</p>
+<p>Les Dades de caràcter personal obtingudes en aquesta pàgina web, així com l'oferta de productes i serveis oferts, està basada en el consentiment que se li sol·licita a l'interessat.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>L'interessat tindrà dret a retirar el seu consentiment en qualsevol moment. La retirada del consentiment no afectarà la licitud del tractament basada en el consentiment previ a la seva retirada.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A qui es comuniquen</h2>
+<h2 class="wp-block-heading">Destinataris</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>No cedim les teves dades a tercers llevat d'obligació legal. WhatsApp (Meta) tracta els missatges i Google tracta les dades de Google Analytics com a proveïdors d'aquests serveis, segons les seves pròpies condicions. Aquests proveïdors poden tractar dades fora de l'Espai Econòmic Europeu amb les garanties previstes al RGPD.</p>
+<p>No se cediran dades a tercers, excepte obligació legal.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Els teus drets</h2>
+<h2 class="wp-block-heading">Drets</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Pots demanar accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a info@activam.es. Si consideres que no hem atès bé la teva sol·licitud, pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es) o l'Autoritat Catalana de Protecció de Dades (apdcat.gencat.cat).</p>
+<p>Vostè com a interessat directe, té dret a obtenir confirmació sobre si a Activa’M Entrenament per a la Salut, S.L. estem tractant dades personals que el concerneixen, o no. Vostè té dret a accedir a les seves dades personals, així com a sol·licitar la rectificació de les dades inexactes o, si s’escau, a sol·licitar la seva supressió quan, entre d'altres motius, les dades ja no siguin necessàries per als fins que van ser recollides. En determinades circumstàncies, vostè podrà sol·licitar la limitació del tractament de les seves dades, en aquest cas únicament les conservarem per a l'exercici o la defensa de reclamacions.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinades circumstàncies i per motius relacionats amb la seva situació particular, vostè podrà oposar-se al tractament de les seves dades. Activa’M Entrenament per a la Salut, S.L. deixarà de tractar les dades, excepte per motius legítims imperiosos, o l'exercici o la defensa de possibles reclamacions.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinades circumstàncies, vostè tindrà dret a rebre les dades personals que li incumbeixin i que ens hagi facilitat, i trametre-les o sol·licitar que les proporcionem a un tercer sense objecció per la nostra part (dret a la portabilitat de dades).</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>En determinades circumstàncies, l'informem que té dret a no ser objecte d’una decisió basada únicament en el tractament automatitzat, inclosa l'elaboració de perfils, que produeixi efectes jurídics sobre vostè o l’afecti significativament de manera similar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>D'altra banda l’informem que si considera que s'ha comès una infracció respecte al tractament de les seves dades personals, té dret a presentar una reclamació davant l'Autoritat de Control, l'Agència Espanyola de Protecció de Dades, C / Jorge Juan, 6, 28001 - Madrid.</p>
 <!-- /wp:paragraph -->
 ACTIVAM_EOT
 			),
@@ -305,9 +320,8 @@ ACTIVAM_EOT
 			),
 		),
 	),
-	'legal_v11' => array( 'aviso-legal' => '77e1d58af864e09a44316d63fbc23c10', 'privacidad' => '466bbb6dc247454033fa6ae780eb2865', 'cookies' => '1a724c8863f8994588ed32defc5765c0' ),
+	'legal_prev' => array( 'aviso-legal' => array( '77e1d58af864e09a44316d63fbc23c10', 'fc69401a4257e33b61a1e95ec64b976c' ), 'privacidad' => array( '466bbb6dc247454033fa6ae780eb2865', 'f4a4bfaed219c69dc0f1a394866bdbb4' ), 'cookies' => array( '1a724c8863f8994588ed32defc5765c0', 'c19eed273758ca49b1c2a45dcd1e1b4e' ), 'avis-legal' => array( '7b6aa53736c6e4dc1a9e8ccc87631c3d' ), 'privacitat' => array( 'bd0d5f661986a85552f9ccc5f75cb6e8' ), 'politica-de-galetes' => array( '230c0b2d5d65cfd1255c7a239ff5ec36' ) ),
 	'legal_v11_marca' => 'Esta web solo usa cookies técnicas',
-	'titular' => array( 'es' => '[RAZÓN SOCIAL O NOMBRE DEL TITULAR]', 'ca' => '[RAÓ SOCIAL O NOM DEL TITULAR]' ),
 	'redir' => array( 'ancla' => array( 'es' => array( 'nosotros' => 'nosotros', 'quienes-somos' => 'nosotros', 'sobre-nosotros' => 'nosotros', 'servicios' => 'servicios', 'entrenamiento-personal' => 'entrenamiento-personal', 'entrenador-personal' => 'entrenamiento-personal', 'rehabilitacion' => 'rehabilitacion', 'fisioterapia' => 'rehabilitacion', 'readaptacion' => 'rehabilitacion', 'nutricion' => 'nutricion', 'preguntas-frecuentes' => 'preguntas', 'faq' => 'preguntas', 'contacto' => 'contacto', 'contactar' => 'contacto', 'cita' => 'cita', 'pide-cita' => 'cita', 'reservar' => 'cita', 'como-funciona' => 'como-funciona', 'opiniones' => '', 'inicio' => '', 'home' => '', 'entrenamiento-en-grupo' => '', 'pilates' => '' ), 'ca' => array( 'nosaltres' => 'nosaltres', 'qui-som' => 'nosaltres', 'serveis' => 'serveis', 'entrenament-personal' => 'entrenament-personal', 'entrenador-personal' => 'entrenament-personal', 'rehabilitacio' => 'rehabilitacio', 'fisioterapia' => 'rehabilitacio', 'readaptacio' => 'rehabilitacio', 'nutricio' => 'nutricio', 'preguntes-frequents' => 'preguntes', 'faq' => 'preguntes', 'contacte' => 'contacte', 'contacta' => 'contacte', 'contactar' => 'contacte', 'cita' => 'cita', 'demana-cita' => 'cita', 'com-funciona' => 'com-funciona', 'opinions' => '', 'inici' => '', 'entrenament-en-grup' => '', 'pilates' => '' ) ), 'legal' => array( 'es' => array( 'aviso-legal' => '0', 'politica-de-privacidad' => '1', 'privacy-policy' => '1', 'privacidad' => '1', 'politica-de-cookies' => '2', 'cookies' => '2' ), 'ca' => array( 'avis-legal' => '0', 'politica-de-privacitat' => '1', 'privacitat' => '1', 'politica-de-cookies' => '2', 'politica-de-galetes' => '2', 'galetes' => '2', 'cookies' => '2' ) ) ),
 	'migrar' => array( 'es' => array( array( '<!-- wp:details {"showContent":true} -->
 <details class="wp-block-details" open><summary>Para empezar</summary><!-- wp:paragraph -->
@@ -342,7 +356,42 @@ ACTIVAM_EOT
 ', '<!-- wp:button {"className":"is-style-solid"} -->
 <div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Solicitar cita</a></div>
 <!-- /wp:button -->
-' ), array( 'es la herramienta más eficaz para eliminar el dolor de espalda crónico', 'es una de las herramientas más eficaces para reducir el dolor de espalda crónico' ), array( 'de forma 100% segura, devolviéndote la calidad de vida sin riesgos.', 'de forma segura y progresiva, para que recuperes calidad de vida.' ), array( 'que se basa únicamente en masajes y tratamientos pasivos', 'que a menudo se centra en masajes y tratamientos pasivos' ), array( 'para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?', 'para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema.' ), array( 'eliminar ese dolor de espalda', 'aliviar ese dolor de espalda' ) ), 'ca' => array( array( '<!-- wp:details {"showContent":true} -->
+' ), array( 'es la herramienta más eficaz para eliminar el dolor de espalda crónico', 'es una de las herramientas más eficaces para reducir el dolor de espalda crónico' ), array( 'de forma 100% segura, devolviéndote la calidad de vida sin riesgos.', 'de forma segura y progresiva, para que recuperes calidad de vida.' ), array( 'que se basa únicamente en masajes y tratamientos pasivos', 'que a menudo se centra en masajes y tratamientos pasivos' ), array( 'para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?', 'para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema.' ), array( 'eliminar ese dolor de espalda', 'aliviar ese dolor de espalda' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
+', '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
+<section id="equipo" class="wp-block-group team"><!-- wp:group {"className":"wrap fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">El equipo</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Profesionales <em>titulados</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equipo con distintas especialidades y amplia experiencia en el mundo del entrenamiento y la rehabilitación.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutas colegiados</strong>Graduados en Fisioterapia y colegiados.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Técnicos superiores en el ROPEC</strong>Inscritos en el Registro Oficial de Profesionales del Deporte de Cataluña.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Distintas especialidades</strong>Cada caso lo lleva el profesional que mejor encaja con lo que necesitas.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
+', 'class="wp-block-group team"' ) ), 'ca' => array( array( '<!-- wp:details {"showContent":true} -->
 <details class="wp-block-details" open><summary>Per començar</summary><!-- wp:paragraph -->
 <p>Un pla individualitzat segons els teus objectius, el teu nivell i la teva salut, i un entrenador al teu costat a cada sessió.</p>
 <!-- /wp:paragraph -->
@@ -375,5 +424,40 @@ ACTIVAM_EOT
 ', '<!-- wp:button {"className":"is-style-solid"} -->
 <div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Sol·licitar cita</a></div>
 <!-- /wp:button -->
-' ), array( 'és l\'eina més eficaç per eliminar el mal d\'esquena crònic', 'és una de les eines més eficaces per reduir el mal d\'esquena crònic' ), array( 'de manera 100% segura, i et tornen la qualitat de vida sense riscos.', 'de manera segura i progressiva, perquè recuperis qualitat de vida.' ), array( 'que es basa únicament en massatges i tractaments passius', 'que sovint se centra en massatges i tractaments passius' ), array( 'perquè el dolor no torni. És l\'única manera de solucionar el problema. Vols un resultat de debò?', 'per reduir el risc que el dolor torni. És la manera més duradora d\'abordar el problema.' ), array( 'eliminar aquest mal d\'esquena', 'alleujar aquest mal d\'esquena' ) ) ),
+' ), array( 'és l\'eina més eficaç per eliminar el mal d\'esquena crònic', 'és una de les eines més eficaces per reduir el mal d\'esquena crònic' ), array( 'de manera 100% segura, i et tornen la qualitat de vida sense riscos.', 'de manera segura i progressiva, perquè recuperis qualitat de vida.' ), array( 'que es basa únicament en massatges i tractaments passius', 'que sovint se centra en massatges i tractaments passius' ), array( 'perquè el dolor no torni. És l\'única manera de solucionar el problema. Vols un resultat de debò?', 'per reduir el risc que el dolor torni. És la manera més duradora d\'abordar el problema.' ), array( 'eliminar aquest mal d\'esquena', 'alleujar aquest mal d\'esquena' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
+', '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
+<section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">L\'equip</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Professionals <em>titulats</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equip amb diferents especialitats i àmplia experiència en el món de l\'entrenament i la rehabilitació.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutes col·legiats</strong>Graduats en Fisioteràpia i col·legiats.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Tècnics superiors al ROPEC</strong>Inscrits al Registre Oficial de Professionals de l\'Esport de Catalunya.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Diferents especialitats</strong>Cada cas el porta el professional que millor encaixa amb el que necessites.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
+', 'class="wp-block-group team"' ) ) ),
 );

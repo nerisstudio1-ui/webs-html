@@ -1,12 +1,13 @@
 """Textos de las páginas legales de Activa'M, en castellano y catalán.
 
-La razón social y el NIF se rellenan en WordPress (Ajustes > Generales > Datos legales de Activa'M):
-mientras estén vacíos se ve el texto entre corchetes.
+Datos del titular facilitados por Activa'M (diciembre de 2026).
 """
 
-TITULAR = {"es": "[RAZÓN SOCIAL O NOMBRE DEL TITULAR]", "ca": "[RAÓ SOCIAL O NOM DEL TITULAR]"}
-NIF = "[NIF/CIF]"
-DIR, MAIL, TEL = "Carrer de Malats, 22, 08030 Barcelona", "info@activam.es", "+34 626 660 770"
+import legal_cliente as C  # textos facilitados por el cliente
+
+TITULAR = {"es": "Activa'M Entrenament per a la Salut, S.L.", "ca": "Activa'M Entrenament per a la Salut, S.L."}
+NIF = "B16897860"
+DIR, MAIL, TEL = "C/ Malats, 22, local, 08030 Barcelona", "activamsl@gmail.com", "+34 626 660 770"
 # Enlace que vuelve a abrir el panel de CookieYes (cualquier elemento con la clase cky-banner-element).
 CKY = {"es": '<a href="#" class="cky-banner-element">Configurar cookies</a>',
        "ca": '<a href="#" class="cky-banner-element">Configurar galetes</a>'}
@@ -14,6 +15,10 @@ CKY = {"es": '<a href="#" class="cky-banner-element">Configurar cookies</a>',
 # Hashes del contenido que creó la versión 1.1 del tema: si la página no se ha tocado, se actualiza sola.
 V11_MD5 = {"aviso-legal": "77e1d58af864e09a44316d63fbc23c10", "privacidad": "466bbb6dc247454033fa6ae780eb2865",
            "cookies": "1a724c8863f8994588ed32defc5765c0"}
+# Hashes del contenido que creó la versión 1.2 (con los datos entre corchetes).
+V12_MD5 = {"aviso-legal": "fc69401a4257e33b61a1e95ec64b976c", "privacidad": "f4a4bfaed219c69dc0f1a394866bdbb4",
+           "cookies": "c19eed273758ca49b1c2a45dcd1e1b4e", "avis-legal": "7b6aa53736c6e4dc1a9e8ccc87631c3d",
+           "privacitat": "bd0d5f661986a85552f9ccc5f75cb6e8", "politica-de-galetes": "230c0b2d5d65cfd1255c7a239ff5ec36"}
 # La política de cookies de la 1.1 decía esto (y no era cierto): si sigue ahí, se sustituye.
 V11_COOKIES_MARK = "Esta web solo usa cookies técnicas"
 
@@ -24,7 +29,7 @@ PAGES = {
         ("aviso-legal", "Aviso legal", [
             ("h", "Datos del titular"),
             ("p", f"En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), "
-                  f"se informa de que este sitio web es titularidad de <strong>{TITULAR[ES]}</strong>, con NIF {NIF}, "
+                  f"se informa de que este sitio web es titularidad de <strong>{TITULAR[ES]}</strong>, con CIF {NIF}, "
                   f"que opera con el nombre comercial Activa'M, con domicilio en {DIR}."),
             ("p", f"Correo electrónico: {MAIL} · Teléfono / WhatsApp: {TEL}."),
             ("h", "Objeto"),
@@ -44,33 +49,7 @@ PAGES = {
             ("p", "Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los "
                   "juzgados y tribunales que correspondan conforme a la normativa vigente."),
         ]),
-        ("privacidad", "Política de privacidad", [
-            ("h", "Responsable del tratamiento"),
-            ("p", f"{TITULAR[ES]} (Activa'M), NIF {NIF}, {DIR}. Contacto: {MAIL} · {TEL}."),
-            ("h", "Qué datos tratamos y para qué"),
-            ("p", "Esta web no tiene formularios que guarden datos en el servidor. Cuando nos escribes por WhatsApp (también desde el "
-                  "formulario de cita, que solo prepara el mensaje), tratamos tu nombre, tu teléfono y lo que nos cuentes para "
-                  "responderte, darte cita y prestarte el servicio que solicitas. Te pedimos que no nos envíes datos de salud por "
-                  "WhatsApp: los hablamos en persona en la primera visita."),
-            ("p", "Si eres cliente, los datos de salud que nos facilites se tratan con la máxima confidencialidad y solo para "
-                  "prestarte el servicio de entrenamiento, rehabilitación o nutrición."),
-            ("p", "Si aceptas las cookies de análisis, Google Analytics recoge datos de navegación (páginas vistas, dispositivo, "
-                  "ubicación aproximada) para elaborar estadísticas de visitas. Más detalles en la Política de cookies."),
-            ("h", "Base legal"),
-            ("p", "Tu consentimiento al contactarnos o al aceptar las cookies de análisis y, en su caso, la ejecución del servicio "
-                  "que contratas. Los datos de salud se tratan con tu consentimiento explícito y para la prestación de asistencia sanitaria."),
-            ("h", "Cuánto tiempo los conservamos"),
-            ("p", "Mientras dure la relación y, después, durante los plazos que exija la ley (por ejemplo, la historia clínica se "
-                  "conserva el tiempo que marca la normativa sanitaria)."),
-            ("h", "A quién se comunican"),
-            ("p", "No cedemos tus datos a terceros salvo obligación legal. WhatsApp (Meta) trata los mensajes y Google trata los "
-                  "datos de Google Analytics como proveedores de esos servicios, según sus propias condiciones. Estos proveedores "
-                  "pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD."),
-            ("h", "Tus derechos"),
-            ("p", f"Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {MAIL}. "
-                  "Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección "
-                  "de Datos (www.aepd.es)."),
-        ]),
+        C.PRIV_ES,
         ("cookies", "Política de cookies", [
             ("h", "Qué son las cookies"),
             ("p", "Son pequeños archivos que una web guarda en tu navegador para funcionar o para recordar información sobre tu visita."),
@@ -97,7 +76,7 @@ PAGES = {
         ("avis-legal", "Avís legal", [
             ("h", "Dades del titular"),
             ("p", f"En compliment de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE), "
-                  f"s'informa que aquest lloc web és titularitat de <strong>{TITULAR[CA]}</strong>, amb NIF {NIF}, "
+                  f"s'informa que aquest lloc web és titularitat de <strong>{TITULAR[CA]}</strong>, amb CIF {NIF}, "
                   f"que opera amb el nom comercial Activa'M, amb domicili a {DIR}."),
             ("p", f"Correu electrònic: {MAIL} · Telèfon / WhatsApp: {TEL}."),
             ("h", "Objecte"),
@@ -117,33 +96,7 @@ PAGES = {
             ("p", "Aquestes condicions es regeixen per la legislació espanyola. Per a qualsevol controvèrsia, les parts se sotmeten "
                   "als jutjats i tribunals que corresponguin d'acord amb la normativa vigent."),
         ]),
-        ("privacitat", "Política de privacitat", [
-            ("h", "Responsable del tractament"),
-            ("p", f"{TITULAR[CA]} (Activa'M), NIF {NIF}, {DIR}. Contacte: {MAIL} · {TEL}."),
-            ("h", "Quines dades tractem i per a què"),
-            ("p", "Aquest web no té formularis que desin dades al servidor. Quan ens escrius per WhatsApp (també des del formulari "
-                  "de cita, que només prepara el missatge), tractem el teu nom, el teu telèfon i el que ens expliquis per respondre't, "
-                  "donar-te cita i prestar-te el servei que demanes. Et demanem que no ens enviïs dades de salut per WhatsApp: "
-                  "en parlem en persona a la primera visita."),
-            ("p", "Si ets client, les dades de salut que ens facilitis es tracten amb la màxima confidencialitat i només per "
-                  "prestar-te el servei d'entrenament, rehabilitació o nutrició."),
-            ("p", "Si acceptes les galetes d'anàlisi, Google Analytics recull dades de navegació (pàgines vistes, dispositiu, "
-                  "ubicació aproximada) per elaborar estadístiques de visites. Més detalls a la Política de galetes."),
-            ("h", "Base legal"),
-            ("p", "El teu consentiment en contactar-nos o en acceptar les galetes d'anàlisi i, si escau, l'execució del servei "
-                  "que contractes. Les dades de salut es tracten amb el teu consentiment explícit i per a la prestació d'assistència sanitària."),
-            ("h", "Quant de temps les conservem"),
-            ("p", "Mentre duri la relació i, després, durant els terminis que exigeixi la llei (per exemple, la història clínica "
-                  "es conserva el temps que marca la normativa sanitària)."),
-            ("h", "A qui es comuniquen"),
-            ("p", "No cedim les teves dades a tercers llevat d'obligació legal. WhatsApp (Meta) tracta els missatges i Google tracta "
-                  "les dades de Google Analytics com a proveïdors d'aquests serveis, segons les seves pròpies condicions. Aquests "
-                  "proveïdors poden tractar dades fora de l'Espai Econòmic Europeu amb les garanties previstes al RGPD."),
-            ("h", "Els teus drets"),
-            ("p", f"Pots demanar accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a {MAIL}. "
-                  "Si consideres que no hem atès bé la teva sol·licitud, pots reclamar davant l'Agència Espanyola de Protecció "
-                  "de Dades (www.aepd.es) o l'Autoritat Catalana de Protecció de Dades (apdcat.gencat.cat)."),
-        ]),
+        C.PRIV_CA,
         ("politica-de-galetes", "Política de galetes", [
             ("h", "Què són les galetes"),
             ("p", "Són petits fitxers que un web desa al teu navegador per funcionar o per recordar informació sobre la teva visita."),

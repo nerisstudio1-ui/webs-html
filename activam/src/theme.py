@@ -24,7 +24,7 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -149,8 +149,31 @@ def strip_svg(s):
     return re.sub(r"<svg.*?</svg>", "", s).strip()
 
 
+# Equipo (texto de Gus, diciembre de 2026). Las fotos se añaden cuando las tengan.
+TEAM = {
+    "es": ("El equipo", "Profesionales <em>titulados</em>",
+           "Un equipo con distintas especialidades y amplia experiencia en el mundo del entrenamiento y la rehabilitación.",
+           [("Fisioterapeutas colegiados", "Graduados en Fisioterapia y colegiados."),
+            ("Técnicos superiores en el ROPEC", "Inscritos en el Registro Oficial de Profesionales del Deporte de Cataluña."),
+            ("Distintas especialidades", "Cada caso lo lleva el profesional que mejor encaja con lo que necesitas.")]),
+    "ca": ("L'equip", "Professionals <em>titulats</em>",
+           "Un equip amb diferents especialitats i àmplia experiència en el món de l'entrenament i la rehabilitació.",
+           [("Fisioterapeutes col·legiats", "Graduats en Fisioteràpia i col·legiats."),
+            ("Tècnics superiors al ROPEC", "Inscrits al Registre Oficial de Professionals de l'Esport de Catalunya."),
+            ("Diferents especialitats", "Cada cas el porta el professional que millor encaixa amb el que necessites.")]),
+}
+
+
+def team(lang):
+    kicker, h2, p, rows = TEAM[lang]
+    return group([group([
+        group([para(kicker, "kicker"), heading(h2), para(p, "lead")]),
+        group([ulist([f"<strong>{h}</strong>{x}" for h, x in rows], "feats")]),
+    ], "wrap fw-grid")], "team", "section", "equipo" if lang == "es" else "equip")
+
+
 PILATES = "https://www.activampilates.cat/"
-INSTA_URL = "https://www.instagram.com/activamstandreu/"
+INSTA_URL = "https://www.instagram.com/activamsantandreu/"
 FB_URL = "https://www.facebook.com/activamsantandreu/"
 
 
@@ -265,6 +288,9 @@ def page(lang):
         ], "group-card"),
     ], "wrap")], "services", "section", t["id_services"]))
 
+    # Equipo
+    out.append(team(lang))
+
     # Método
     out.append(group([group([
         group([para(t["steps_h2"], "kicker"), heading(t["method_h2"])], "center-head"),
@@ -290,7 +316,7 @@ def page(lang):
     # Instagram
     out.append(group([
         group([group([
-            group([para("@activamstandreu", "kicker"), heading(t["insta_h2_em"])]),
+            group([para("@activamsantandreu", "kicker"), heading(t["insta_h2_em"])]),
             buttons(button(t["insta_cta"], insta_url, "outline", True), cls_name="insta-btns"),
         ], "split-head")], "wrap"),
         shortcode(f'[activam_instagram feed="{BEHOLD_FEED}"]'),
@@ -362,9 +388,9 @@ def fragments_php():
             out.append(f"\t\t\tarray( 'slug' => '{slug}', 'title' => {php_str(title)}, 'content' => <<<'ACTIVAM_EOT'\n{body}ACTIVAM_EOT\n\t\t\t),\n")
         out.append("\t\t),\n")
     out.append("\t),\n")
-    out.append(f"\t'legal_v11' => {php_val(L.V11_MD5)},\n")
+    prev = {slug: [h for h in (L.V11_MD5.get(slug), L.V12_MD5.get(slug)) if h] for pages in L.PAGES.values() for slug, _, _ in pages}
+    out.append(f"\t'legal_prev' => {php_val(prev)},\n")
     out.append(f"\t'legal_v11_marca' => {php_str(L.V11_COOKIES_MARK)},\n")
-    out.append(f"\t'titular' => {php_val(L.TITULAR)},\n")
     out.append(f"\t'redir' => {php_val(redirects())},\n")
     out.append(f"\t'migrar' => {php_val(migrations())},\n")
     out.append(");\n")
@@ -419,7 +445,12 @@ def migrations():
                  for k in ("pt_short", "rh_short", "nu_short")]
         pairs.append((button(t["cta_long"], "#" + t["id_book"], "solid"), button(t["cta_form"], "#" + t["id_book"], "solid")))
         pairs += REWORDS[lang]
-        out[lang] = [list(p) for p in pairs]
+        pairs += [("instagram.com/activamstandreu", "instagram.com/activamsantandreu"),
+                  ("@activamstandreu", "@activamsantandreu")]
+        method = group([""], "method", "section", t["id_how"]).split("\n")[0] + "\n"
+        rows = [list(p) for p in pairs]
+        rows.append([method, team(lang) + method, 'class="wp-block-group team"'])  # 1.3: sección Equipo
+        out[lang] = rows
     return out
 
 
@@ -689,37 +720,6 @@ add_action( 'template_redirect', function () {
 	}
 }, 5 );
 
-/* ------------------------------------------------------------------ datos legales */
-
-// Ajustes > Generales: razón social y NIF; sustituyen al texto entre corchetes de las páginas legales.
-add_action( 'admin_init', function () {
-	$campos = array(
-		'activam_titular' => "Titular de la web (Activa'M)",
-		'activam_nif'     => 'NIF / CIF del titular',
-	);
-	foreach ( $campos as $opcion => $etiqueta ) {
-		register_setting( 'general', $opcion, array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
-		add_settings_field( $opcion, $etiqueta, function () use ( $opcion ) {
-			printf( '<input type="text" class="regular-text" name="%1$s" id="%1$s" value="%2$s">', esc_attr( $opcion ), esc_attr( get_option( $opcion, '' ) ) );
-			if ( 'activam_titular' === $opcion ) {
-				echo '<p class="description">Razón social o nombre y apellidos. Sale en el aviso legal y la política de privacidad (castellano y catalán).</p>';
-			}
-		}, 'general', 'default', array( 'label_for' => $opcion ) );
-	}
-} );
-
-add_filter( 'the_content', function ( $html ) {
-	$titular = trim( (string) get_option( 'activam_titular', '' ) );
-	$nif     = trim( (string) get_option( 'activam_nif', '' ) );
-	if ( $titular ) {
-		$html = str_replace( array_values( activam_piezas()['titular'] ), esc_html( $titular ), $html );
-	}
-	if ( $nif ) {
-		$html = str_replace( '[NIF/CIF]', esc_html( $nif ), $html );
-	}
-	return $html;
-}, 5 );
-
 /* ------------------------------------------------------------------ puesta en marcha */
 
 /*
@@ -786,6 +786,9 @@ add_action( 'admin_init', function () {
 		$antes   = (string) get_post_field( 'post_content', $id );
 		$despues = $antes;
 		foreach ( $piezas['migrar'][ $idioma ] as $par ) {
+			if ( isset( $par[2] ) && false !== strpos( $despues, $par[2] ) ) {
+				continue; // ya aplicado
+			}
 			$despues = str_replace( $par[0], $par[1], $despues );
 		}
 		if ( $despues !== $antes ) {
@@ -808,8 +811,7 @@ add_action( 'admin_init', function () {
 				continue;
 			}
 			$actual = trim( $pagina->post_content );
-			$v11    = $piezas['legal_v11'][ $legal['slug'] ] ?? '';
-			if ( ( $v11 && md5( $actual ) === $v11 ) || ( 'cookies' === $legal['slug'] && false !== strpos( $actual, $piezas['legal_v11_marca'] ) ) ) {
+			if ( in_array( md5( $actual ), $piezas['legal_prev'][ $legal['slug'] ] ?? array(), true ) || ( 'cookies' === $legal['slug'] && false !== strpos( $actual, $piezas['legal_v11_marca'] ) ) ) {
 				wp_update_post( wp_slash( array( 'ID' => $pagina->ID, 'post_content' => $legal['content'] ) ) );
 			}
 		}

@@ -239,37 +239,6 @@ add_action( 'template_redirect', function () {
 	}
 }, 5 );
 
-/* ------------------------------------------------------------------ datos legales */
-
-// Ajustes > Generales: razón social y NIF; sustituyen al texto entre corchetes de las páginas legales.
-add_action( 'admin_init', function () {
-	$campos = array(
-		'activam_titular' => "Titular de la web (Activa'M)",
-		'activam_nif'     => 'NIF / CIF del titular',
-	);
-	foreach ( $campos as $opcion => $etiqueta ) {
-		register_setting( 'general', $opcion, array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
-		add_settings_field( $opcion, $etiqueta, function () use ( $opcion ) {
-			printf( '<input type="text" class="regular-text" name="%1$s" id="%1$s" value="%2$s">', esc_attr( $opcion ), esc_attr( get_option( $opcion, '' ) ) );
-			if ( 'activam_titular' === $opcion ) {
-				echo '<p class="description">Razón social o nombre y apellidos. Sale en el aviso legal y la política de privacidad (castellano y catalán).</p>';
-			}
-		}, 'general', 'default', array( 'label_for' => $opcion ) );
-	}
-} );
-
-add_filter( 'the_content', function ( $html ) {
-	$titular = trim( (string) get_option( 'activam_titular', '' ) );
-	$nif     = trim( (string) get_option( 'activam_nif', '' ) );
-	if ( $titular ) {
-		$html = str_replace( array_values( activam_piezas()['titular'] ), esc_html( $titular ), $html );
-	}
-	if ( $nif ) {
-		$html = str_replace( '[NIF/CIF]', esc_html( $nif ), $html );
-	}
-	return $html;
-}, 5 );
-
 /* ------------------------------------------------------------------ puesta en marcha */
 
 /*
@@ -336,6 +305,9 @@ add_action( 'admin_init', function () {
 		$antes   = (string) get_post_field( 'post_content', $id );
 		$despues = $antes;
 		foreach ( $piezas['migrar'][ $idioma ] as $par ) {
+			if ( isset( $par[2] ) && false !== strpos( $despues, $par[2] ) ) {
+				continue; // ya aplicado
+			}
 			$despues = str_replace( $par[0], $par[1], $despues );
 		}
 		if ( $despues !== $antes ) {
@@ -358,8 +330,7 @@ add_action( 'admin_init', function () {
 				continue;
 			}
 			$actual = trim( $pagina->post_content );
-			$v11    = $piezas['legal_v11'][ $legal['slug'] ] ?? '';
-			if ( ( $v11 && md5( $actual ) === $v11 ) || ( 'cookies' === $legal['slug'] && false !== strpos( $actual, $piezas['legal_v11_marca'] ) ) ) {
+			if ( in_array( md5( $actual ), $piezas['legal_prev'][ $legal['slug'] ] ?? array(), true ) || ( 'cookies' === $legal['slug'] && false !== strpos( $actual, $piezas['legal_v11_marca'] ) ) ) {
 				wp_update_post( wp_slash( array( 'ID' => $pagina->ID, 'post_content' => $legal['content'] ) ) );
 			}
 		}

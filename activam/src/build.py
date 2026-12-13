@@ -607,7 +607,7 @@ def render(lang, t, template):
     v["steps"] = "".join(f'<div class="step"><h3>{i}. {h}</h3><p>{p}</p></div>'
                          for i, (_, h, p) in enumerate(t["steps"], 1))
     v["insta"] = "".join(
-        f'<a href="https://www.instagram.com/activamstandreu/" target="_blank" rel="noopener">'
+        f'<a href="https://www.instagram.com/activamsantandreu/" target="_blank" rel="noopener">'
         f'<img src="{base}img/insta-{i}.jpg" alt="{t["insta_alt"]}" width="600" height="600" loading="lazy"></a>'
         for i in range(1, 7))
     v["faq_html"] = "".join(

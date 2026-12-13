@@ -283,6 +283,39 @@
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
+<section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">L'equip</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Professionals <em>titulats</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equip amb diferents especialitats i àmplia experiència en el món de l'entrenament i la rehabilitació.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutes col·legiats</strong>Graduats en Fisioteràpia i col·legiats.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Tècnics superiors al ROPEC</strong>Inscrits al Registre Oficial de Professionals de l'Esport de Catalunya.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Diferents especialitats</strong>Cada cas el porta el professional que millor encaixa amb el que necessites.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 <!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
 <section id="com-funciona" class="wp-block-group method"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap"><!-- wp:group {"className":"center-head","layout":{"type":"default"}} -->
@@ -402,7 +435,7 @@
 <div class="wp-block-group wrap"><!-- wp:group {"className":"split-head","layout":{"type":"default"}} -->
 <div class="wp-block-group split-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
-<p class="kicker">@activamstandreu</p>
+<p class="kicker">@activamsantandreu</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Segueix-nos a <em>Instagram</em></h2>
@@ -411,7 +444,7 @@
 <!-- /wp:group -->
 <!-- wp:buttons {"className":"insta-btns"} -->
 <div class="wp-block-buttons insta-btns"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.instagram.com/activamstandreu/" target="_blank" rel="noreferrer noopener">Veure perfil</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.instagram.com/activamsantandreu/" target="_blank" rel="noreferrer noopener">Veure perfil</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -562,7 +595,7 @@
 <li><a href="#preguntes">FAQ</a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="https://www.instagram.com/activamstandreu/" target="_blank" rel="noreferrer noopener">Instagram</a></li>
+<li><a href="https://www.instagram.com/activamsantandreu/" target="_blank" rel="noreferrer noopener">Instagram</a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="https://www.facebook.com/activamsantandreu/" target="_blank" rel="noreferrer noopener">Facebook</a></li>

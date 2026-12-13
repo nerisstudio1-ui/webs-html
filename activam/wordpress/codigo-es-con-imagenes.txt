@@ -563,8 +563,8 @@
   <section class="insta">
     <div class="wrap">
       <div class="split-head">
-        <div><span class="kicker">@activamstandreu</span><h2>Síguenos en <em>Instagram</em></h2></div>
-        <div><a class="btn" href="https://www.instagram.com/activamstandreu/" target="_blank" rel="noopener">Ver perfil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div><span class="kicker">@activamsantandreu</span><h2>Síguenos en <em>Instagram</em></h2></div>
+        <div><a class="btn" href="https://www.instagram.com/activamsantandreu/" target="_blank" rel="noopener">Ver perfil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
     <div class="insta-full"><div class="insta-widget" id="instagram-feed"><behold-widget feed-id="bVCFyndDueKGkxnuijOj"></behold-widget><script>(() => {if(window.__bhldScript)return;window.__bhldScript=true;const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);})();</script></div></div>
@@ -641,7 +641,7 @@
         <ul>
           <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#preguntas">FAQ</a></li>
-          <li><a href="https://www.instagram.com/activamstandreu/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.instagram.com/activamsantandreu/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://www.facebook.com/activamsantandreu/" target="_blank" rel="noopener">Facebook</a></li>
         </ul>
       </div>
