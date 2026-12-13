@@ -24,7 +24,7 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -826,16 +826,57 @@ add_shortcode( 'activam_cita', function ( $atts ) {
 	return activam_pieza( 'form', $atts['idioma'] );
 } );
 
-// [activam_instagram feed="..."]: feed de Instagram de Behold (el feed-id sale del panel de Behold).
+// [activam_instagram feed="..."]: últimas publicaciones de Instagram a partir del feed de Behold (el feed-id sale
+// del panel de Behold). El tema descarga el feed en el servidor (se renueva cada hora) y pinta las fotos como imágenes
+// normales: no depende de ningún script externo, así que ni el aviso de cookies ni la optimización de la caché lo rompen.
+function activam_behold_posts( $feed ) {
+	$clave = 'activam_behold_' . md5( $feed );
+	$posts = get_transient( $clave );
+	if ( false !== $posts ) {
+		return $posts;
+	}
+	$posts = array();
+	$r     = wp_remote_get( 'https://feeds.behold.so/' . rawurlencode( $feed ), array( 'timeout' => 8 ) );
+	if ( ! is_wp_error( $r ) && 200 === wp_remote_retrieve_response_code( $r ) ) {
+		$datos = json_decode( wp_remote_retrieve_body( $r ), true );
+		foreach ( (array) ( $datos['posts'] ?? array() ) as $p ) {
+			$img = $p['sizes']['medium']['mediaUrl'] ?? ( $p['thumbnailUrl'] ?? ( $p['mediaUrl'] ?? '' ) );
+			if ( $img && ! empty( $p['permalink'] ) ) {
+				$posts[] = array(
+					'url'   => $p['permalink'],
+					'img'   => $img,
+					'texto' => wp_trim_words( wp_strip_all_tags( (string) ( $p['prunedCaption'] ?? '' ) ), 14, '…' ),
+					'video' => 'VIDEO' === ( $p['mediaType'] ?? '' ),
+				);
+			}
+		}
+	}
+	if ( $posts ) {
+		set_transient( $clave, $posts, HOUR_IN_SECONDS );
+		update_option( $clave . '_ultimo', $posts, false );
+	} else {
+		// Si Behold no responde, se usa la última copia buena y se reintenta en 10 minutos.
+		$posts = get_option( $clave . '_ultimo', array() );
+		set_transient( $clave, $posts, 10 * MINUTE_IN_SECONDS );
+	}
+	return $posts;
+}
+
 add_shortcode( 'activam_instagram', function ( $atts ) {
-	$atts = shortcode_atts( array( 'feed' => '' ), $atts );
+	$atts = shortcode_atts( array( 'feed' => '', 'numero' => 6 ), $atts );
 	if ( ! $atts['feed'] ) {
 		return '';
 	}
-	add_action( 'wp_footer', function () {
-		echo '<script type="module" src="https://w.behold.so/widget.js"></script>' . "\n";
-	} );
-	return '<div class="insta-full"><div class="insta-widget" id="instagram-feed"><behold-widget feed-id="' . esc_attr( $atts['feed'] ) . '"></behold-widget></div></div>';
+	$posts = array_slice( activam_behold_posts( $atts['feed'] ), 0, max( 1, (int) $atts['numero'] ) );
+	if ( ! $posts ) {
+		return '';
+	}
+	$html = '<div class="insta-full"><ul class="insta-grid" id="instagram-feed">';
+	foreach ( $posts as $p ) {
+		$html .= '<li' . ( $p['video'] ? ' class="is-video"' : '' ) . '><a href="' . esc_url( $p['url'] ) . '" target="_blank" rel="noopener">'
+			. '<img src="' . esc_url( $p['img'] ) . '" alt="' . esc_attr( $p['texto'] ) . '" width="700" height="700" loading="lazy" decoding="async"></a></li>';
+	}
+	return $html . '</ul></div>';
 } );
 
 // Botón flotante de WhatsApp en todas las páginas.

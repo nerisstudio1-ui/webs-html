@@ -133,7 +133,12 @@ p { margin: 0; }
 .insta .split-head { margin-bottom: 30px; }
 .insta-btns { justify-content: flex-end; }
 .insta-full { width: 100%; padding: 0 4px; }
-.insta-widget { min-height: 160px; }
+.insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.insta-grid li { position: relative; overflow: hidden; background: var(--bg-2); }
+.insta-grid a { display: block; }
+.insta-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .4s, opacity .3s; }
+.insta-grid a:hover img { transform: scale(1.04); opacity: .85; }
+.insta-grid .is-video::after { content: ""; position: absolute; top: 10px; right: 10px; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); pointer-events: none; }
 
 /* ===== Preguntas frecuentes ===== */
 .faq { padding: 100px 0 110px; background: var(--bg-2); }
@@ -239,4 +244,4 @@ footer.wp-block-template-part.site-foot { padding-top: 70px; }
 .notfound-wrap h1 em { font-style: normal; color: var(--taupe); }
 .notfound-wrap .lead { color: var(--ink-soft); margin-bottom: 30px; max-width: 560px; }
 .notfound-wrap .wp-block-buttons { gap: 12px; }
-@media (max-width: 600px) { .insta { padding-bottom: 40px; } .notfound { padding: 60px 0 80px; } }
+@media (max-width: 600px) { .insta { padding-bottom: 40px; } .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; } .notfound { padding: 60px 0 80px; } }
