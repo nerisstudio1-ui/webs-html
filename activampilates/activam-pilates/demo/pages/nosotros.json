@@ -312,7 +312,7 @@
         "elType": "widget",
         "widgetType": "text-editor",
         "settings": {
-         "editor": "<p>En nuestro centro de <strong>Pilates y entrenamiento en Sant Andreu, Barcelona</strong>, encontrarás un ambiente profesional, cercano y tranquilo.<br/> Un lugar donde el cuerpo se fortalece, la mente se calma y el movimiento se convierte en una herramienta de salud.</p><p><strong>Activa’M Pilates Training</strong> es el resultado de años de experiencia, pasión y evolución constante, siempre con la misma esencia:<br/> 👉 </p>",
+         "editor": "<p>En nuestro centro de <strong>Pilates y entrenamiento en Sant Andreu, Barcelona</strong>, encontrarás un ambiente profesional, cercano y tranquilo.<br/> Un lugar donde el cuerpo se fortalece, la mente se calma y el movimiento se convierte en una herramienta de salud.</p><p><strong>Activa’M Pilates Training</strong> es el resultado de años de experiencia, pasión y evolución constante, siempre con la misma esencia:<br/> 👉 <em>cuidar el cuerpo a través del movimiento.</em></p>",
          "align": "left",
          "__globals__": {
           "typography_typography": "globals/typography?id=text",
@@ -1112,6 +1112,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -1171,6 +1172,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -1230,6 +1232,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -1289,6 +1292,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []

@@ -68,3 +68,30 @@ function activam_elementor_location( $location ) {
 	}
 	return false;
 }
+
+/**
+ * Enlace del botón del pie: el del Personalizador o la página "Contacto".
+ */
+function activam_footer_cta_url() {
+	$url = activam_mod( 'activam_footer_cta_url' );
+	if ( $url ) {
+		return $url;
+	}
+	$state = get_option( 'activam_import_state', array() );
+	if ( ! empty( $state['pages']['contacto'] ) && get_post( $state['pages']['contacto'] ) ) {
+		return get_permalink( $state['pages']['contacto'] );
+	}
+	$page = get_page_by_path( 'contacto' );
+	return $page ? get_permalink( $page ) : '';
+}
+
+/**
+ * Usuario de Instagram a partir de la URL del Personalizador.
+ */
+function activam_instagram_handle() {
+	$url = activam_mod( 'activam_instagram' );
+	if ( ! $url || ! preg_match( '#instagram\.com/([A-Za-z0-9_.]+)#', $url, $m ) ) {
+		return '';
+	}
+	return $m[1];
+}

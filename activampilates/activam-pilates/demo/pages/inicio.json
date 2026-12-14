@@ -160,7 +160,7 @@
       "row": "14",
       "isLinked": true
      },
-     "_animation": "fadeInUp",
+     "animation": "fadeInUp",
      "animation_delay": 400
     },
     "elements": [
@@ -456,7 +456,7 @@
      "content_width": "full",
      "flex_direction": "row",
      "flex_wrap": "wrap",
-     "flex_direction_mobile": "column",
+     "flex_direction_mobile": "row",
      "padding": {
       "unit": "px",
       "top": "0",
@@ -470,6 +470,13 @@
       "size": 24,
       "column": "24",
       "row": "24",
+      "isLinked": true
+     },
+     "flex_gap_mobile": {
+      "unit": "px",
+      "size": 16,
+      "column": "16",
+      "row": "16",
       "isLinked": true
      },
      "flex_justify_content": "space-between",
@@ -490,7 +497,7 @@
        },
        "width_mobile": {
         "unit": "%",
-        "size": 100,
+        "size": 47,
         "sizes": []
        },
        "padding": {
@@ -578,7 +585,7 @@
        },
        "width_mobile": {
         "unit": "%",
-        "size": 100,
+        "size": 47,
         "sizes": []
        },
        "padding": {
@@ -666,7 +673,7 @@
        },
        "width_mobile": {
         "unit": "%",
-        "size": 100,
+        "size": 47,
         "sizes": []
        },
        "padding": {
@@ -754,7 +761,7 @@
        },
        "width_mobile": {
         "unit": "%",
-        "size": 100,
+        "size": 47,
         "sizes": []
        },
        "padding": {
@@ -1517,6 +1524,10 @@
          "testimonial_content": "100% recomendable. Hice pilates con Sonia y no puedo estar más agradecido del trato recibido y de la calidad de sus clases. Respecto a la gestión de la suscripción, mucha flexibilidad y todo el equipo muy profesional y atento.",
          "testimonial_name": "Arnau Figueras",
          "testimonial_job": "Reseña de Google",
+         "testimonial_image": {
+          "url": "",
+          "id": ""
+         },
          "testimonial_alignment": "left",
          "content_content_color": "#423838",
          "name_text_color": "#27282C",
@@ -1620,6 +1631,10 @@
          "testimonial_content": "Para los que nos gusta ir al gimnasio, es el sitio ideal. Los grupos son pequeños y l@s profes muy motivador@s. Te enganchas rápido!",
          "testimonial_name": "Noelia Esteban",
          "testimonial_job": "Reseña de Google",
+         "testimonial_image": {
+          "url": "",
+          "id": ""
+         },
          "testimonial_alignment": "left",
          "content_content_color": "#423838",
          "name_text_color": "#27282C",
@@ -1723,6 +1738,10 @@
          "testimonial_content": "Perfecto si quieres entrenar pero no sabes cómo. Grupo reducidos y con profesores super amables, profesionales y dinámicos. Los entrenos son muy completos y dan caña!!",
          "testimonial_name": "Laura Toledano Arenas",
          "testimonial_job": "Reseña de Google",
+         "testimonial_image": {
+          "url": "",
+          "id": ""
+         },
          "testimonial_alignment": "left",
          "content_content_color": "#423838",
          "name_text_color": "#27282C",
@@ -1826,6 +1845,10 @@
          "testimonial_content": "Me encantan las clases, grupos pequeños y profes muy buenos que se preocupan por cada uno de sus alumnos. Muy recomendable. Ojalá habrán más grupos y horarios!",
          "testimonial_name": "Arantxa Romero Tamarit",
          "testimonial_job": "Reseña de Google",
+         "testimonial_image": {
+          "url": "",
+          "id": ""
+         },
          "testimonial_alignment": "left",
          "content_content_color": "#423838",
          "name_text_color": "#27282C",
@@ -2037,6 +2060,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -2096,6 +2120,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -2155,6 +2180,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -2214,6 +2240,7 @@
          "controls": "",
          "play_on_mobile": "yes",
          "show_image_overlay": "",
+         "aspect_ratio": "916",
          "_css_classes": "activam-video"
         },
         "elements": []
@@ -2307,9 +2334,9 @@
    "flex_direction": "column",
    "padding": {
     "unit": "px",
-    "top": "90",
+    "top": "110",
     "right": "24",
-    "bottom": "90",
+    "bottom": "110",
     "left": "24",
     "isLinked": false
    },
@@ -2335,8 +2362,22 @@
    },
    "flex_align_items": "center",
    "background_background": "classic",
-   "__globals__": {
-    "background_color": "globals/colors?id=accent"
+   "background_image": {
+    "url": "{{media:grupos-tonificacion.jpg}}",
+    "id": "{{id:grupos-tonificacion.jpg}}",
+    "size": "",
+    "alt": "",
+    "source": "library"
+   },
+   "background_position": "center center",
+   "background_size": "cover",
+   "background_repeat": "no-repeat",
+   "background_overlay_background": "classic",
+   "background_overlay_color": "#2B1D12",
+   "background_overlay_opacity": {
+    "unit": "px",
+    "size": 0.62,
+    "sizes": []
    }
   },
   "elements": [

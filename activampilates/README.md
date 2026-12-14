@@ -34,7 +34,7 @@ No borra nada. Si ya existe una página con el mismo nombre, crea la nueva al la
 | Logo e icono | Apariencia → Personalizar → Identidad del sitio |
 | Menú superior y menú legal | Apariencia → Menús |
 | Cabecera (transparente sobre el vídeo, fija, botón) | Apariencia → Personalizar → Tema Activa'M → Cabecera |
-| Pie: dirección, teléfono, email, redes, copyright, logo del pie | Apariencia → Personalizar → Tema Activa'M → Pie de página y contacto |
+| Pie: frase y botón bajo el logo, título del menú, dirección, teléfono, email, redes, copyright, logo del pie | Apariencia → Personalizar → Tema Activa'M → Pie de página y contacto |
 | Botón flotante de WhatsApp | Apariencia → Personalizar → Tema Activa'M → Botón de WhatsApp |
 | Colores de cabecera, pie y fondo | Apariencia → Personalizar → Colores / Cabecera / Pie |
 

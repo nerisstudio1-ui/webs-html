@@ -25,6 +25,10 @@ function activam_defaults() {
 		'activam_footer_bg'          => '#C1A78C',
 		'activam_footer_text'        => '#232323',
 		'activam_footer_logo'        => '',
+		'activam_footer_tagline'     => 'Pilates Reformer, Pilates MAT, Tonificación y Fuerza en grupos reducidos en Sant Andreu, Barcelona.',
+		'activam_footer_cta_text'    => 'Reserva tu clase de prueba',
+		'activam_footer_cta_url'     => '',
+		'activam_nav_title'          => 'Explora',
 		'activam_contact_title'      => 'Contacto',
 		'activam_address'            => 'Carrer Gran de Sant Andreu, 346. Sant Andreu, Barcelona',
 		'activam_phone'              => '+34 611 95 63 53',
@@ -119,6 +123,10 @@ function activam_customize_register( $wp_customize ) {
 	);
 
 	$texts = array(
+		'activam_footer_tagline'  => array( __( 'Frase bajo el logo', 'activam' ), 'textarea', 'sanitize_textarea_field' ),
+		'activam_footer_cta_text' => array( __( 'Botón del pie (texto, vacío = sin botón)', 'activam' ), 'text', 'sanitize_text_field' ),
+		'activam_footer_cta_url'  => array( __( 'Botón del pie (enlace, vacío = página Contacto)', 'activam' ), 'url', 'esc_url_raw' ),
+		'activam_nav_title'       => array( __( 'Título de la columna de menú', 'activam' ), 'text', 'sanitize_text_field' ),
 		'activam_contact_title' => array( __( 'Título de contacto', 'activam' ), 'text', 'sanitize_text_field' ),
 		'activam_address'       => array( __( 'Dirección', 'activam' ), 'textarea', 'sanitize_textarea_field' ),
 		'activam_phone'         => array( __( 'Teléfono', 'activam' ), 'text', 'sanitize_text_field' ),

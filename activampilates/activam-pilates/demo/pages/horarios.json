@@ -356,9 +356,9 @@
    "flex_direction": "column",
    "padding": {
     "unit": "px",
-    "top": "70",
+    "top": "90",
     "right": "24",
-    "bottom": "70",
+    "bottom": "90",
     "left": "24",
     "isLinked": false
    },
@@ -384,8 +384,22 @@
    },
    "flex_align_items": "center",
    "background_background": "classic",
-   "__globals__": {
-    "background_color": "globals/colors?id=accent"
+   "background_image": {
+    "url": "{{media:grupos-fuerza.jpg}}",
+    "id": "{{id:grupos-fuerza.jpg}}",
+    "size": "",
+    "alt": "",
+    "source": "library"
+   },
+   "background_position": "center center",
+   "background_size": "cover",
+   "background_repeat": "no-repeat",
+   "background_overlay_background": "classic",
+   "background_overlay_color": "#2B1D12",
+   "background_overlay_opacity": {
+    "unit": "px",
+    "size": 0.62,
+    "sizes": []
    }
   },
   "elements": [
