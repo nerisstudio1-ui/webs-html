@@ -354,12 +354,13 @@ class Activam_Importer {
 		$privacy = $this->page_url( 'politica-de-privacidad' );
 		$email   = activam_mod( 'activam_email' ) ? activam_mod( 'activam_email' ) : get_option( 'admin_email' );
 
-		$form  = '<div class="activam-form-row"><p>[text* your-name placeholder "Nombre"]</p><p>[text* your-lastname placeholder "Apellidos"]</p></div>' . "\n";
-		$form .= '<div class="activam-form-row"><p>[email* your-email placeholder "Email"]</p><p>[tel* tel placeholder "Teléfono"]</p></div>' . "\n";
-		$form .= '<p>[select interes first_as_label "¿Qué te interesa?" "Pilates Reformer" "Pilates MAT" "Tonificación" "Fuerza" "Embarazadas" "Sesión de prueba"]</p>' . "\n";
-		$form .= '<p>[textarea textarea placeholder "Cuéntanos qué buscas, tu disponibilidad…"]</p>' . "\n";
+		$form  = '<p>[text* your-name placeholder "Nombre"]</p>' . "\n";
+		$form .= '<p>[text* your-lastname placeholder "Apellidos"]</p>' . "\n";
+		$form .= '<p>[email* your-email placeholder "Email"]</p>' . "\n";
+		$form .= '<p>[tel* tel placeholder "WhatsApp"]</p>' . "\n";
+		$form .= '<p>[textarea textarea placeholder "Mensaje"]</p>' . "\n";
 		$form .= '<p>[acceptance politica-privacidad] He leído y acepto la <a href="' . esc_url( $privacy ) . '" target="_blank">Política de Privacidad</a> [/acceptance]</p>' . "\n";
-		$form .= '<p>[submit "Enviar"]</p>';
+		$form .= '<p class="activam-form-submit">[submit "Enviar mensaje  ⟶"]</p>';
 
 		$cf = WPCF7_ContactForm::get_template(
 			array(
@@ -373,7 +374,7 @@ class Activam_Importer {
 			array(
 				'subject'            => 'Nueva solicitud desde la web: [your-name] [your-lastname]',
 				'recipient'          => $email,
-				'body'               => "Nombre: [your-name] [your-lastname]\nEmail: [your-email]\nTeléfono: [tel]\nInterés: [interes]\n\nMensaje:\n[textarea]\n\n--\nEnviado desde [_site_url]",
+				'body'               => "Nombre: [your-name] [your-lastname]\nEmail: [your-email]\nWhatsApp: [tel]\n\nMensaje:\n[textarea]\n\n--\nEnviado desde [_site_url]",
 				'additional_headers' => 'Reply-To: [your-email]',
 			)
 		);

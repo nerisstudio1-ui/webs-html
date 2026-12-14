@@ -47,11 +47,16 @@ Con **Elementor Pro** o con **Elementor Header & Footer Builder** también se pu
 - `activam-testimonial` / `activam-price`: tarjeta blanca con sombra.
 - `activam-video`: vídeo vertical con esquinas redondeadas.
 - `activam-marquee`: texto en movimiento continuo.
-- `activam-schedule`: tabla de horarios con el estilo de la marca.
+- `activam-schedule`: tabla de horarios (como la de la web original).
+- `activam-card`: tarjeta blanca con borde fino (Servicios y tarifas).
+- `activam-circle`: imagen recortada en círculo (Nosotros).
+- `activam-slider`: en un contenedor en fila, lo convierte en carrusel de 2 en 2 con puntos (testimonios).
+- `activam-pattern`: fondo blanco con mandala suave (Inicio).
 - `activam-faq`: acordeón de preguntas frecuentes.
 - `activam-map`: mapa con esquinas redondeadas y tono cálido.
 
 ## Pendiente de completar
 
-- **Horarios**: en la web actual el horario sale de un plugin y no tiene datos visibles, así que las tablas vienen con las horas como ejemplo y los días con "—". Hay que editarlas en Horarios → Editar con Elementor → tabla (widget Editor de texto).
+- **Horarios**: las tablas llevan los horarios actuales de la web. Para cambiarlos: Horarios → Editar con Elementor → tabla (widget Editor de texto).
+- **Feed de Instagram**: en la web original, debajo de los testimonios hay un feed de Instagram hecho con un plugin (Trustindex). En el tema ese espacio lleva cuatro vídeos de las clases. Si instalas un plugin de feed, sustituye ese bloque por un widget Shortcode con su código.
 - **Idiomas**: la web actual usa Weglot para el catalán. Basta con instalarlo de nuevo; el tema es compatible.

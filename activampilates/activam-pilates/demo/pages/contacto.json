@@ -1,6 +1,6 @@
 [
  {
-  "id": "345fe1f",
+  "id": "d1a8818",
   "elType": "container",
   "isInner": false,
   "settings": {
@@ -8,484 +8,128 @@
    "flex_direction": "column",
    "padding": {
     "unit": "px",
-    "top": "90",
+    "top": "70",
     "right": "24",
-    "bottom": "70",
+    "bottom": "120",
     "left": "24",
     "isLinked": false
    },
    "padding_mobile": {
     "unit": "px",
-    "top": "64",
+    "top": "50",
     "right": "20",
-    "bottom": "64",
+    "bottom": "70",
     "left": "20",
     "isLinked": false
    },
    "flex_gap": {
     "unit": "px",
-    "size": 20,
-    "column": "20",
-    "row": "20",
+    "size": 14,
+    "column": "14",
+    "row": "14",
     "isLinked": true
    },
    "boxed_width": {
     "unit": "px",
-    "size": 1200,
+    "size": 560,
     "sizes": []
    }
   },
   "elements": [
    {
-    "id": "d072b92",
-    "elType": "container",
-    "isInner": true,
+    "id": "497e9cd",
+    "elType": "widget",
+    "widgetType": "heading",
     "settings": {
-     "content_width": "full",
-     "flex_direction": "row",
-     "flex_wrap": "wrap",
-     "flex_direction_mobile": "column",
-     "padding": {
+     "title": "Da el primer paso hacia tu cambio",
+     "header_size": "h1",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
       "unit": "px",
-      "top": "0",
-      "right": "0",
-      "bottom": "0",
-      "left": "0",
-      "isLinked": true
+      "size": 30,
+      "sizes": []
      },
-     "flex_gap": {
+     "typography_font_size_tablet": {
       "unit": "px",
-      "size": 40,
-      "column": "40",
-      "row": "40",
-      "isLinked": true
+      "size": 24,
+      "sizes": []
      },
-     "flex_justify_content": "space-between",
-     "flex_align_items": "flex-start"
-    },
-    "elements": [
-     {
-      "id": "0e6e423",
-      "elType": "container",
-      "isInner": true,
-      "settings": {
-       "content_width": "full",
-       "flex_direction": "column",
-       "width": {
-        "unit": "%",
-        "size": 42,
-        "sizes": []
-       },
-       "width_mobile": {
-        "unit": "%",
-        "size": 100,
-        "sizes": []
-       },
-       "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-       },
-       "flex_gap": {
-        "unit": "px",
-        "size": 12,
-        "column": "12",
-        "row": "12",
-        "isLinked": true
-       },
-       "animation": "fadeInLeft"
-      },
-      "elements": [
-       {
-        "id": "cd1ddde",
-        "elType": "widget",
-        "widgetType": "heading",
-        "settings": {
-         "title": "Da el primer paso hacia tu cambio",
-         "header_size": "h1",
-         "align": "left",
-         "typography_typography": "custom",
-         "typography_font_size": {
-          "unit": "px",
-          "size": 50,
-          "sizes": []
-         },
-         "typography_font_size_tablet": {
-          "unit": "px",
-          "size": 40,
-          "sizes": []
-         },
-         "typography_font_size_mobile": {
-          "unit": "px",
-          "size": 31,
-          "sizes": []
-         },
-         "__globals__": {
-          "title_color": "globals/colors?id=primary"
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "eb60b61",
-        "elType": "widget",
-        "widgetType": "text-editor",
-        "settings": {
-         "editor": "<p>Rellena el formulario y te ayudaremos a elegir el plan y horario que mejor encaje contigo. Estamos aquí para acompañarte desde el primer día.</p>",
-         "align": "left",
-         "__globals__": {
-          "typography_typography": "globals/typography?id=text",
-          "text_color": "globals/colors?id=text"
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "1fc7225",
-        "elType": "widget",
-        "widgetType": "divider",
-        "settings": {
-         "color": "#C1A78C",
-         "width": {
-          "unit": "%",
-          "size": 30,
-          "sizes": []
-         },
-         "align": "left",
-         "weight": {
-          "unit": "px",
-          "size": 1,
-          "sizes": []
-         },
-         "gap": {
-          "unit": "px",
-          "size": 10,
-          "sizes": []
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "f07dcfc",
-        "elType": "widget",
-        "widgetType": "icon-list",
-        "settings": {
-         "icon_list": [
-          {
-           "_id": "1abae20",
-           "text": "Carrer Gran de Sant Andreu, 346. Sant Andreu, Barcelona",
-           "selected_icon": {
-            "value": "fas fa-map-marker-alt",
-            "library": "fa-solid"
-           },
-           "link": {
-            "url": "https://maps.google.com/?q=Carrer+Gran+de+Sant+Andreu+346+Barcelona",
-            "is_external": "on",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          },
-          {
-           "_id": "603cd8f",
-           "text": "+34 611 95 63 53",
-           "selected_icon": {
-            "value": "fas fa-phone",
-            "library": "fa-solid"
-           },
-           "link": {
-            "url": "{{phone_link}}",
-            "is_external": "",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          },
-          {
-           "_id": "a07cac5",
-           "text": "activamsl@gmail.com",
-           "selected_icon": {
-            "value": "fas fa-envelope",
-            "library": "fa-solid"
-           },
-           "link": {
-            "url": "mailto:activamsl@gmail.com",
-            "is_external": "",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          },
-          {
-           "_id": "ecb676d",
-           "text": "WhatsApp",
-           "selected_icon": {
-            "value": "fab fa-whatsapp",
-            "library": "fa-brands"
-           },
-           "link": {
-            "url": "{{whatsapp}}",
-            "is_external": "on",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          }
-         ],
-         "icon_color": "#C1A78C",
-         "text_color": "#27282C",
-         "icon_size": {
-          "unit": "px",
-          "size": 18,
-          "sizes": []
-         },
-         "space_between": {
-          "unit": "px",
-          "size": 16,
-          "sizes": []
-         },
-         "icon_typography_typography": "custom",
-         "icon_typography_font_family": "Poppins",
-         "icon_typography_font_size": {
-          "unit": "px",
-          "size": 15,
-          "sizes": []
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "281d1b7",
-        "elType": "widget",
-        "widgetType": "spacer",
-        "settings": {
-         "space": {
-          "unit": "px",
-          "size": 6,
-          "sizes": []
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "235401a",
-        "elType": "widget",
-        "widgetType": "social-icons",
-        "settings": {
-         "social_icon_list": [
-          {
-           "_id": "e2b012f",
-           "social_icon": {
-            "value": "fab fa-instagram",
-            "library": "fa-brands"
-           },
-           "link": {
-            "url": "https://www.instagram.com/activampilatestraining/",
-            "is_external": "on",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          },
-          {
-           "_id": "01e48a9",
-           "social_icon": {
-            "value": "fab fa-facebook-f",
-            "library": "fa-brands"
-           },
-           "link": {
-            "url": "https://www.facebook.com/profile.php?id=61574647427659",
-            "is_external": "on",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          }
-         ],
-         "align": "left",
-         "icon_color": "custom",
-         "icon_primary_color": "#C1A78C",
-         "icon_secondary_color": "#FFFFFF",
-         "icon_size": {
-          "unit": "px",
-          "size": 18,
-          "sizes": []
-         },
-         "icon_padding": {
-          "unit": "em",
-          "size": 0.7,
-          "sizes": []
-         },
-         "shape": "circle"
-        },
-        "elements": []
-       },
-       {
-        "id": "462543c",
-        "elType": "widget",
-        "widgetType": "spacer",
-        "settings": {
-         "space": {
-          "unit": "px",
-          "size": 10,
-          "sizes": []
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "a2e96f9",
-        "elType": "widget",
-        "widgetType": "image",
-        "settings": {
-         "image": {
-          "url": "{{media:grupos-tonificacion.jpg}}",
-          "id": "{{id:grupos-tonificacion.jpg}}",
-          "size": "",
-          "alt": "",
-          "source": "library"
-         },
-         "image_size": "large",
-         "width": {
-          "unit": "%",
-          "size": 100,
-          "sizes": []
-         },
-         "image_border_radius": {
-          "unit": "px",
-          "top": "14",
-          "right": "14",
-          "bottom": "14",
-          "left": "14",
-          "isLinked": true
-         },
-         "_css_classes": "",
-         "height": {
-          "unit": "px",
-          "size": 280,
-          "sizes": []
-         },
-         "object_fit": "cover",
-         "height_mobile": {
-          "unit": "px",
-          "size": 220,
-          "sizes": []
-         }
-        },
-        "elements": []
-       }
-      ]
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 26,
+      "sizes": []
      },
-     {
-      "id": "93652eb",
-      "elType": "container",
-      "isInner": true,
-      "settings": {
-       "content_width": "full",
-       "flex_direction": "column",
-       "width": {
-        "unit": "%",
-        "size": 52,
-        "sizes": []
-       },
-       "width_mobile": {
-        "unit": "%",
-        "size": 100,
-        "sizes": []
-       },
-       "padding": {
-        "unit": "px",
-        "top": "44",
-        "right": "44",
-        "bottom": "44",
-        "left": "44",
-        "isLinked": true
-       },
-       "padding_mobile": {
-        "unit": "px",
-        "top": "26",
-        "right": "26",
-        "bottom": "26",
-        "left": "26",
-        "isLinked": true
-       },
-       "border_radius": {
-        "unit": "px",
-        "top": "16",
-        "right": "16",
-        "bottom": "16",
-        "left": "16",
-        "isLinked": true
-       },
-       "css_classes": "activam-price",
-       "flex_gap": {
-        "unit": "px",
-        "size": 10,
-        "column": "10",
-        "row": "10",
-        "isLinked": true
-       },
-       "animation": "fadeInRight",
-       "background_background": "classic",
-       "background_color": "#FFFFFF"
-      },
-      "elements": [
-       {
-        "id": "0607d25",
-        "elType": "widget",
-        "widgetType": "heading",
-        "settings": {
-         "title": "Escríbenos",
-         "header_size": "h3",
-         "align": "left",
-         "typography_typography": "custom",
-         "typography_font_size": {
-          "unit": "px",
-          "size": 30,
-          "sizes": []
-         },
-         "typography_font_size_tablet": {
-          "unit": "px",
-          "size": 24,
-          "sizes": []
-         },
-         "typography_font_size_mobile": {
-          "unit": "px",
-          "size": 22,
-          "sizes": []
-         },
-         "__globals__": {
-          "title_color": "globals/colors?id=primary"
-         }
-        },
-        "elements": []
-       },
-       {
-        "id": "383cf92",
-        "elType": "widget",
-        "widgetType": "shortcode",
-        "settings": {
-         "shortcode": "{{form}}"
-        },
-        "elements": []
-       }
-      ]
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
      }
-    ]
+    },
+    "elements": []
+   },
+   {
+    "id": "aafc54d",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<p style=\"text-align:center\">Rellena el formulario y te ayudaremos a elegir el plan y horario que mejor encaje contigo. Estamos aquí para acompañarte desde el primer día.</p>",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_family": "Poppins",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 14,
+      "sizes": []
+     },
+     "typography_line_height": {
+      "unit": "em",
+      "size": 1.7,
+      "sizes": []
+     },
+     "__globals__": {
+      "text_color": "globals/colors?id=text"
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "4e2c3bb",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 10,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "02e391d",
+    "elType": "widget",
+    "widgetType": "shortcode",
+    "settings": {
+     "shortcode": "{{form}}",
+     "_css_classes": "activam-contact-form"
+    },
+    "elements": []
    }
   ]
  },
  {
-  "id": "106de09",
+  "id": "e4602d1",
   "elType": "container",
   "isInner": false,
   "settings": {
-   "content_width": "boxed",
+   "content_width": "full",
    "flex_direction": "column",
    "padding": {
     "unit": "px",
     "top": "0",
-    "right": "24",
-    "bottom": "100",
-    "left": "24",
-    "isLinked": false
+    "right": "0",
+    "bottom": "0",
+    "left": "0",
+    "isLinked": true
    },
    "padding_mobile": {
     "unit": "px",
@@ -510,7 +154,7 @@
   },
   "elements": [
    {
-    "id": "f2eabf2",
+    "id": "cfc903b",
     "elType": "widget",
     "widgetType": "google_maps",
     "settings": {
@@ -522,15 +166,14 @@
      },
      "height": {
       "unit": "px",
-      "size": 460,
+      "size": 450,
       "sizes": []
      },
      "height_mobile": {
       "unit": "px",
       "size": 320,
       "sizes": []
-     },
-     "_css_classes": "activam-map"
+     }
     },
     "elements": []
    }
