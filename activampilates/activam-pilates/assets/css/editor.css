@@ -1,0 +1,5 @@
+/* Ajustes solo para el editor de bloques */
+.editor-styles-wrapper { background: #F3F3F3; }
+.editor-styles-wrapper .activam-marquee { animation: none; padding-left: 0; white-space: normal; }
+.editor-styles-wrapper .activam-slider { overflow-x: visible; flex-wrap: wrap; }
+.editor-styles-wrapper .activam-slider > * { flex-basis: 50%; }

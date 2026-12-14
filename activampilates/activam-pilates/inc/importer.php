@@ -1,8 +1,8 @@
 <?php
 /**
- * Importador de contenido: crea las páginas de la web (hechas con Elementor),
+ * Importador de contenido: crea las páginas de la web (con bloques del editor de WordPress),
  * sube todas las fotos y vídeos a la Biblioteca de medios, crea los menús,
- * el formulario de contacto y los colores/tipografías globales de Elementor.
+ * el formulario de contacto, el menú, la portada y el logo.
  *
  * Apariencia → Importar web Activa'M
  *
@@ -73,7 +73,7 @@ class Activam_Importer {
 		printf(
 			'<div class="notice notice-info"><p><strong>%1$s</strong> %2$s <a class="button button-primary" style="margin-left:8px" href="%3$s">%4$s</a></p></div>',
 			esc_html__( "Tema Activa'M activado.", 'activam' ),
-			esc_html__( 'Importa las páginas, fotos y vídeos de la web para editarlas con Elementor.', 'activam' ),
+			esc_html__( 'Importa las páginas, fotos y vídeos de la web para editarlas con el editor de WordPress.', 'activam' ),
 			esc_url( admin_url( 'themes.php?page=' . self::PAGE_SLUG ) ),
 			esc_html__( 'Importar ahora', 'activam' )
 		);
@@ -92,7 +92,6 @@ class Activam_Importer {
 	 * Pantalla del importador.
 	 */
 	public function render() {
-		$elementor = did_action( 'elementor/loaded' );
 		$cf7       = class_exists( 'WPCF7_ContactForm' );
 		$state     = get_option( self::OPTION, array() );
 		$result    = get_transient( 'activam_import_result' );
@@ -111,15 +110,11 @@ class Activam_Importer {
 				</div>
 			<?php endif; ?>
 
-			<p><?php esc_html_e( 'Con un clic se crean todas las páginas de la web (Inicio, Nosotros, Horarios, Servicios y tarifas, Contacto, FAQ y textos legales) montadas con Elementor, se suben todas las fotos y vídeos a la Biblioteca de medios, y se configuran el menú, la portada, el logo, el formulario de contacto y los colores y tipografías globales.', 'activam' ); ?></p>
+			<p><?php esc_html_e( 'Con un clic se crean todas las páginas de la web (Inicio, Nosotros, Horarios, Servicios y tarifas, Contacto, FAQ y textos legales) hechas con bloques del editor normal de WordPress (no hace falta Elementor), se suben todas las fotos y vídeos a la Biblioteca de medios, y se configuran el menú, la portada, el logo y el formulario de contacto.', 'activam' ); ?></p>
 			<p><?php esc_html_e( 'No se borra nada: si ya existe una página con el mismo nombre, la nueva se crea al lado. Si vuelves a importar, las páginas creadas por el importador se actualizan (los cambios hechos en ellas se perderían).', 'activam' ); ?></p>
 
 			<h2><?php esc_html_e( 'Plugins', 'activam' ); ?></h2>
 			<table class="widefat striped" style="max-width:600px">
-				<tr>
-					<td><strong>Elementor</strong> (<?php esc_html_e( 'obligatorio', 'activam' ); ?>)</td>
-					<td><?php echo $elementor ? '✅ ' . esc_html__( 'Activo', 'activam' ) : '❌ <a href="' . esc_url( admin_url( 'plugin-install.php?s=elementor&tab=search&type=term' ) ) . '">' . esc_html__( 'Instalar', 'activam' ) . '</a>'; ?></td>
-				</tr>
 				<tr>
 					<td><strong>Contact Form 7</strong> (<?php esc_html_e( 'para el formulario de contacto', 'activam' ); ?>)</td>
 					<td><?php echo $cf7 ? '✅ ' . esc_html__( 'Activo', 'activam' ) : '⚠️ <a href="' . esc_url( admin_url( 'plugin-install.php?s=contact+form+7&tab=search&type=term' ) ) . '">' . esc_html__( 'Instalar', 'activam' ) . '</a>'; ?></td>
@@ -132,7 +127,6 @@ class Activam_Importer {
 				<p>
 					<label><input type="checkbox" name="set_front" value="1" checked /> <?php esc_html_e( 'Usar la página "Inicio" como portada', 'activam' ); ?></label><br />
 					<label><input type="checkbox" name="set_menus" value="1" checked /> <?php esc_html_e( 'Crear y asignar el menú principal y el menú legal', 'activam' ); ?></label><br />
-					<label><input type="checkbox" name="set_kit" value="1" checked /> <?php esc_html_e( 'Aplicar colores y tipografías globales de Elementor', 'activam' ); ?></label><br />
 					<label><input type="checkbox" name="set_logo" value="1" checked /> <?php esc_html_e( 'Poner el logo y el icono del sitio', 'activam' ); ?></label>
 				</p>
 				<?php
@@ -140,13 +134,9 @@ class Activam_Importer {
 					empty( $state['pages'] ) ? __( 'Importar la web', 'activam' ) : __( 'Volver a importar', 'activam' ),
 					'primary hero',
 					'submit',
-					false,
-					$elementor ? array() : array( 'disabled' => 'disabled' )
+					false
 				);
 				?>
-				<?php if ( ! $elementor ) : ?>
-					<p class="description"><?php esc_html_e( 'Instala y activa Elementor para poder importar.', 'activam' ); ?></p>
-				<?php endif; ?>
 			</form>
 
 			<?php if ( ! empty( $state['pages'] ) ) : ?>
@@ -162,11 +152,7 @@ class Activam_Importer {
 							<td><strong><?php echo esc_html( get_the_title( $id ) ); ?></strong></td>
 							<td><a href="<?php echo esc_url( get_permalink( $id ) ); ?>" target="_blank"><?php esc_html_e( 'Ver', 'activam' ); ?></a></td>
 							<td>
-								<?php if ( get_post_meta( $id, '_elementor_edit_mode', true ) ) : ?>
-									<a href="<?php echo esc_url( admin_url( 'post.php?post=' . $id . '&action=elementor' ) ); ?>"><?php esc_html_e( 'Editar con Elementor', 'activam' ); ?></a>
-								<?php else : ?>
-									<a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><?php esc_html_e( 'Editar', 'activam' ); ?></a>
-								<?php endif; ?>
+								<a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><?php esc_html_e( 'Editar', 'activam' ); ?></a>
 							</td>
 						</tr>
 					<?php endforeach; ?>
@@ -185,10 +171,6 @@ class Activam_Importer {
 		}
 		check_admin_referer( self::NONCE );
 
-		if ( ! did_action( 'elementor/loaded' ) ) {
-			wp_die( esc_html__( 'Activa Elementor antes de importar.', 'activam' ) );
-		}
-
 		if ( function_exists( 'set_time_limit' ) ) {
 			@set_time_limit( 600 ); // phpcs:ignore
 		}
@@ -198,7 +180,6 @@ class Activam_Importer {
 			array(
 				'set_front' => ! empty( $_POST['set_front'] ),
 				'set_menus' => ! empty( $_POST['set_menus'] ),
-				'set_kit'   => ! empty( $_POST['set_kit'] ),
 				'set_logo'  => ! empty( $_POST['set_logo'] ),
 			)
 		);
@@ -239,9 +220,6 @@ class Activam_Importer {
 		}
 		if ( $opts['set_menus'] ) {
 			$this->set_menus( $manifest );
-		}
-		if ( $opts['set_kit'] ) {
-			$this->set_kit();
 		}
 		if ( $opts['set_logo'] ) {
 			$this->set_logo();
@@ -397,36 +375,33 @@ class Activam_Importer {
 		$file = ACTIVAM_DIR . self::DEMO_DIR . '/pages/' . $page['file'];
 		$raw  = (string) file_get_contents( $file ); // phpcs:ignore
 
-		if ( 'elementor' === $page['type'] ) {
-			$data = json_decode( $raw, true );
-			if ( ! is_array( $data ) ) {
-				$this->log[] = sprintf( __( 'Contenido no válido en %s.', 'activam' ), esc_html( $page['file'] ) );
-				return;
+		if ( 'blocks' === $page['type'] ) {
+			// El contenido es del propio tema (mapa, vídeos…): se guarda tal cual, sin el filtro de HTML.
+			$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+			if ( $kses ) {
+				kses_remove_filters();
 			}
-			$data = $this->replace_tokens( $data );
-
 			wp_update_post(
 				array(
 					'ID'           => $id,
 					'post_title'   => $page['title'],
-					'post_content' => '',
+					'post_content' => wp_slash( $this->replace_string_tokens( $raw ) ),
 				)
 			);
-			update_post_meta( $id, '_elementor_edit_mode', 'builder' );
-			update_post_meta( $id, '_elementor_template_type', 'wp-page' );
-			update_post_meta( $id, '_elementor_version', defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '3.25.0' );
-			update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' );
-			update_post_meta( $id, '_elementor_page_settings', array( 'hide_title' => 'yes' ) );
-			update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
-			delete_post_meta( $id, '_elementor_css' );
-			delete_post_meta( $id, '_elementor_element_cache' );
-			delete_post_meta( $id, '_elementor_page_assets' );
+			if ( $kses ) {
+				kses_init_filters();
+			}
+			update_post_meta( $id, '_wp_page_template', 'template-full.php' );
+			// Si antes se importó con Elementor, se quita para que WordPress muestre los bloques.
+			foreach ( array( '_elementor_edit_mode', '_elementor_data', '_elementor_template_type', '_elementor_version', '_elementor_page_settings', '_elementor_css', '_elementor_element_cache', '_elementor_page_assets' ) as $key ) {
+				delete_post_meta( $id, $key );
+			}
 		} else {
 			wp_update_post(
 				array(
 					'ID'           => $id,
 					'post_title'   => $page['title'],
-					'post_content' => $this->replace_string_tokens( $raw ),
+					'post_content' => wp_slash( $this->replace_string_tokens( $raw ) ),
 				)
 			);
 			update_post_meta( $id, '_wp_page_template', 'default' );
@@ -457,10 +432,12 @@ class Activam_Importer {
 	 */
 	private function replace_string_tokens( $text ) {
 		return preg_replace_callback(
-			'/\{\{(media|page|form|home|phone_link|whatsapp)(?::([^}]+))?\}\}/',
+			'/\{\{(id|media|page|form|home|phone_link|whatsapp)(?::([^}]+))?\}\}/',
 			function ( $m ) {
 				$arg = isset( $m[2] ) ? $m[2] : '';
 				switch ( $m[1] ) {
+					case 'id':
+						return isset( $this->state['media'][ $arg ] ) ? (string) (int) $this->state['media'][ $arg ] : '0';
 					case 'media':
 						if ( isset( $this->state['media'][ $arg ] ) ) {
 							$url = wp_get_attachment_url( $this->state['media'][ $arg ] );
@@ -560,36 +537,6 @@ class Activam_Importer {
 		}
 		set_theme_mod( 'nav_menu_locations', $locations );
 		$this->log[] = __( 'Menús creados y asignados (Apariencia → Menús).', 'activam' );
-	}
-
-	/**
-	 * Colores y tipografías globales en el Kit de Elementor.
-	 */
-	private function set_kit() {
-		$kit_id = (int) get_option( 'elementor_active_kit' );
-		if ( ! $kit_id && class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->kits_manager ) ) {
-			$kit_id = (int) \Elementor\Plugin::$instance->kits_manager->get_active_id();
-		}
-		if ( ! $kit_id ) {
-			$this->log[] = __( 'No se encontró el kit de Elementor; colores globales no aplicados.', 'activam' );
-			return;
-		}
-
-		$settings = get_post_meta( $kit_id, '_elementor_page_settings', true );
-		$settings = is_array( $settings ) ? $settings : array();
-		$kit      = json_decode( (string) file_get_contents( ACTIVAM_DIR . self::DEMO_DIR . '/elementor-kit.json' ), true ); // phpcs:ignore
-
-		if ( is_array( $kit ) ) {
-			$settings = array_merge( $settings, $kit );
-			update_post_meta( $kit_id, '_elementor_page_settings', $settings );
-		}
-
-		update_option( 'elementor_disable_color_schemes', 'yes' );
-		update_option( 'elementor_disable_typography_schemes', 'yes' );
-		update_option( 'elementor_experiment-container', 'active' );
-		update_option( 'elementor_experiment-e_font_icon_svg', 'active' );
-
-		$this->log[] = __( 'Colores y tipografías globales aplicados (Elementor → Ajustes del sitio).', 'activam' );
 	}
 
 	/**

@@ -2,16 +2,16 @@
  {
   "slug": "inicio",
   "title": "Inicio",
-  "file": "inicio.json",
-  "type": "elementor",
+  "file": "inicio.html",
+  "type": "blocks",
   "order": 1,
   "front": true
  },
  {
   "slug": "nosotros",
   "title": "Sobre nosotros",
-  "file": "nosotros.json",
-  "type": "elementor",
+  "file": "nosotros.html",
+  "type": "blocks",
   "order": 2,
   "menu": true,
   "menu_label": "Nosotros"
@@ -19,32 +19,32 @@
  {
   "slug": "horarios",
   "title": "Horarios",
-  "file": "horarios.json",
-  "type": "elementor",
+  "file": "horarios.html",
+  "type": "blocks",
   "order": 3,
   "menu": true
  },
  {
   "slug": "servicios-y-tarifas",
   "title": "Servicios y tarifas",
-  "file": "servicios-y-tarifas.json",
-  "type": "elementor",
+  "file": "servicios-y-tarifas.html",
+  "type": "blocks",
   "order": 4,
   "menu": true
  },
  {
   "slug": "contacto",
   "title": "Contacto",
-  "file": "contacto.json",
-  "type": "elementor",
+  "file": "contacto.html",
+  "type": "blocks",
   "order": 5,
   "menu": true
  },
  {
   "slug": "faq",
   "title": "Preguntas frecuentes",
-  "file": "faq.json",
-  "type": "elementor",
+  "file": "faq.html",
+  "type": "blocks",
   "order": 6,
   "menu": true,
   "menu_label": "FAQ"

@@ -352,75 +352,9 @@ p { margin: 0 0 1em; }
 .activam-whatsapp svg { width: 28px; height: 28px; fill: currentColor; }
 
 /* ==========================================================================
-   Clases para usar dentro de Elementor (Avanzado → Clases CSS)
+   Formulario de contacto (Contact Form 7)
+   Los estilos de los bloques de las páginas están en assets/css/blocks.css
    ========================================================================== */
-
-/* Portada: deja espacio para la cabecera transparente */
-.activam-hero { min-height: 100vh; }
-.activam-hero .elementor-heading-title { text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
-
-/* Tarjetas con imagen que crece al pasar el ratón */
-.activam-zoom { overflow: hidden; border-radius: var(--activam-radius); }
-.activam-zoom img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.activam-zoom:hover img { transform: scale(1.06); }
-
-/* Tarjetas de beneficios (Inicio) */
-.activam-feature .elementor-image-box-img { overflow: hidden; border-radius: var(--activam-radius); margin-bottom: 22px !important; }
-.activam-feature .elementor-image-box-img { width: 100% !important; }
-.activam-feature .elementor-image-box-img img { aspect-ratio: 4/5; object-fit: cover; width: 100%; transition: transform .8s ease; }
-.activam-feature:hover .elementor-image-box-img img { transform: scale(1.06); }
-
-/* Testimonios */
-.activam-testimonial {
-	background: #fff;
-	border-radius: var(--activam-radius);
-	box-shadow: 0 10px 40px rgba(39, 40, 44, .06);
-	transition: transform .3s ease, box-shadow .3s ease;
-}
-.activam-testimonial:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(39, 40, 44, .1); }
-
-/* Tarjetas de servicios con foto de fondo */
-.activam-service { overflow: hidden; }
-.activam-service .elementor-widget-text-editor { opacity: .95; }
-
-/* Tarjetas de tarifas */
-.activam-price {
-	background: #fff;
-	border-radius: var(--activam-radius);
-	box-shadow: 0 10px 40px rgba(39, 40, 44, .06);
-}
-
-/* Cinta de texto en movimiento */
-.activam-marquee { overflow: hidden; white-space: nowrap; }
-.activam-marquee .elementor-heading-title {
-	display: inline-block;
-	padding-left: 100%;
-	animation: activam-marquee 22s linear infinite;
-}
-@keyframes activam-marquee {
-	from { transform: translateX(0); }
-	to { transform: translateX(-100%); }
-}
-
-/* Horarios (tablas) */
-.activam-schedule .elementor-widget-container { overflow-x: auto; }
-.activam-schedule table { width: 100%; min-width: 620px; border-collapse: collapse; background: #fff; border: 1px solid rgba(34, 36, 38, .15); border-radius: 4px; font-size: 11px; text-transform: uppercase; }
-.activam-schedule th { font-weight: 700; text-align: left; padding: 11px 9px; border-bottom: 1px solid rgba(34, 36, 38, .1); background: #f9fafb; color: #111; }
-.activam-schedule td { padding: 9px; text-align: left; border-top: 1px solid rgba(34, 36, 38, .1); border-left: 1px solid rgba(34, 36, 38, .1); color: #232323; }
-.activam-schedule th + th { border-left: 1px solid rgba(34, 36, 38, .1); }
-.activam-schedule tbody tr:nth-child(even) { background: rgba(0, 0, 50, .02); }
-.activam-schedule td:first-child { border-left: 0; }
-
-/* Vídeos con esquinas redondeadas */
-.activam-video .elementor-wrapper { aspect-ratio: 9/16; border-radius: var(--activam-radius); overflow: hidden; background: #27282C; }
-.activam-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* FAQ */
-.activam-faq .elementor-accordion-item { background: var(--activam-sand); border: 1px solid transparent !important; margin-bottom: 14px; transition: background .25s ease; }
-.activam-faq .elementor-accordion-item:has(.elementor-active) { background: #fff; border-color: var(--activam-sand) !important; }
-.activam-faq .elementor-tab-title { padding: 20px 26px !important; border: 0 !important; background: transparent !important; }
-.activam-faq .elementor-tab-content { border: 0 !important; padding: 4px 26px 22px !important; }
-.activam-faq ul { padding-left: 20px; }
 
 /* Contact Form 7 (líneas, como el original) */
 .wpcf7 form { display: grid; gap: 22px; }
@@ -459,37 +393,7 @@ p { margin: 0 0 1em; }
 .wpcf7 .wpcf7-submit:hover { background: var(--activam-dark) !important; color: #fff !important; }
 @media (max-width: 640px) { .wpcf7 .activam-form-row { grid-template-columns: 1fr; } }
 
-/* Fondo con mandala suave (Inicio) */
-.activam-pattern {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23F0ECE7' stroke-width='1'%3E%3Ccircle cx='120' cy='120' r='30'/%3E%3Ccircle cx='120' cy='120' r='60'/%3E%3Ccircle cx='120' cy='60' r='60'/%3E%3Ccircle cx='120' cy='180' r='60'/%3E%3Ccircle cx='60' cy='120' r='60'/%3E%3Ccircle cx='180' cy='120' r='60'/%3E%3Ccircle cx='77.6' cy='77.6' r='60'/%3E%3Ccircle cx='162.4' cy='77.6' r='60'/%3E%3Ccircle cx='77.6' cy='162.4' r='60'/%3E%3Ccircle cx='162.4' cy='162.4' r='60'/%3E%3C/g%3E%3C/svg%3E") !important;
-	background-size: 240px 240px !important;
-	background-repeat: repeat !important;
-}
-
-/* Imágenes redondas (Nosotros) */
-.activam-circle img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50% !important; width: 100%; max-width: 520px; }
-
-/* Tarjetas blancas con borde (Servicios y tarifas) */
-.activam-card { border: 1px solid #E5DCD2; transition: box-shadow .3s ease; }
-.activam-card:hover { box-shadow: 0 10px 40px rgba(39, 40, 44, .06); }
-
-/* Carrusel de testimonios: 2 por vista en escritorio, 1 en móvil */
-.activam-slider { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
-.activam-slider::-webkit-scrollbar { display: none; }
-.activam-slider > .e-con { flex: 0 0 50% !important; max-width: 50%; scroll-snap-align: start; }
-@media (max-width: 767px) { .activam-slider > .e-con { flex-basis: 100% !important; max-width: 100%; } }
-.activam-dots { display: flex; justify-content: center; gap: 14px; margin-top: 30px; }
-.activam-dots button { width: 7px; height: 7px; min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--activam-dark) !important; cursor: pointer; }
-.activam-dots button.is-active { background: var(--activam-accent) !important; }
-
-/* Mapa */
-.activam-map iframe { border-radius: var(--activam-radius); filter: grayscale(.35) sepia(.15); }
-
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-@media (max-width: 640px) {
-	.activam-feature .elementor-image-box-title { font-size: 19px !important; }
-	.activam-feature .elementor-image-box-description { font-size: 13px !important; }
-}

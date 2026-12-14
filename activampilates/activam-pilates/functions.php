@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACTIVAM_VERSION', '1.0.0' );
+define( 'ACTIVAM_VERSION', '1.1.0' );
 define( 'ACTIVAM_DIR', get_template_directory() );
 define( 'ACTIVAM_URI', get_template_directory_uri() );
 
@@ -41,7 +41,10 @@ function activam_setup() {
 	add_theme_support( 'elementor' );
 	add_theme_support( 'header-footer-elementor' );
 
+	// Editor de bloques: mismas tipografías y estilos que la web.
 	add_theme_support( 'editor-styles' );
+	add_theme_support( 'wp-block-styles' );
+	add_editor_style( array( activam_fonts_url(), 'assets/css/blocks.css', 'assets/css/editor.css' ) );
 
 	register_nav_menus(
 		array(
@@ -74,6 +77,7 @@ function activam_scripts() {
 	wp_enqueue_style( 'activam-fonts', activam_fonts_url(), array(), null );
 	wp_enqueue_style( 'activam-theme', ACTIVAM_URI . '/assets/css/theme.css', array( 'activam-fonts' ), ACTIVAM_VERSION );
 	wp_add_inline_style( 'activam-theme', activam_customizer_css() );
+	wp_enqueue_style( 'activam-blocks', ACTIVAM_URI . '/assets/css/blocks.css', array( 'activam-theme' ), ACTIVAM_VERSION );
 	wp_enqueue_script( 'activam-theme', ACTIVAM_URI . '/assets/js/theme.js', array(), ACTIVAM_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'activam_scripts' );

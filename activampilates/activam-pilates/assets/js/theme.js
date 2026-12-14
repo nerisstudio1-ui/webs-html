@@ -39,9 +39,7 @@
 
 	// Carrusel sencillo para contenedores con la clase "activam-slider".
 	document.querySelectorAll( '.activam-slider' ).forEach( function ( slider ) {
-		var slides = Array.prototype.filter.call( slider.children, function ( el ) {
-			return el.classList.contains( 'e-con' );
-		} );
+		var slides = Array.prototype.slice.call( slider.children );
 		if ( slides.length < 2 ) {
 			return;
 		}
