@@ -1,0 +1,76 @@
+[
+ {
+  "slug": "inicio",
+  "title": "Inicio",
+  "file": "inicio.json",
+  "type": "elementor",
+  "order": 1,
+  "front": true
+ },
+ {
+  "slug": "nosotros",
+  "title": "Sobre nosotros",
+  "file": "nosotros.json",
+  "type": "elementor",
+  "order": 2,
+  "menu": true,
+  "menu_label": "Nosotros"
+ },
+ {
+  "slug": "horarios",
+  "title": "Horarios",
+  "file": "horarios.json",
+  "type": "elementor",
+  "order": 3,
+  "menu": true
+ },
+ {
+  "slug": "servicios-y-tarifas",
+  "title": "Servicios y tarifas",
+  "file": "servicios-y-tarifas.json",
+  "type": "elementor",
+  "order": 4,
+  "menu": true
+ },
+ {
+  "slug": "contacto",
+  "title": "Contacto",
+  "file": "contacto.json",
+  "type": "elementor",
+  "order": 5,
+  "menu": true
+ },
+ {
+  "slug": "faq",
+  "title": "Preguntas frecuentes",
+  "file": "faq.json",
+  "type": "elementor",
+  "order": 6,
+  "menu": true,
+  "menu_label": "FAQ"
+ },
+ {
+  "slug": "aviso-legal",
+  "title": "Aviso legal",
+  "file": "aviso-legal.html",
+  "type": "html",
+  "order": 20,
+  "legal": true
+ },
+ {
+  "slug": "politica-de-privacidad",
+  "title": "Política de privacidad",
+  "file": "politica-de-privacidad.html",
+  "type": "html",
+  "order": 21,
+  "legal": true
+ },
+ {
+  "slug": "politica-de-cookies",
+  "title": "Política de cookies",
+  "file": "politica-de-cookies.html",
+  "type": "html",
+  "order": 22,
+  "legal": true
+ }
+]

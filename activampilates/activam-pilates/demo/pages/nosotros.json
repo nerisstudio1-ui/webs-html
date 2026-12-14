@@ -1,0 +1,1608 @@
+[
+ {
+  "id": "ba28bab",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "90",
+    "right": "24",
+    "bottom": "90",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   }
+  },
+  "elements": [
+   {
+    "id": "4f6918b",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 40,
+      "column": "40",
+      "row": "40",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between",
+     "flex_align_items": "center"
+    },
+    "elements": [
+     {
+      "id": "de81ff2",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 52,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "flex_gap": {
+        "unit": "px",
+        "size": 8,
+        "column": "8",
+        "row": "8",
+        "isLinked": true
+       },
+       "animation": "fadeInLeft"
+      },
+      "elements": [
+       {
+        "id": "0605e0d",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "en Sant Andreu",
+         "header_size": "p",
+         "align": "left",
+         "title_color": "#9D7E5E",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 11,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "typography_text_transform": "uppercase"
+        },
+        "elements": []
+       },
+       {
+        "id": "3f53b01",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Activa’M Pilates Training",
+         "header_size": "h1",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 52,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 42,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 32,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "dc706b6",
+        "elType": "widget",
+        "widgetType": "divider",
+        "settings": {
+         "color": "#C1A78C",
+         "width": {
+          "unit": "%",
+          "size": 30,
+          "sizes": []
+         },
+         "align": "left",
+         "weight": {
+          "unit": "px",
+          "size": 1,
+          "sizes": []
+         },
+         "gap": {
+          "unit": "px",
+          "size": 10,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "2c6bb6d",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "💪 Una visión clara: ejercicio y rehabilitación activa",
+         "header_size": "h5",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 23,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       },
+       {
+        "id": "77fb16d",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Cuando ahora se habla de la importancia del <strong>entrenamiento de fuerza</strong>, en <strong>Activa’M</strong> ya lo aplicábamos <strong>desde nuestros inicios</strong>.<br/> Llevamos más de una década incorporando el trabajo de fuerza dentro de los programas de rehabilitación y entrenamiento, adaptándolo a cada persona según su estado físico, sus necesidades y sus objetivos.</p><p>Esta combinación de <strong>fisioterapia, Pilates y ejercicio activo</strong> nos ha permitido crear un método de trabajo único, seguro y eficaz, ideal tanto para quienes buscan <strong>prevenir lesiones</strong> como para quienes quieren <strong>mejorar su rendimiento o su bienestar diario</strong>.</p>",
+         "align": "left",
+         "__globals__": {
+          "typography_typography": "globals/typography?id=text",
+          "text_color": "globals/colors?id=text"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       },
+       {
+        "id": "20a124d",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "🤸‍♀️ Grupos reducidos, atención personalizada",
+         "header_size": "h5",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 23,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       },
+       {
+        "id": "f44ab6e",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>En nuestras clases de <strong>Pilates Reformer, Pilates MAT, Tonificación y Fuerza</strong> trabajamos en <strong>grupos reducidos</strong>, porque creemos que la calidad está en el detalle.<br/> Esto nos permite <strong>corregir, adaptar y guiar</strong> a cada persona durante toda la sesión, ofreciendo una experiencia segura, efectiva y personalizada.</p><p>Nuestro enfoque es perfecto para quienes desean <strong>entrenar con propósito</strong>, recuperarse de una lesión o simplemente moverse mejor.</p>",
+         "align": "left",
+         "__globals__": {
+          "typography_typography": "globals/typography?id=text",
+          "text_color": "globals/colors?id=text"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       },
+       {
+        "id": "a4d9885",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "🌿 Un espacio donde el movimiento es bienestar",
+         "header_size": "h5",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 23,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       },
+       {
+        "id": "c104faf",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>En nuestro centro de <strong>Pilates y entrenamiento en Sant Andreu, Barcelona</strong>, encontrarás un ambiente profesional, cercano y tranquilo.<br/> Un lugar donde el cuerpo se fortalece, la mente se calma y el movimiento se convierte en una herramienta de salud.</p><p><strong>Activa’M Pilates Training</strong> es el resultado de años de experiencia, pasión y evolución constante, siempre con la misma esencia:<br/> 👉 </p>",
+         "align": "left",
+         "__globals__": {
+          "typography_typography": "globals/typography?id=text",
+          "text_color": "globals/colors?id=text"
+         },
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "f106a05",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 43,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "flex_justify_content": "center"
+      },
+      "elements": [
+       {
+        "id": "caf954c",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+         "image": {
+          "url": "{{media:equipo-1.jpg}}",
+          "id": "{{id:equipo-1.jpg}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "image_border_radius": {
+          "unit": "px",
+          "top": "14",
+          "right": "14",
+          "bottom": "14",
+          "left": "14",
+          "isLinked": true
+         },
+         "_css_classes": "",
+         "_animation": "fadeInRight"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9809039",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "background_background": "classic",
+   "background_color": "#FFFFFF"
+  },
+  "elements": [
+   {
+    "id": "5aa7a2f",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 40,
+      "column": "40",
+      "row": "40",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between",
+     "flex_align_items": "center"
+    },
+    "elements": [
+     {
+      "id": "1972ef6",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 45,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       }
+      },
+      "elements": [
+       {
+        "id": "4f11573",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+         "image": {
+          "url": "{{media:equipo-2.jpg}}",
+          "id": "{{id:equipo-2.jpg}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "image_border_radius": {
+          "unit": "px",
+          "top": "14",
+          "right": "14",
+          "bottom": "14",
+          "left": "14",
+          "isLinked": true
+         },
+         "_css_classes": "",
+         "_animation": "fadeInLeft"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "7540e1b",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 50,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "flex_gap": {
+        "unit": "px",
+        "size": 10,
+        "column": "10",
+        "row": "10",
+        "isLinked": true
+       },
+       "animation": "fadeInRight"
+      },
+      "elements": [
+       {
+        "id": "273294c",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Sobre nosotros",
+         "header_size": "h2",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 46,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 37,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 29,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "3676c7e",
+        "elType": "widget",
+        "widgetType": "divider",
+        "settings": {
+         "color": "#C1A78C",
+         "width": {
+          "unit": "%",
+          "size": 30,
+          "sizes": []
+         },
+         "align": "left",
+         "weight": {
+          "unit": "px",
+          "size": 1,
+          "sizes": []
+         },
+         "gap": {
+          "unit": "px",
+          "size": 10,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "937d44b",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Activa’M Pilates Training nace del compromiso con el movimiento consciente, la salud y la rehabilitación. Nuestro proyecto fue fundado por Gustavo Castronuño, fisioterapeuta y especialista en ejercicio terapéutico, quien hace más de 13 años inició este camino en el barrio de Sant Andreu (Barcelona) con un objetivo claro: ayudar a las personas a recuperar y fortalecer su cuerpo a través del movimiento.</p><p>Desde el primer día, la filosofía fue la misma: el ejercicio es parte esencial de la rehabilitación.</p><p>Con el paso del tiempo, el centro fue creciendo y nos fuimos rodeando de un equipo de profesionales altamente cualificados —fisioterapeutas, entrenadores y especialistas en Pilates— que comparten una misma visión: trabajar desde el conocimiento del cuerpo, la prevención del dolor y la mejora funcional.</p>",
+         "align": "left",
+         "__globals__": {
+          "typography_typography": "globals/typography?id=text",
+          "text_color": "globals/colors?id=text"
+         }
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c95b86c",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "full",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "30",
+    "right": "0",
+    "bottom": "30",
+    "left": "0",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "22",
+    "right": "0",
+    "bottom": "22",
+    "left": "0",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "background_background": "classic",
+   "__globals__": {
+    "background_color": "globals/colors?id=accent"
+   }
+  },
+  "elements": [
+   {
+    "id": "498c306",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Movimiento, equilibrio y bienestar en cada sesión   ·   Movimiento, equilibrio y bienestar en cada sesión   ·   Movimiento, equilibrio y bienestar en cada sesión   ·   Movimiento, equilibrio y bienestar en cada sesión",
+     "header_size": "h3",
+     "align": "center",
+     "title_color": "#FFFFFF",
+     "typography_typography": "custom",
+     "typography_font_family": "Gilda Display",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 36,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 29,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 26,
+      "sizes": []
+     },
+     "typography_font_style": "italic",
+     "_css_classes": "activam-marquee"
+    },
+    "elements": []
+   }
+  ]
+ },
+ {
+  "id": "eec76ad",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center"
+  },
+  "elements": [
+   {
+    "id": "95124e7",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Nuestro equipo",
+     "header_size": "h2",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 44,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 35,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 27,
+      "sizes": []
+     },
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "0f39867",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<p style=\"text-align:center\">Fisioterapeutas, entrenadores y especialistas en Pilates que comparten una misma visión: trabajar desde el conocimiento del cuerpo.</p>",
+     "align": "center",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "0340c8b",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 10,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "12ea2f6",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 24,
+      "column": "24",
+      "row": "24",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between"
+    },
+    "elements": [
+     {
+      "id": "68d0873",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       }
+      },
+      "elements": [
+       {
+        "id": "19ac14a",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+         "image": {
+          "url": "{{media:equipo-3.jpg}}",
+          "id": "{{id:equipo-3.jpg}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "image_border_radius": {
+          "unit": "px",
+          "top": "14",
+          "right": "14",
+          "bottom": "14",
+          "left": "14",
+          "isLinked": true
+         },
+         "_css_classes": "activam-zoom",
+         "_animation": "fadeInUp"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "393909e",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       }
+      },
+      "elements": [
+       {
+        "id": "01c1bf7",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+         "image": {
+          "url": "{{media:equipo-4.jpg}}",
+          "id": "{{id:equipo-4.jpg}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "image_border_radius": {
+          "unit": "px",
+          "top": "14",
+          "right": "14",
+          "bottom": "14",
+          "left": "14",
+          "isLinked": true
+         },
+         "_css_classes": "activam-zoom",
+         "_animation": "fadeInUp",
+         "_animation_delay": 150
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2db096c",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "background_background": "classic",
+   "background_color": "#FFFFFF"
+  },
+  "elements": [
+   {
+    "id": "69eab1f",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Vive la experiencia",
+     "header_size": "h2",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 44,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 35,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 27,
+      "sizes": []
+     },
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "f3bb90b",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 10,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "40228de",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 20,
+      "column": "20",
+      "row": "20",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between"
+    },
+    "elements": [
+     {
+      "id": "aab1ad0",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 23.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "width_tablet": {
+        "unit": "%",
+        "size": 48,
+        "sizes": []
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 0
+      },
+      "elements": [
+       {
+        "id": "5f4a5d9",
+        "elType": "widget",
+        "widgetType": "video",
+        "settings": {
+         "video_type": "hosted",
+         "hosted_url": {
+          "url": "{{media:video-prueba-reformer.mp4}}",
+          "id": "{{id:video-prueba-reformer.mp4}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "autoplay": "yes",
+         "mute": "yes",
+         "loop": "yes",
+         "controls": "",
+         "play_on_mobile": "yes",
+         "show_image_overlay": "",
+         "_css_classes": "activam-video"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "84a9cd9",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 23.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "width_tablet": {
+        "unit": "%",
+        "size": 48,
+        "sizes": []
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 120
+      },
+      "elements": [
+       {
+        "id": "553f467",
+        "elType": "widget",
+        "widgetType": "video",
+        "settings": {
+         "video_type": "hosted",
+         "hosted_url": {
+          "url": "{{media:video-clase-1.mp4}}",
+          "id": "{{id:video-clase-1.mp4}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "autoplay": "yes",
+         "mute": "yes",
+         "loop": "yes",
+         "controls": "",
+         "play_on_mobile": "yes",
+         "show_image_overlay": "",
+         "_css_classes": "activam-video"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c55ff9a",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 23.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "width_tablet": {
+        "unit": "%",
+        "size": 48,
+        "sizes": []
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 240
+      },
+      "elements": [
+       {
+        "id": "3710faa",
+        "elType": "widget",
+        "widgetType": "video",
+        "settings": {
+         "video_type": "hosted",
+         "hosted_url": {
+          "url": "{{media:video-clase-2.mp4}}",
+          "id": "{{id:video-clase-2.mp4}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "autoplay": "yes",
+         "mute": "yes",
+         "loop": "yes",
+         "controls": "",
+         "play_on_mobile": "yes",
+         "show_image_overlay": "",
+         "_css_classes": "activam-video"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c978a10",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 23.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "width_tablet": {
+        "unit": "%",
+        "size": 48,
+        "sizes": []
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 360
+      },
+      "elements": [
+       {
+        "id": "95140f0",
+        "elType": "widget",
+        "widgetType": "video",
+        "settings": {
+         "video_type": "hosted",
+         "hosted_url": {
+          "url": "{{media:video-clase-6.mp4}}",
+          "id": "{{id:video-clase-6.mp4}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "autoplay": "yes",
+         "mute": "yes",
+         "loop": "yes",
+         "controls": "",
+         "play_on_mobile": "yes",
+         "show_image_overlay": "",
+         "_css_classes": "activam-video"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8d68efa",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "background_background": "classic",
+   "background_color": "#EBDCC3"
+  },
+  "elements": [
+   {
+    "id": "fc95a83",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 40,
+      "column": "40",
+      "row": "40",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between",
+     "flex_align_items": "center"
+    },
+    "elements": [
+     {
+      "id": "b37dba6",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 50,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "flex_align_items": "center",
+       "flex_gap": {
+        "unit": "px",
+        "size": 8,
+        "column": "8",
+        "row": "8",
+        "isLinked": true
+       },
+       "animation": "fadeInLeft"
+      },
+      "elements": [
+       {
+        "id": "096c106",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "un mismo equipo, distintos espacios de salud",
+         "header_size": "p",
+         "align": "center",
+         "title_color": "#423838",
+         "typography_typography": "custom",
+         "typography_font_family": "Gayathri",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "d7b5019",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Activa'm",
+         "header_size": "h2",
+         "align": "center",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 56,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 45,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 35,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "560ab91",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p style=\"text-align:center\">Activam Pilates forma parte del mismo grupo que Activam, un centro de entrenamiento personal, rehabilitación, fisioterapia y nutrición en Sant Andreu. Compartimos equipo profesional, valores y una misma filosofía de trabajo orientada a mejorar tu salud física y tu calidad de vida.</p>",
+         "align": "center",
+         "__globals__": {
+          "typography_typography": "globals/typography?id=text",
+          "text_color": "globals/colors?id=text"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "146ffcc",
+        "elType": "widget",
+        "widgetType": "spacer",
+        "settings": {
+         "space": {
+          "unit": "px",
+          "size": 6,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "0f390a6",
+        "elType": "widget",
+        "widgetType": "button",
+        "settings": {
+         "text": "Descubre Activa'm",
+         "link": {
+          "url": "https://activam.es/",
+          "is_external": "on",
+          "nofollow": "",
+          "custom_attributes": ""
+         },
+         "align": "center",
+         "size": "md",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 3,
+          "sizes": []
+         },
+         "border_radius": {
+          "unit": "px",
+          "top": "8",
+          "right": "8",
+          "bottom": "8",
+          "left": "8",
+          "isLinked": true
+         },
+         "text_padding": {
+          "unit": "px",
+          "top": "16",
+          "right": "34",
+          "bottom": "16",
+          "left": "34",
+          "isLinked": false
+         },
+         "button_text_color": "#FFFFFF",
+         "button_background_hover_color": "#9D7E5E",
+         "hover_animation": "float",
+         "__globals__": {
+          "background_color": "globals/colors?id=accent"
+         }
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "d3aedf8",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 45,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       }
+      },
+      "elements": [
+       {
+        "id": "cea2bc0",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+         "image": {
+          "url": "{{media:activam-tarjeta.jpg}}",
+          "id": "{{id:activam-tarjeta.jpg}}",
+          "size": "",
+          "alt": "",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "image_border_radius": {
+          "unit": "px",
+          "top": "14",
+          "right": "14",
+          "bottom": "14",
+          "left": "14",
+          "isLinked": true
+         },
+         "_css_classes": "",
+         "_animation": "fadeInRight"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

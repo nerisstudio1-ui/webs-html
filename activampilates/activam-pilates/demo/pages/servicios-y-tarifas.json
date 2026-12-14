@@ -1,0 +1,1747 @@
+[
+ {
+  "id": "06ef3dc",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "90",
+    "right": "24",
+    "bottom": "70",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "56",
+    "right": "20",
+    "bottom": "40",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 6,
+    "column": "6",
+    "row": "6",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center",
+   "background_background": "classic",
+   "background_color": "#E9E4DE"
+  },
+  "elements": [
+   {
+    "id": "9d011b2",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Pilates y entrenamiento en Sant Andreu",
+     "header_size": "p",
+     "align": "center",
+     "title_color": "#9D7E5E",
+     "typography_typography": "custom",
+     "typography_font_family": "Poppins",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 14,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 11,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 22,
+      "sizes": []
+     },
+     "typography_text_transform": "uppercase",
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "6ef96ef",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Nuestros servicios",
+     "header_size": "h1",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 56,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 45,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 35,
+      "sizes": []
+     },
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   }
+  ]
+ },
+ {
+  "id": "f85f0a9",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "80",
+    "right": "24",
+    "bottom": "40",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   }
+  },
+  "elements": [
+   {
+    "id": "85002c2",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 24,
+      "column": "24",
+      "row": "24",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between"
+    },
+    "elements": [
+     {
+      "id": "aa61746",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "40",
+        "right": "40",
+        "bottom": "40",
+        "left": "40",
+        "isLinked": true
+       },
+       "css_classes": "activam-service",
+       "min_height": {
+        "unit": "px",
+        "size": 560,
+        "sizes": []
+       },
+       "min_height_mobile": {
+        "unit": "px",
+        "size": 460,
+        "sizes": []
+       },
+       "flex_justify_content": "flex-end",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInLeft",
+       "background_background": "classic",
+       "background_image": {
+        "url": "{{media:grupos-tonificacion.jpg}}",
+        "id": "{{id:grupos-tonificacion.jpg}}",
+        "size": "",
+        "alt": "",
+        "source": "library"
+       },
+       "background_position": "center center",
+       "background_size": "cover",
+       "background_repeat": "no-repeat",
+       "background_overlay_background": "classic",
+       "background_overlay_color": "#1E1A17",
+       "background_overlay_opacity": {
+        "unit": "px",
+        "size": 0.55,
+        "sizes": []
+       }
+      },
+      "elements": [
+       {
+        "id": "072b352",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos de Tonificación",
+         "header_size": "h3",
+         "align": "left",
+         "title_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 34,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 27,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "2f47644",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Son clases pensadas para<strong> activar y fortalecer todo el cuerpo de forma global y equilibrada</strong>, pero <strong>sin sobrecargar.</strong></p><p>El objetivo es <strong>mejorar el tono muscular, la postura y la coordinación</strong>, trabajando con movimientos fluidos y controlados. Activa tu cuerpo, mejora tu postura y gana energía con nuestras clases de tonificación.</p><p>Ideal si quieres <strong>sentirte más fuerte, ágil y en equilibrio</strong> día a día.</p>",
+         "align": "left",
+         "text_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {}
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "faddeea",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "40",
+        "right": "40",
+        "bottom": "40",
+        "left": "40",
+        "isLinked": true
+       },
+       "css_classes": "activam-service",
+       "min_height": {
+        "unit": "px",
+        "size": 560,
+        "sizes": []
+       },
+       "min_height_mobile": {
+        "unit": "px",
+        "size": 460,
+        "sizes": []
+       },
+       "flex_justify_content": "flex-end",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInRight",
+       "background_background": "classic",
+       "background_image": {
+        "url": "{{media:grupos-pilates-mat.jpg}}",
+        "id": "{{id:grupos-pilates-mat.jpg}}",
+        "size": "",
+        "alt": "",
+        "source": "library"
+       },
+       "background_position": "center center",
+       "background_size": "cover",
+       "background_repeat": "no-repeat",
+       "background_overlay_background": "classic",
+       "background_overlay_color": "#1E1A17",
+       "background_overlay_opacity": {
+        "unit": "px",
+        "size": 0.55,
+        "sizes": []
+       }
+      },
+      "elements": [
+       {
+        "id": "d54bba4",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos de Pilates MAT",
+         "header_size": "h3",
+         "align": "left",
+         "title_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 34,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 27,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "d407750",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>El<strong> Pilates MAT </strong>es el Pilates en su forma más pura: trabajamos sobre la colchoneta, utilizando solo tu cuerpo y pequeños accesorios para mejorar la fuerza, la postura y la flexibilidad.</p><p>En estas clases te moverás de manera fluida y controlada, aprendiendo a<strong> activar tu centro (core), alinear la postura y respirar con conciencia.</strong> Cada ejercicio está pensado para equilibrar cuerpo y mente, liberar tensiones y mejorar la coordinación y la estabilidad.</p><p>Ideal para quienes buscan<strong> cuidarse y reconectar cuerpo y mente.</strong></p>",
+         "align": "left",
+         "text_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {}
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "2db7db3",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "40",
+        "right": "40",
+        "bottom": "40",
+        "left": "40",
+        "isLinked": true
+       },
+       "css_classes": "activam-service",
+       "min_height": {
+        "unit": "px",
+        "size": 560,
+        "sizes": []
+       },
+       "min_height_mobile": {
+        "unit": "px",
+        "size": 460,
+        "sizes": []
+       },
+       "flex_justify_content": "flex-end",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInLeft",
+       "background_background": "classic",
+       "background_image": {
+        "url": "{{media:grupos-fuerza.jpg}}",
+        "id": "{{id:grupos-fuerza.jpg}}",
+        "size": "",
+        "alt": "",
+        "source": "library"
+       },
+       "background_position": "center center",
+       "background_size": "cover",
+       "background_repeat": "no-repeat",
+       "background_overlay_background": "classic",
+       "background_overlay_color": "#1E1A17",
+       "background_overlay_opacity": {
+        "unit": "px",
+        "size": 0.55,
+        "sizes": []
+       }
+      },
+      "elements": [
+       {
+        "id": "e2daef7",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos de Fuerza",
+         "header_size": "h3",
+         "align": "left",
+         "title_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 34,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 27,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "424b06c",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Estas sesiones están enfocadas a <strong>potenciar la masa muscular</strong>, con un trabajo más intenso y progresivo. Aquí se busca <strong>ganar fuerza, mejorar el rendimiento y tonificar de forma más profunda.</strong></p><p>Supera tus límites y descubre de lo que eres capaz. Entrena con material funcional, mejora tu rendimiento y <strong>potencia todo tu cuerpo</strong> con ejercicios seguros y eficaces.</p><p>Perfecto para quienes buscan<strong> retarse y ver resultados reales.</strong></p>",
+         "align": "left",
+         "text_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {}
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "7edeb56",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "40",
+        "right": "40",
+        "bottom": "40",
+        "left": "40",
+        "isLinked": true
+       },
+       "css_classes": "activam-service",
+       "min_height": {
+        "unit": "px",
+        "size": 560,
+        "sizes": []
+       },
+       "min_height_mobile": {
+        "unit": "px",
+        "size": 460,
+        "sizes": []
+       },
+       "flex_justify_content": "flex-end",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInRight",
+       "background_background": "classic",
+       "background_image": {
+        "url": "{{media:grupos-embarazadas.jpg}}",
+        "id": "{{id:grupos-embarazadas.jpg}}",
+        "size": "",
+        "alt": "",
+        "source": "library"
+       },
+       "background_position": "center center",
+       "background_size": "cover",
+       "background_repeat": "no-repeat",
+       "background_overlay_background": "classic",
+       "background_overlay_color": "#1E1A17",
+       "background_overlay_opacity": {
+        "unit": "px",
+        "size": 0.55,
+        "sizes": []
+       }
+      },
+      "elements": [
+       {
+        "id": "13fe6f2",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos Embarazadas",
+         "header_size": "h3",
+         "align": "left",
+         "title_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 34,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 27,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "1658bdf",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Sesiones seguras y adaptadas para <strong>acompañar el cuerpo durante el embarazo.</strong> Trabajamos la<strong> movilidad, la respiración, la fuerza del suelo pélvico y la conciencia postural</strong>, ayudando a aliviar molestias y prepararte para el parto.</p><p><strong> Un espacio tranquilo donde cuidarte y conectar con tu bebé se convierte en tu mejor rutina.</strong></p>",
+         "align": "left",
+         "text_color": "#FFFFFF",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {}
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e4602d1",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "40",
+    "right": "24",
+    "bottom": "90",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   }
+  },
+  "elements": [
+   {
+    "id": "cfc903b",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "column",
+     "padding": {
+      "unit": "px",
+      "top": "56",
+      "right": "56",
+      "bottom": "56",
+      "left": "56",
+      "isLinked": true
+     },
+     "padding_mobile": {
+      "unit": "px",
+      "top": "26",
+      "right": "26",
+      "bottom": "26",
+      "left": "26",
+      "isLinked": true
+     },
+     "border_radius": {
+      "unit": "px",
+      "top": "16",
+      "right": "16",
+      "bottom": "16",
+      "left": "16",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 14,
+      "column": "14",
+      "row": "14",
+      "isLinked": true
+     },
+     "css_classes": "activam-price",
+     "animation": "fadeInUp",
+     "background_background": "classic",
+     "background_color": "#FFFFFF"
+    },
+    "elements": [
+     {
+      "id": "23a46a5",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "title": "Grupos de Pilates Reformer",
+       "header_size": "h2",
+       "align": "left",
+       "typography_typography": "custom",
+       "typography_font_size": {
+        "unit": "px",
+        "size": 40,
+        "sizes": []
+       },
+       "typography_font_size_tablet": {
+        "unit": "px",
+        "size": 32,
+        "sizes": []
+       },
+       "typography_font_size_mobile": {
+        "unit": "px",
+        "size": 25,
+        "sizes": []
+       },
+       "__globals__": {
+        "title_color": "globals/colors?id=primary"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "3dc87f9",
+      "elType": "widget",
+      "widgetType": "divider",
+      "settings": {
+       "color": "#C1A78C",
+       "width": {
+        "unit": "%",
+        "size": 30,
+        "sizes": []
+       },
+       "align": "left",
+       "weight": {
+        "unit": "px",
+        "size": 1,
+        "sizes": []
+       },
+       "gap": {
+        "unit": "px",
+        "size": 10,
+        "sizes": []
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "4e2c3bb",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "row",
+       "flex_wrap": "wrap",
+       "flex_direction_mobile": "column",
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+       },
+       "flex_gap": {
+        "unit": "px",
+        "size": 20,
+        "column": "20",
+        "row": "20",
+        "isLinked": true
+       },
+       "flex_justify_content": "space-between"
+      },
+      "elements": [
+       {
+        "id": "d9bf83e",
+        "elType": "container",
+        "isInner": true,
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "column",
+         "width": {
+          "unit": "%",
+          "size": 31.5,
+          "sizes": []
+         },
+         "width_mobile": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+         }
+        },
+        "elements": [
+         {
+          "id": "97048b8",
+          "elType": "widget",
+          "widgetType": "image",
+          "settings": {
+           "image": {
+            "url": "{{media:reformer-esencial.jpg}}",
+            "id": "{{id:reformer-esencial.jpg}}",
+            "size": "",
+            "alt": "",
+            "source": "library"
+           },
+           "image_size": "large",
+           "width": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           },
+           "image_border_radius": {
+            "unit": "px",
+            "top": "14",
+            "right": "14",
+            "bottom": "14",
+            "left": "14",
+            "isLinked": true
+           },
+           "_css_classes": "activam-zoom"
+          },
+          "elements": []
+         }
+        ]
+       },
+       {
+        "id": "acb8dd3",
+        "elType": "container",
+        "isInner": true,
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "column",
+         "width": {
+          "unit": "%",
+          "size": 31.5,
+          "sizes": []
+         },
+         "width_mobile": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+         }
+        },
+        "elements": [
+         {
+          "id": "96e03d6",
+          "elType": "widget",
+          "widgetType": "image",
+          "settings": {
+           "image": {
+            "url": "{{media:reformer-vital.jpg}}",
+            "id": "{{id:reformer-vital.jpg}}",
+            "size": "",
+            "alt": "",
+            "source": "library"
+           },
+           "image_size": "large",
+           "width": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           },
+           "image_border_radius": {
+            "unit": "px",
+            "top": "14",
+            "right": "14",
+            "bottom": "14",
+            "left": "14",
+            "isLinked": true
+           },
+           "_css_classes": "activam-zoom"
+          },
+          "elements": []
+         }
+        ]
+       },
+       {
+        "id": "aafc54d",
+        "elType": "container",
+        "isInner": true,
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "column",
+         "width": {
+          "unit": "%",
+          "size": 31.5,
+          "sizes": []
+         },
+         "width_mobile": {
+          "unit": "%",
+          "size": 100,
+          "sizes": []
+         },
+         "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+         }
+        },
+        "elements": [
+         {
+          "id": "497e9cd",
+          "elType": "widget",
+          "widgetType": "image",
+          "settings": {
+           "image": {
+            "url": "{{media:reformer-training.jpg}}",
+            "id": "{{id:reformer-training.jpg}}",
+            "size": "",
+            "alt": "",
+            "source": "library"
+           },
+           "image_size": "large",
+           "width": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           },
+           "image_border_radius": {
+            "unit": "px",
+            "top": "14",
+            "right": "14",
+            "bottom": "14",
+            "left": "14",
+            "isLinked": true
+           },
+           "_css_classes": "activam-zoom"
+          },
+          "elements": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "02e391d",
+      "elType": "widget",
+      "widgetType": "spacer",
+      "settings": {
+       "space": {
+        "unit": "px",
+        "size": 10,
+        "sizes": []
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "d1a8818",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "settings": {
+       "editor": "<p>Entrena con el <strong>equipamiento Reformer </strong>y vive una experiencia dinámica y personalizada. El trabajo con muelles y resistencias permite<strong> mejorar la fuerza, el control, la felxibilidad y la movilidad</strong>, adaptándose a cada cuerpo y necesidad.<br/> Perfecto para quienes buscan<strong> resultados visibles, movimiento consciente y bienestar profundo.</strong></p><p>Una experiencia única de entrenamiento y bienestar.<br/> En Activa’M Pilates Training tenemos diferents grupos de Pilates Reformer que te ayudarán a conseguir tus objetivos.</p><p><span style=\"text-decoration:underline\"><strong>· REFORMER ESENCIAL</strong></span><br/> Pensada para quienes buscan <strong>moverse con calma, mejorar su movilidad y cuidar su cuerpo sin sobrecargas.</strong><br/> En este grupo el objetivo es<strong> recuperar la conexión corporal</strong>, trabajar la postura y fortalecer suavemente la musculatura profunda.<br/> Perfecta para personas que:<br/> - Tienen <strong>menos experiencia</strong> en Reformer o en ejercicio físico. <br/> - Buscan mantener la<strong> movilidad, equilibrio y bienestar.</strong> <br/> - Prefieren un ritmo más tranquilo, con atención al detalle y control del movimiento.<br/> <em> Ideal para personas con menor movilidad o para quienes quieren entrenar sin prisa, escuchando su cuerpo.</em></p><p><span style=\"text-decoration:underline\"><strong> · REFORMER VITAL</strong><br/></span> Nuestro grupo<strong> más equilibrado y versátil.</strong><br/> Aquí trabajamos la fuerza, el control y la flexibilidad en un nivel intermedio, combinando ejercicios fluidos con retos progresivos.<br/> El objetivo es <strong>mantener un cuerpo activo, fuerte y funcional</strong>, mejorando la postura y la estabilidad sin perder la sensación de bienestar.<br/> Perfecto para quienes:<br/> - Ya tienen experiencia con Pilates o entrenamiento funcional. <br/> - Buscan<strong> una rutina completa y dinámica.</strong><br/> - Quieren <strong>mantenerse en forma </strong>y sentirse ágiles en su día a día.<br/> <em>Vitalidad, control y energía en cada movimiento.</em></p><p><span style=\"text-decoration:underline\"><strong>· REFORMER TRAINING</strong></span><br/> Una clase pensada para<strong> retarte y fortalecer tu cuerpo desde el control y la precisión del método Pilates.</strong><br/> Aquí el objetivo es<strong> mejorar la fuerza, la estabilidad y el equilibrio</strong>, incorporando<strong> resistencias, distintos materiales y trabajo asimétrico.</strong><br/> Cada sesión propone un <strong>reto diferente</strong>, combinando ejercicios clásicos del Reformer con adaptaciones orientadas a <strong>desarrollar potencia, fuerza y conciencia corporal.</strong><br/> - Buscan <strong>un entrenamiento más exigente.</strong><br/> - Quieren <strong>tonificar, ganar fuerza y mejorar su rendimiento.</strong> <br/> - Ya dominan los principios básicos del Reformer. <br/> <em> Entrenamiento, energía y control al máximo nivel. </em></p>",
+       "align": "left",
+       "__globals__": {
+        "typography_typography": "globals/typography?id=text",
+        "text_color": "globals/colors?id=text"
+       }
+      },
+      "elements": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fda573e",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center",
+   "background_background": "classic",
+   "background_color": "#E9E4DE"
+  },
+  "elements": [
+   {
+    "id": "5d3caa1",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Tarifas Activa’M Pilates Training",
+     "header_size": "h2",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 44,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 35,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 27,
+      "sizes": []
+     },
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "70b74d6",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<p style=\"text-align:center\">En Activa’M creemos en el movimiento consciente, personalizado y de calidad. Por eso, ofrecemos distintos tipos de grupos para que encuentres el que mejor se adapta a ti, tu ritmo y tus objetivos.</p>",
+     "align": "center",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_element_width": "initial",
+     "_element_custom_width": {
+      "unit": "px",
+      "size": 760,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "5f45e55",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 16,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "70a5a15",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 24,
+      "column": "24",
+      "row": "24",
+      "isLinked": true
+     },
+     "flex_justify_content": "space-between",
+     "flex_align_items": "stretch"
+    },
+    "elements": [
+     {
+      "id": "761c22d",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "44",
+        "right": "44",
+        "bottom": "44",
+        "left": "44",
+        "isLinked": true
+       },
+       "css_classes": "activam-price",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "flex_gap": {
+        "unit": "px",
+        "size": 8,
+        "column": "8",
+        "row": "8",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 0,
+       "background_background": "classic",
+       "background_color": "#FFFFFF"
+      },
+      "elements": [
+       {
+        "id": "05d157c",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "👉 Sesión de prueba: 12 €",
+         "header_size": "p",
+         "align": "left",
+         "title_color": "#9D7E5E",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 11,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "typography_font_weight": "500"
+        },
+        "elements": []
+       },
+       {
+        "id": "4211bb3",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos de Tonificación, de Fuerza y Pilates MAT",
+         "header_size": "h3",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 30,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 24,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "a5b09b3",
+        "elType": "widget",
+        "widgetType": "divider",
+        "settings": {
+         "color": "#C1A78C",
+         "width": {
+          "unit": "%",
+          "size": 30,
+          "sizes": []
+         },
+         "align": "left",
+         "weight": {
+          "unit": "px",
+          "size": 1,
+          "sizes": []
+         },
+         "gap": {
+          "unit": "px",
+          "size": 10,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "c8f9708",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "settings": {
+         "icon_list": [
+          {
+           "_id": "b3518a2",
+           "text": "1 sesión a la semana: 48 €/mes",
+           "selected_icon": {
+            "value": "fas fa-check",
+            "library": "fa-solid"
+           }
+          },
+          {
+           "_id": "0b7b529",
+           "text": "2 sesiones a la semana: 86 €/mes",
+           "selected_icon": {
+            "value": "fas fa-check",
+            "library": "fa-solid"
+           }
+          }
+         ],
+         "icon_color": "#C1A78C",
+         "text_color": "#27282C",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Poppins",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "space_between": {
+          "unit": "px",
+          "size": 12,
+          "sizes": []
+         },
+         "icon_size": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "e30fddc",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Entrenamientos en grupos máximo de 8 personas, donde trabajamos la postura, la fuerza y la estabilidad con un enfoque funcional y consciente.</p>",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {
+          "text_color": "globals/colors?id=text"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "072b64b",
+        "elType": "widget",
+        "widgetType": "spacer",
+        "settings": {
+         "space": {
+          "unit": "px",
+          "size": 6,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "02c9358",
+        "elType": "widget",
+        "widgetType": "button",
+        "settings": {
+         "text": "Reservar sesión de prueba",
+         "link": {
+          "url": "{{page:contacto}}",
+          "is_external": "",
+          "nofollow": "",
+          "custom_attributes": ""
+         },
+         "align": "left",
+         "size": "md",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 3,
+          "sizes": []
+         },
+         "border_radius": {
+          "unit": "px",
+          "top": "8",
+          "right": "8",
+          "bottom": "8",
+          "left": "8",
+          "isLinked": true
+         },
+         "text_padding": {
+          "unit": "px",
+          "top": "16",
+          "right": "34",
+          "bottom": "16",
+          "left": "34",
+          "isLinked": false
+         },
+         "button_text_color": "#FFFFFF",
+         "button_background_hover_color": "#9D7E5E",
+         "hover_animation": "float",
+         "__globals__": {
+          "background_color": "globals/colors?id=accent"
+         }
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "e271387",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "width": {
+        "unit": "%",
+        "size": 48.5,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "44",
+        "right": "44",
+        "bottom": "44",
+        "left": "44",
+        "isLinked": true
+       },
+       "css_classes": "activam-price",
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "28",
+        "bottom": "28",
+        "left": "28",
+        "isLinked": true
+       },
+       "flex_gap": {
+        "unit": "px",
+        "size": 8,
+        "column": "8",
+        "row": "8",
+        "isLinked": true
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "16",
+        "right": "16",
+        "bottom": "16",
+        "left": "16",
+        "isLinked": true
+       },
+       "animation": "fadeInUp",
+       "animation_delay": 150,
+       "background_background": "classic",
+       "background_color": "#FFFFFF"
+      },
+      "elements": [
+       {
+        "id": "a7c7fe8",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "👉 Sesión de prueba: 25 € · Matrícula obligatoria solo para los grupos de Reformer: 20 €",
+         "header_size": "p",
+         "align": "left",
+         "title_color": "#9D7E5E",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 11,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "typography_font_weight": "500"
+        },
+        "elements": []
+       },
+       {
+        "id": "85fb0e2",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Grupos de Pilates Reformer",
+         "header_size": "h3",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 30,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 24,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 22,
+          "sizes": []
+         },
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "6ff9b0b",
+        "elType": "widget",
+        "widgetType": "divider",
+        "settings": {
+         "color": "#C1A78C",
+         "width": {
+          "unit": "%",
+          "size": 30,
+          "sizes": []
+         },
+         "align": "left",
+         "weight": {
+          "unit": "px",
+          "size": 1,
+          "sizes": []
+         },
+         "gap": {
+          "unit": "px",
+          "size": 10,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "a66a116",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "settings": {
+         "icon_list": [
+          {
+           "_id": "d6d9e8c",
+           "text": "1 sesión a la semana: 85 €/mes",
+           "selected_icon": {
+            "value": "fas fa-check",
+            "library": "fa-solid"
+           }
+          },
+          {
+           "_id": "085b75a",
+           "text": "2 sesiones a la semana: 165 €/mes",
+           "selected_icon": {
+            "value": "fas fa-check",
+            "library": "fa-solid"
+           }
+          }
+         ],
+         "icon_color": "#C1A78C",
+         "text_color": "#27282C",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Poppins",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 18,
+          "sizes": []
+         },
+         "space_between": {
+          "unit": "px",
+          "size": 12,
+          "sizes": []
+         },
+         "icon_size": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "ec21bf5",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Entrenamientos personalizados en máquinas Reformer, donde trabajamos fuerza, control, equilibrio y movilidad.</p>",
+         "align": "left",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.7,
+          "sizes": []
+         },
+         "__globals__": {
+          "text_color": "globals/colors?id=text"
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "5c10b59",
+        "elType": "widget",
+        "widgetType": "spacer",
+        "settings": {
+         "space": {
+          "unit": "px",
+          "size": 6,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "b264357",
+        "elType": "widget",
+        "widgetType": "button",
+        "settings": {
+         "text": "Reservar sesión de prueba",
+         "link": {
+          "url": "{{page:contacto}}",
+          "is_external": "",
+          "nofollow": "",
+          "custom_attributes": ""
+         },
+         "align": "left",
+         "size": "md",
+         "typography_typography": "custom",
+         "typography_font_family": "Poppins",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 3,
+          "sizes": []
+         },
+         "border_radius": {
+          "unit": "px",
+          "top": "8",
+          "right": "8",
+          "bottom": "8",
+          "left": "8",
+          "isLinked": true
+         },
+         "text_padding": {
+          "unit": "px",
+          "top": "16",
+          "right": "34",
+          "bottom": "16",
+          "left": "34",
+          "isLinked": false
+         },
+         "button_text_color": "#FFFFFF",
+         "button_background_hover_color": "#9D7E5E",
+         "hover_animation": "float",
+         "__globals__": {
+          "background_color": "globals/colors?id=accent"
+         }
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

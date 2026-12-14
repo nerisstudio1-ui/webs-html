@@ -1,0 +1,581 @@
+[
+ {
+  "id": "337553b",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "90",
+    "right": "24",
+    "bottom": "70",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "56",
+    "right": "20",
+    "bottom": "40",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 6,
+    "column": "6",
+    "row": "6",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center",
+   "background_background": "classic",
+   "background_color": "#E9E4DE"
+  },
+  "elements": [
+   {
+    "id": "75d0d5c",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Clases en grupos reducidos",
+     "header_size": "p",
+     "align": "center",
+     "title_color": "#9D7E5E",
+     "typography_typography": "custom",
+     "typography_font_family": "Poppins",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 14,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 11,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 22,
+      "sizes": []
+     },
+     "typography_text_transform": "uppercase",
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "50889b6",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Horarios",
+     "header_size": "h1",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 56,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 45,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 35,
+      "sizes": []
+     },
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   }
+  ]
+ },
+ {
+  "id": "a8c2580",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center",
+   "background_background": "classic",
+   "background_color": "#FFFFFF"
+  },
+  "elements": [
+   {
+    "id": "f6e45fb",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Activa'M Reformer",
+     "header_size": "h2",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 40,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 32,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 25,
+      "sizes": []
+     },
+     "typography_text_transform": "uppercase",
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "f2b6f2d",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<p style=\"text-align:center\">Los grupos de Pilates Reformer funcionan con nuestra <strong>aplicación de reservas</strong>: verás el calendario mensual y podrás elegir los días y horarios que mejor te vayan, o anclar tu sesión fija semanal. Grupos de máximo 6 personas.</p>",
+     "align": "center",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_element_width": "initial",
+     "_element_custom_width": {
+      "unit": "px",
+      "size": 760,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "c0b96ea",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 10,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "43e4c35",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<table><thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr></thead><tbody><tr><td>09:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>10:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>18:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>19:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>",
+     "align": "left",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_css_classes": "activam-schedule",
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   }
+  ]
+ },
+ {
+  "id": "cb93398",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "100",
+    "right": "24",
+    "bottom": "100",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center"
+  },
+  "elements": [
+   {
+    "id": "29a1d76",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "Activa'M Pilates MAT · Tono · Fuerza",
+     "header_size": "h2",
+     "align": "center",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 40,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 32,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 25,
+      "sizes": []
+     },
+     "typography_text_transform": "uppercase",
+     "__globals__": {
+      "title_color": "globals/colors?id=primary"
+     },
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   },
+   {
+    "id": "c98c5cd",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<p style=\"text-align:center\">Los grupos de Pilates MAT, Tonificación y Fuerza son <strong>grupos cerrados</strong>: asistes siempre el mismo día y a la misma hora, con un máximo de 8 personas.</p>",
+     "align": "center",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_element_width": "initial",
+     "_element_custom_width": {
+      "unit": "px",
+      "size": 760,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "7533d8b",
+    "elType": "widget",
+    "widgetType": "spacer",
+    "settings": {
+     "space": {
+      "unit": "px",
+      "size": 10,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "8aecb59",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "editor": "<table><thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr></thead><tbody><tr><td>09:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>17:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>18:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>19:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>",
+     "align": "left",
+     "__globals__": {
+      "typography_typography": "globals/typography?id=text",
+      "text_color": "globals/colors?id=text"
+     },
+     "_css_classes": "activam-schedule",
+     "_animation": "fadeInUp"
+    },
+    "elements": []
+   }
+  ]
+ },
+ {
+  "id": "90c98f6",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "padding": {
+    "unit": "px",
+    "top": "70",
+    "right": "24",
+    "bottom": "70",
+    "left": "24",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "64",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "isLinked": false
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 20,
+    "column": "20",
+    "row": "20",
+    "isLinked": true
+   },
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_align_items": "center",
+   "background_background": "classic",
+   "__globals__": {
+    "background_color": "globals/colors?id=accent"
+   }
+  },
+  "elements": [
+   {
+    "id": "4cb557b",
+    "elType": "widget",
+    "widgetType": "heading",
+    "settings": {
+     "title": "¿Quieres saber si hay plaza en tu horario?",
+     "header_size": "h3",
+     "align": "center",
+     "title_color": "#FFFFFF",
+     "typography_typography": "custom",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 34,
+      "sizes": []
+     },
+     "typography_font_size_tablet": {
+      "unit": "px",
+      "size": 27,
+      "sizes": []
+     },
+     "typography_font_size_mobile": {
+      "unit": "px",
+      "size": 22,
+      "sizes": []
+     }
+    },
+    "elements": []
+   },
+   {
+    "id": "95f362f",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_wrap": "wrap",
+     "flex_direction_mobile": "column",
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": true
+     },
+     "flex_gap": {
+      "unit": "px",
+      "size": 14,
+      "column": "14",
+      "row": "14",
+      "isLinked": true
+     },
+     "flex_justify_content": "center",
+     "flex_align_items_mobile": "center"
+    },
+    "elements": [
+     {
+      "id": "ffe2439",
+      "elType": "widget",
+      "widgetType": "button",
+      "settings": {
+       "text": "Escríbenos por WhatsApp",
+       "link": {
+        "url": "{{whatsapp}}",
+        "is_external": "on",
+        "nofollow": "",
+        "custom_attributes": ""
+       },
+       "align": "left",
+       "size": "md",
+       "typography_typography": "custom",
+       "typography_font_family": "Poppins",
+       "typography_font_size": {
+        "unit": "px",
+        "size": 14,
+        "sizes": []
+       },
+       "typography_letter_spacing": {
+        "unit": "px",
+        "size": 3,
+        "sizes": []
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "8",
+        "right": "8",
+        "bottom": "8",
+        "left": "8",
+        "isLinked": true
+       },
+       "text_padding": {
+        "unit": "px",
+        "top": "16",
+        "right": "34",
+        "bottom": "16",
+        "left": "34",
+        "isLinked": false
+       },
+       "button_text_color": "#FFFFFF",
+       "button_background_hover_color": "#FFFFFF",
+       "hover_animation": "float",
+       "background_color": "rgba(255,255,255,0)",
+       "border_border": "solid",
+       "border_width": {
+        "unit": "px",
+        "top": "1",
+        "right": "1",
+        "bottom": "1",
+        "left": "1",
+        "isLinked": true
+       },
+       "border_color": "#FFFFFF",
+       "hover_color": "#27282C",
+       "selected_icon": {
+        "value": "fab fa-whatsapp",
+        "library": "fa-brands"
+       },
+       "icon_indent": {
+        "unit": "px",
+        "size": 10,
+        "sizes": []
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "402ed65",
+      "elType": "widget",
+      "widgetType": "button",
+      "settings": {
+       "text": "Formulario de contacto",
+       "link": {
+        "url": "{{page:contacto}}",
+        "is_external": "",
+        "nofollow": "",
+        "custom_attributes": ""
+       },
+       "align": "left",
+       "size": "md",
+       "typography_typography": "custom",
+       "typography_font_family": "Poppins",
+       "typography_font_size": {
+        "unit": "px",
+        "size": 14,
+        "sizes": []
+       },
+       "typography_letter_spacing": {
+        "unit": "px",
+        "size": 3,
+        "sizes": []
+       },
+       "border_radius": {
+        "unit": "px",
+        "top": "8",
+        "right": "8",
+        "bottom": "8",
+        "left": "8",
+        "isLinked": true
+       },
+       "text_padding": {
+        "unit": "px",
+        "top": "16",
+        "right": "34",
+        "bottom": "16",
+        "left": "34",
+        "isLinked": false
+       },
+       "button_text_color": "#FFFFFF",
+       "button_background_hover_color": "#FFFFFF",
+       "hover_animation": "float",
+       "background_color": "rgba(255,255,255,0)",
+       "border_border": "solid",
+       "border_width": {
+        "unit": "px",
+        "top": "1",
+        "right": "1",
+        "bottom": "1",
+        "left": "1",
+        "isLinked": true
+       },
+       "border_color": "#FFFFFF",
+       "hover_color": "#27282C"
+      },
+      "elements": []
+     }
+    ]
+   }
+  ]
+ }
+]
