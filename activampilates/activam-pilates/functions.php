@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACTIVAM_VERSION', '1.1.0' );
+define( 'ACTIVAM_VERSION', '1.2.0' );
 define( 'ACTIVAM_DIR', get_template_directory() );
 define( 'ACTIVAM_URI', get_template_directory_uri() );
 
 require_once ACTIVAM_DIR . '/inc/customizer.php';
 require_once ACTIVAM_DIR . '/inc/template-tags.php';
 require_once ACTIVAM_DIR . '/inc/importer.php';
+require_once ACTIVAM_DIR . '/inc/instagram.php';
 
 /**
  * Configuración básica del tema.

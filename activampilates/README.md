@@ -58,6 +58,19 @@ No borra nada. Si ya existe una página con el mismo nombre, crea la nueva al la
 - `activam-schedule`: tabla de horarios.
 - `activam-faq`: pregunta desplegable (bloque Detalles).
 
+## Instagram automático
+
+La sección "Síguenos en Instagram" de la portada (bloque *Código corto* con `[activam_instagram]`) muestra las últimas publicaciones de la cuenta y se actualiza sola cada hora.
+
+1. Ve a **Apariencia → Instagram**.
+2. Pega el token de la cuenta. La misma página explica cómo conseguirlo, y solo hace falta una vez. El tema renueva el token cada semana, así que no caduca.
+3. Elige cuántas publicaciones mostrar (4, 8 o 12).
+   - También puedes usar `[activam_instagram numero="8"]` en cualquier página.
+
+- **Alternativa sin token:** instala el plugin gratuito *Smash Balloon Social Photo Feed* y conecta la cuenta allí. El tema lo usa automáticamente.
+- **Antes de conectar nada:** se ven vídeos de muestra, y solo el administrador ve un aviso.
+- **Si Instagram falla:** se siguen mostrando las últimas publicaciones que se cargaron bien.
+
 ## Pendiente de completar
 
 - **Feed de Instagram**: en la web original, debajo de los testimonios hay un feed de Instagram hecho con un plugin (Trustindex). En el tema ese espacio lleva cuatro vídeos de las clases. Si instalas un plugin de feed, sustituye ese bloque por un bloque *Shortcode* con su código.
