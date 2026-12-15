@@ -24,7 +24,7 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -37,6 +37,7 @@ REWORDS = {
         ("que se basa únicamente en masajes y tratamientos pasivos", "que a menudo se centra en masajes y tratamientos pasivos"),
         ("para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?", "para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema."),
         ("eliminar ese dolor de espalda", "aliviar ese dolor de espalda"),
+        ("Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado", "En la mayoría de los casos, sí, pero primero valoramos el tuyo. El entrenamiento de fuerza adaptado"),
     ],
     "ca": [
         ("és l'eina més eficaç per eliminar el mal d'esquena crònic", "és una de les eines més eficaces per reduir el mal d'esquena crònic"),
@@ -44,6 +45,7 @@ REWORDS = {
         ("que es basa únicament en massatges i tractaments passius", "que sovint se centra en massatges i tractaments passius"),
         ("perquè el dolor no torni. És l'única manera de solucionar el problema. Vols un resultat de debò?", "per reduir el risc que el dolor torni. És la manera més duradora d'abordar el problema."),
         ("eliminar aquest mal d'esquena", "alleujar aquest mal d'esquena"),
+        ("Sí, totalment. De fet, l'entrenament de força adaptat", "En la majoria de casos, sí, però primer valorem el teu. L'entrenament de força adaptat"),
     ],
 }
 
@@ -368,7 +370,7 @@ def fragments(lang):
               f'{B.ICONS["wa_icon"]} {t["cta_short"]}</a>')
     jsonld = json.dumps(json.loads(B.jsonld(t, lang)), ensure_ascii=False)
     # El bloque Código corto pasa la salida por wpautop: sin saltos de línea no añade <p> ni <br>.
-    return {"form": form.replace("\n", ""), "float": float_.replace("\n", ""), "jsonld": jsonld}
+    return {"form": form.replace("\n", ""), "float": float_.replace("\n", ""), "jsonld": jsonld, "wa": wa["wa_general"]}
 
 
 def fragments_php():
@@ -419,14 +421,16 @@ def redirects():
                "nutricion": es["id_nutri"], "preguntas-frecuentes": es["id_faq"], "faq": es["id_faq"],
                "contacto": es["id_contact"], "contactar": es["id_contact"], "cita": es["id_book"],
                "pide-cita": es["id_book"], "reservar": es["id_book"], "como-funciona": es["id_how"],
-               "opiniones": "", "inicio": "", "home": "", "entrenamiento-en-grupo": "", "pilates": ""},
+               "opiniones": "", "inicio": "", "home": "", "entrenamiento-en-grupo": PILATES, "entrenamientos-en-grupo": PILATES,
+               "entrenamientos-grupales": PILATES, "grupos": PILATES, "pilates": PILATES, "clases-de-pilates": PILATES},
         "ca": {"nosaltres": ca["id_about"], "qui-som": ca["id_about"], "serveis": ca["id_services"],
                "entrenament-personal": ca["id_pt"], "entrenador-personal": ca["id_pt"], "rehabilitacio": ca["id_rehab"],
                "fisioterapia": ca["id_rehab"], "readaptacio": ca["id_rehab"], "nutricio": ca["id_nutri"],
                "preguntes-frequents": ca["id_faq"], "faq": ca["id_faq"], "contacte": ca["id_contact"],
                "contacta": ca["id_contact"], "contactar": ca["id_contact"], "cita": ca["id_book"],
                "demana-cita": ca["id_book"], "com-funciona": ca["id_how"], "opinions": "", "inici": "",
-               "entrenament-en-grup": "", "pilates": ""},
+               "entrenament-en-grup": PILATES, "entrenaments-en-grup": PILATES,
+               "grups": PILATES, "pilates": PILATES, "classes-de-pilates": PILATES},
     }
     # Páginas legales antiguas -> índice de la página legal (0 aviso, 1 privacidad, 2 cookies)
     legal = {"es": {"aviso-legal": "0", "politica-de-privacidad": "1", "privacy-policy": "1", "privacidad": "1",
@@ -629,6 +633,31 @@ add_filter( 'language_attributes', function ( $output ) {
 	return $output;
 } );
 
+// hreflang: Google sabe que la portada en castellano y la catalana son la misma página en dos idiomas.
+add_action( 'wp_head', function () {
+	$id  = get_queried_object_id();
+	$ids = array( 'es' => activam_pagina_idioma( 'es' ), 'ca' => activam_pagina_idioma( 'ca' ) );
+	if ( ! is_page() || ! $id || ! in_array( $id, $ids, true ) || ! $ids['es'] || ! $ids['ca'] ) {
+		return;
+	}
+	foreach ( array( 'es', 'ca' ) as $l ) {
+		echo '<link rel="alternate" hreflang="' . $l . '" href="' . esc_url( activam_url_idioma( $l ) ) . '">' . "\n";
+	}
+	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( home_url( '/' ) ) . '">' . "\n";
+}, 2 );
+
+// Aviso en el escritorio: WPML sobra con este tema (los idiomas los lleva el tema) y cambia la portada
+// según el idioma, de modo que el botón CA acaba en castellano.
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'activate_plugins' ) || ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
+		return;
+	}
+	echo '<div class="notice notice-warning"><p><strong>Tema Activa\'M:</strong> el plugin <strong>WPML</strong> está activo. '
+		. 'Este tema ya gestiona el castellano y el catalán, y WPML cambia la portada según el idioma del navegador, '
+		. 'así que el botón CA puede acabar en castellano. Desactiva <em>WPML Multilingual CMS</em> y <em>WPML CMS Nav</em> '
+		. 'en Plugins y purga la caché.</p></div>';
+} );
+
 /* ------------------------------------------------------------------ enlaces */
 
 // Botones ES / CA: llevan a la otra portada o, en una página legal, a la misma página en el otro idioma.
@@ -688,6 +717,15 @@ add_filter( 'render_block_core/template-part', function ( $html ) {
 	) );
 } );
 
+// Un botón que dice "WhatsApp" abre siempre WhatsApp (si en el editor apunta a un ancla, se corrige al pintar).
+add_filter( 'render_block_core/button', function ( $html ) {
+	if ( false === stripos( wp_strip_all_tags( $html ), 'whatsapp' ) || ! preg_match( '#href="\#[^"]*"#', $html ) ) {
+		return $html;
+	}
+	$wa = activam_pieza( 'wa' );
+	return preg_replace( '#href="\#[^"]*"#', 'href="' . esc_url( $wa ) . '" target="_blank" rel="noreferrer noopener"', $html, 1 );
+} );
+
 /* ------------------------------------------------------------------ web antigua y 404 */
 
 // Direcciones de la web antigua (/contacto/, /ca/contacte/, /nosotros/...): redirección 301 a su apartado.
@@ -710,6 +748,10 @@ add_action( 'template_redirect', function () {
 		}
 		if ( isset( $r['ancla'][ $l ][ $slug ] ) ) {
 			$ancla   = $r['ancla'][ $l ][ $slug ];
+			if ( 0 === strpos( $ancla, 'https://' ) ) {
+				wp_redirect( $ancla, 301, "Activa'M" ); // web externa (Activa'M Pilates)
+				exit;
+			}
 			$destino = activam_url_idioma( $l ) . ( $ancla ? '#' . $ancla : '' );
 			break;
 		}
@@ -893,7 +935,28 @@ add_action( 'wp_head', function () {
 } );
 """
 
-JS = r"""// Formulario de cita: compone el mensaje y abre WhatsApp.
+JS = r"""// "Configurar cookies": abre el panel de CookieYes. Si CookieYes no está activo, el enlace se oculta.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.cky-banner-element');
+  if (!a) return;
+  e.preventDefault();
+  if (typeof window.revisitCkyConsent === 'function') { window.revisitCkyConsent(); return; }
+  var b = document.querySelector('.cky-btn-revisit, [data-cky-tag="revisit-consent"]');
+  if (b) b.click();
+});
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var hay = typeof window.revisitCkyConsent === 'function' || document.querySelector('.cky-consent-container, .cky-btn-revisit-wrapper, .cky-modal');
+    if (hay) return;
+    document.querySelectorAll('a.cky-banner-element').forEach(function (a) {
+      var prev = a.previousSibling;
+      if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s*·\s*$/, ' ');
+      a.remove();
+    });
+  }, 2500);
+});
+
+// Formulario de cita: compone el mensaje y abre WhatsApp.
 document.querySelectorAll('form.book').forEach(function (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();

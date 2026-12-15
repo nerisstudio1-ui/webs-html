@@ -486,7 +486,7 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Tengo dolor de espalda o una hernia, ¿puedo hacer entrenamiento de fuerza?</summary><!-- wp:paragraph -->
-<p>Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado es una de las herramientas más eficaces para reducir el dolor de espalda crónico y proteger la columna si tienes una hernia discal, protrusión o lumbago. En Activa'M no te daremos una tabla genérica: nuestros fisioterapeutas y entrenadores especializados diseñan ejercicios específicos para reforzar la musculatura del core y la espalda de forma segura y progresiva, para que recuperes calidad de vida.</p>
+<p>En la mayoría de los casos, sí, pero primero valoramos el tuyo. El entrenamiento de fuerza adaptado es una de las herramientas más eficaces para reducir el dolor de espalda crónico y proteger la columna si tienes una hernia discal, protrusión o lumbago. En Activa'M no te daremos una tabla genérica: nuestros fisioterapeutas y entrenadores especializados diseñan ejercicios específicos para reforzar la musculatura del core y la espalda de forma segura y progresiva, para que recuperes calidad de vida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->

@@ -55,7 +55,6 @@ PAGES = {
             ("p", "Son pequeños archivos que una web guarda en tu navegador para funcionar o para recordar información sobre tu visita."),
             ("h", "Cookies necesarias (siempre activas)"),
             ("p", "<strong>cookieyes-consent</strong> (CookieYes): guarda lo que has elegido en el aviso de cookies. Dura 1 año."),
-            ("p", "<strong>wp-wpml_current_language</strong> (WordPress / WPML): recuerda el idioma de la web. Dura la sesión."),
             ("p", "Además, WordPress crea cookies de sesión solo cuando un administrador entra en el escritorio."),
             ("h", "Cookies de análisis (solo si las aceptas)"),
             ("p", "<strong>_ga</strong> y <strong>_ga_*</strong> (Google Analytics, de Google Ireland Ltd.): cuentan visitas y "
@@ -102,7 +101,6 @@ PAGES = {
             ("p", "Són petits fitxers que un web desa al teu navegador per funcionar o per recordar informació sobre la teva visita."),
             ("h", "Galetes necessàries (sempre actives)"),
             ("p", "<strong>cookieyes-consent</strong> (CookieYes): desa el que has triat a l'avís de galetes. Dura 1 any."),
-            ("p", "<strong>wp-wpml_current_language</strong> (WordPress / WPML): recorda l'idioma del web. Dura la sessió."),
             ("p", "A més, WordPress crea galetes de sessió només quan un administrador entra a l'escriptori."),
             ("h", "Galetes d'anàlisi (només si les acceptes)"),
             ("p", "<strong>_ga</strong> i <strong>_ga_*</strong> (Google Analytics, de Google Ireland Ltd.): compten visites i "

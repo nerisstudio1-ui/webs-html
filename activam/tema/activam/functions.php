@@ -148,6 +148,31 @@ add_filter( 'language_attributes', function ( $output ) {
 	return $output;
 } );
 
+// hreflang: Google sabe que la portada en castellano y la catalana son la misma página en dos idiomas.
+add_action( 'wp_head', function () {
+	$id  = get_queried_object_id();
+	$ids = array( 'es' => activam_pagina_idioma( 'es' ), 'ca' => activam_pagina_idioma( 'ca' ) );
+	if ( ! is_page() || ! $id || ! in_array( $id, $ids, true ) || ! $ids['es'] || ! $ids['ca'] ) {
+		return;
+	}
+	foreach ( array( 'es', 'ca' ) as $l ) {
+		echo '<link rel="alternate" hreflang="' . $l . '" href="' . esc_url( activam_url_idioma( $l ) ) . '">' . "\n";
+	}
+	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( home_url( '/' ) ) . '">' . "\n";
+}, 2 );
+
+// Aviso en el escritorio: WPML sobra con este tema (los idiomas los lleva el tema) y cambia la portada
+// según el idioma, de modo que el botón CA acaba en castellano.
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'activate_plugins' ) || ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
+		return;
+	}
+	echo '<div class="notice notice-warning"><p><strong>Tema Activa\'M:</strong> el plugin <strong>WPML</strong> está activo. '
+		. 'Este tema ya gestiona el castellano y el catalán, y WPML cambia la portada según el idioma del navegador, '
+		. 'así que el botón CA puede acabar en castellano. Desactiva <em>WPML Multilingual CMS</em> y <em>WPML CMS Nav</em> '
+		. 'en Plugins y purga la caché.</p></div>';
+} );
+
 /* ------------------------------------------------------------------ enlaces */
 
 // Botones ES / CA: llevan a la otra portada o, en una página legal, a la misma página en el otro idioma.
@@ -207,6 +232,15 @@ add_filter( 'render_block_core/template-part', function ( $html ) {
 	) );
 } );
 
+// Un botón que dice "WhatsApp" abre siempre WhatsApp (si en el editor apunta a un ancla, se corrige al pintar).
+add_filter( 'render_block_core/button', function ( $html ) {
+	if ( false === stripos( wp_strip_all_tags( $html ), 'whatsapp' ) || ! preg_match( '#href="\#[^"]*"#', $html ) ) {
+		return $html;
+	}
+	$wa = activam_pieza( 'wa' );
+	return preg_replace( '#href="\#[^"]*"#', 'href="' . esc_url( $wa ) . '" target="_blank" rel="noreferrer noopener"', $html, 1 );
+} );
+
 /* ------------------------------------------------------------------ web antigua y 404 */
 
 // Direcciones de la web antigua (/contacto/, /ca/contacte/, /nosotros/...): redirección 301 a su apartado.
@@ -229,6 +263,10 @@ add_action( 'template_redirect', function () {
 		}
 		if ( isset( $r['ancla'][ $l ][ $slug ] ) ) {
 			$ancla   = $r['ancla'][ $l ][ $slug ];
+			if ( 0 === strpos( $ancla, 'https://' ) ) {
+				wp_redirect( $ancla, 301, "Activa'M" ); // web externa (Activa'M Pilates)
+				exit;
+			}
 			$destino = activam_url_idioma( $l ) . ( $ancla ? '#' . $ancla : '' );
 			break;
 		}

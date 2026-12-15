@@ -486,7 +486,7 @@
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Tinc mal d'esquena o una hèrnia, puc fer entrenament de força?</summary><!-- wp:paragraph -->
-<p>Sí, totalment. De fet, l'entrenament de força adaptat és una de les eines més eficaces per reduir el mal d'esquena crònic i protegir la columna si tens una hèrnia discal, protrusió o lumbàlgia. A Activa'M no et donarem una taula genèrica: els nostres fisioterapeutes i entrenadors especialitzats dissenyen exercicis específics per reforçar la musculatura del core i l'esquena de manera segura i progressiva, perquè recuperis qualitat de vida.</p>
+<p>En la majoria de casos, sí, però primer valorem el teu. L'entrenament de força adaptat és una de les eines més eficaces per reduir el mal d'esquena crònic i protegir la columna si tens una hèrnia discal, protrusió o lumbàlgia. A Activa'M no et donarem una taula genèrica: els nostres fisioterapeutes i entrenadors especialitzats dissenyen exercicis específics per reforçar la musculatura del core i l'esquena de manera segura i progressiva, perquè recuperis qualitat de vida.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
