@@ -37,32 +37,43 @@
 		onScroll();
 	}
 
-	// Carrusel sencillo para contenedores con la clase "activam-slider".
-	document.querySelectorAll( '.activam-slider' ).forEach( function ( slider ) {
+	// Carrusel con puntos: "activam-slider" (testimonios) y "activam-swipe" (beneficios, solo en móvil).
+	document.querySelectorAll( '.activam-slider, .activam-swipe' ).forEach( function ( slider ) {
 		var slides = Array.prototype.slice.call( slider.children );
 		if ( slides.length < 2 ) {
 			return;
 		}
 		var dots = document.createElement( 'div' );
-		dots.className = 'activam-dots';
+		dots.className = 'activam-dots' + ( slider.classList.contains( 'activam-swipe' ) ? ' activam-dots--mobile' : '' );
 		slides.forEach( function ( slide, i ) {
 			var b = document.createElement( 'button' );
 			b.type = 'button';
-			b.setAttribute( 'aria-label', 'Ir al testimonio ' + ( i + 1 ) );
+			b.setAttribute( 'aria-label', 'Ir al elemento ' + ( i + 1 ) );
 			b.addEventListener( 'click', function () {
-				slider.scrollTo( { left: slide.offsetLeft - slides[0].offsetLeft, behavior: 'smooth' } );
+				var left = slide.offsetLeft - slides[0].offsetLeft;
+				if ( slider.classList.contains( 'activam-swipe' ) ) {
+					left -= ( slider.clientWidth - slide.offsetWidth ) / 2 - ( slides[0].offsetLeft - slider.offsetLeft );
+				}
+				slider.scrollTo( { left: Math.max( 0, left ), behavior: 'smooth' } );
 			} );
 			dots.appendChild( b );
 		} );
 		slider.parentNode.insertBefore( dots, slider.nextSibling );
 		var update = function () {
-			var w = slides[0].offsetWidth || 1;
-			var i = Math.round( slider.scrollLeft / w );
+			var center = slider.scrollLeft + slider.clientWidth / 2;
+			var best = 0, dist = Infinity;
+			slides.forEach( function ( s, n ) {
+				var c = s.offsetLeft - slider.offsetLeft + s.offsetWidth / 2;
+				var d = Math.abs( c - center );
+				if ( d < dist ) { dist = d; best = n; }
+			} );
+			if ( slider.scrollLeft < 4 ) { best = 0; }
 			Array.prototype.forEach.call( dots.children, function ( d, n ) {
-				d.classList.toggle( 'is-active', n === i );
+				d.classList.toggle( 'is-active', n === best );
 			} );
 		};
 		slider.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
 		update();
 	} );
 } )();

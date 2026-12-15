@@ -102,9 +102,43 @@
 .activam-equal > .wp-block-column { display: flex; flex-direction: column; }
 .activam-equal > .wp-block-column > .activam-card { flex: 1; }
 
+/* Instagram (Inicio) */
+.activam-ig-handle a { color: var(--wp--preset--color--brown, #9D7E5E); text-decoration: none; }
+.activam-ig-handle a:hover { text-decoration: underline; }
+.activam-instagram .wp-block-columns { margin-top: 6px; margin-bottom: 6px; }
+
+/* Carrusel solo en móvil (beneficios de Inicio): en ordenador, columnas normales */
+.activam-dots--mobile { display: none; }
+
 /* Móvil */
 @media (max-width: 781px) {
 	.wp-block-columns.activam-groups > .wp-block-column { max-width: 360px; margin-left: auto; margin-right: auto; }
 	.wp-block-columns.activam-feed.is-not-stacked-on-mobile { flex-wrap: wrap !important; }
 	.wp-block-columns.activam-feed.is-not-stacked-on-mobile > .wp-block-column { flex-basis: calc(50% - 6px) !important; flex-grow: 0 !important; }
+
+	/* Beneficios: se deslizan de lado */
+	.wp-block-columns.activam-swipe.is-not-stacked-on-mobile {
+		flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+		gap: 16px !important; margin-left: -24px !important; margin-right: -24px !important; max-width: none !important; padding: 0 24px; scroll-padding: 0 24px;
+	}
+	.wp-block-columns.activam-swipe::-webkit-scrollbar { display: none; }
+	.wp-block-columns.activam-swipe.is-not-stacked-on-mobile > .wp-block-column {
+		flex: 0 0 78% !important; max-width: 78%; scroll-snap-align: center;
+	}
+	.activam-dots--mobile { display: flex; margin-top: 18px; }
+
+	/* Nosotros: bloque Activa'm con aire arriba y abajo */
+	.activam-team { padding-top: 56px !important; }
+	.activam-team .wp-block-column:last-child { padding-bottom: 0; }
+	.activam-team p.has-large-font-size { font-size: 18px !important; line-height: 1.4; }
+
+	/* Horarios: aviso de que la tabla se desliza y columna de horas fija */
+	.wp-block-table.activam-schedule { position: relative; }
+	.wp-block-table.activam-schedule::before {
+		content: "← Desliza para ver todos los días →"; display: block; text-align: center;
+		font-size: 12px; letter-spacing: 1px; color: var(--wp--preset--color--brown, #9D7E5E); margin-bottom: 10px;
+		position: sticky; left: 0;
+	}
+	.wp-block-table.activam-schedule th:first-child,
+	.wp-block-table.activam-schedule td:first-child { position: sticky; left: 0; z-index: 1; background: #f4f1ed; }
 }
