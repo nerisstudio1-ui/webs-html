@@ -127,6 +127,9 @@ p { margin: 0; }
 
 /* ===== Equipo ===== */
 .team { padding: 0 0 110px; }
+.team-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.team-photos .wp-block-image { margin: 0; }
+.team-photos img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 22px; }
 
 /* ===== Instagram ===== */
 .insta { padding: 0 0 56px; }
@@ -244,4 +247,4 @@ footer.wp-block-template-part.site-foot { padding-top: 70px; }
 .notfound-wrap h1 em { font-style: normal; color: var(--taupe); }
 .notfound-wrap .lead { color: var(--ink-soft); margin-bottom: 30px; max-width: 560px; }
 .notfound-wrap .wp-block-buttons { gap: 12px; }
-@media (max-width: 600px) { .insta { padding-bottom: 40px; } .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; } .notfound { padding: 60px 0 80px; } }
+@media (max-width: 600px) { .team-photos { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; } .team-photos > :first-child { grid-column: 1 / -1; } .team-photos > :first-child img { aspect-ratio: 4/3; } .insta { padding-bottom: 40px; } .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; } .notfound { padding: 60px 0 80px; } }

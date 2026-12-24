@@ -346,6 +346,9 @@ add_action( 'admin_init', function () {
 			if ( isset( $par[2] ) && false !== strpos( $despues, $par[2] ) ) {
 				continue; // ya aplicado
 			}
+			$par[1] = preg_replace_callback( '/@@IMG:([\w.-]+)@@/', function ( $m ) {
+				return esc_url( get_theme_file_uri( 'assets/img/' . $m[1] ) );
+			}, $par[1] );
 			$despues = str_replace( $par[0], $par[1], $despues );
 		}
 		if ( $despues !== $antes ) {

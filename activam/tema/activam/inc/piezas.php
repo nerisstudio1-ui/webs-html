@@ -358,8 +358,7 @@ ACTIVAM_EOT
 ', '<!-- wp:button {"className":"is-style-solid"} -->
 <div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Solicitar cita</a></div>
 <!-- /wp:button -->
-' ), array( 'es la herramienta más eficaz para eliminar el dolor de espalda crónico', 'es una de las herramientas más eficaces para reducir el dolor de espalda crónico' ), array( 'de forma 100% segura, devolviéndote la calidad de vida sin riesgos.', 'de forma segura y progresiva, para que recuperes calidad de vida.' ), array( 'que se basa únicamente en masajes y tratamientos pasivos', 'que a menudo se centra en masajes y tratamientos pasivos' ), array( 'para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?', 'para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema.' ), array( 'eliminar ese dolor de espalda', 'aliviar ese dolor de espalda' ), array( 'Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado', 'En la mayoría de los casos, sí, pero primero valoramos el tuyo. El entrenamiento de fuerza adaptado' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
-', '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
+' ), array( 'es la herramienta más eficaz para eliminar el dolor de espalda crónico', 'es una de las herramientas más eficaces para reducir el dolor de espalda crónico' ), array( 'de forma 100% segura, devolviéndote la calidad de vida sin riesgos.', 'de forma segura y progresiva, para que recuperes calidad de vida.' ), array( 'que se basa únicamente en masajes y tratamientos pasivos', 'que a menudo se centra en masajes y tratamientos pasivos' ), array( 'para que el dolor no vuelva a aparecer. Es la única manera de solucionar el problema. ¿Quieres un resultado de verdad?', 'para reducir el riesgo de que el dolor vuelva. Es la forma más duradera de abordar el problema.' ), array( 'eliminar ese dolor de espalda', 'aliviar ese dolor de espalda' ), array( 'Sí, totalmente. De hecho, el entrenamiento de fuerza adaptado', 'En la mayoría de los casos, sí, pero primero valoramos el tuyo. El entrenamiento de fuerza adaptado' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
 <section id="equipo" class="wp-block-group team"><!-- wp:group {"className":"wrap fw-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
@@ -386,6 +385,103 @@ ACTIVAM_EOT
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+', '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
+<section id="equipo" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">El equipo</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Profesionales <em>titulados</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equipo con distintas especialidades y amplia experiencia en el mundo del entrenamiento y la rehabilitación.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutas colegiados</strong>Graduados en Fisioterapia y colegiados.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Técnicos superiores en el ROPEC</strong>Inscritos en el Registro Oficial de Profesionales del Deporte de Cataluña.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Distintas especialidades</strong>Cada caso lo lleva el profesional que mejor encaja con lo que necesitas.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"team-photos","layout":{"type":"default"}} -->
+<div class="wp-block-group team-photos"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora de Activa\'M guiando un ejercicio de fuerza con mancuernas"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta de Activa\'M tratando a un paciente en camilla"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta de Activa\'M corrigiendo un ejercicio de hombro"/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+' ), array( '<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
+', '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
+<section id="equipo" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">El equipo</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Profesionales <em>titulados</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equipo con distintas especialidades y amplia experiencia en el mundo del entrenamiento y la rehabilitación.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutas colegiados</strong>Graduados en Fisioterapia y colegiados.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Técnicos superiores en el ROPEC</strong>Inscritos en el Registro Oficial de Profesionales del Deporte de Cataluña.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Distintas especialidades</strong>Cada caso lo lleva el profesional que mejor encaja con lo que necesitas.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"team-photos","layout":{"type":"default"}} -->
+<div class="wp-block-group team-photos"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora de Activa\'M guiando un ejercicio de fuerza con mancuernas"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta de Activa\'M tratando a un paciente en camilla"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta de Activa\'M corrigiendo un ejercicio de hombro"/></figure>
+<!-- /wp:image -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -426,8 +522,7 @@ ACTIVAM_EOT
 ', '<!-- wp:button {"className":"is-style-solid"} -->
 <div class="wp-block-button is-style-solid"><a class="wp-block-button__link wp-element-button" href="#cita">Sol·licitar cita</a></div>
 <!-- /wp:button -->
-' ), array( 'és l\'eina més eficaç per eliminar el mal d\'esquena crònic', 'és una de les eines més eficaces per reduir el mal d\'esquena crònic' ), array( 'de manera 100% segura, i et tornen la qualitat de vida sense riscos.', 'de manera segura i progressiva, perquè recuperis qualitat de vida.' ), array( 'que es basa únicament en massatges i tractaments passius', 'que sovint se centra en massatges i tractaments passius' ), array( 'perquè el dolor no torni. És l\'única manera de solucionar el problema. Vols un resultat de debò?', 'per reduir el risc que el dolor torni. És la manera més duradora d\'abordar el problema.' ), array( 'eliminar aquest mal d\'esquena', 'alleujar aquest mal d\'esquena' ), array( 'Sí, totalment. De fet, l\'entrenament de força adaptat', 'En la majoria de casos, sí, però primer valorem el teu. L\'entrenament de força adaptat' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
-', '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
+' ), array( 'és l\'eina més eficaç per eliminar el mal d\'esquena crònic', 'és una de les eines més eficaces per reduir el mal d\'esquena crònic' ), array( 'de manera 100% segura, i et tornen la qualitat de vida sense riscos.', 'de manera segura i progressiva, perquè recuperis qualitat de vida.' ), array( 'que es basa únicament en massatges i tractaments passius', 'que sovint se centra en massatges i tractaments passius' ), array( 'perquè el dolor no torni. És l\'única manera de solucionar el problema. Vols un resultat de debò?', 'per reduir el risc que el dolor torni. És la manera més duradora d\'abordar el problema.' ), array( 'eliminar aquest mal d\'esquena', 'alleujar aquest mal d\'esquena' ), array( 'Sí, totalment. De fet, l\'entrenament de força adaptat', 'En la majoria de casos, sí, però primer valorem el teu. L\'entrenament de força adaptat' ), array( 'instagram.com/activamstandreu', 'instagram.com/activamsantandreu' ), array( '@activamstandreu', '@activamsantandreu' ), array( '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
 <section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap fw-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
@@ -454,6 +549,103 @@ ACTIVAM_EOT
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+', '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
+<section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">L\'equip</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Professionals <em>titulats</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equip amb diferents especialitats i àmplia experiència en el món de l\'entrenament i la rehabilitació.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutes col·legiats</strong>Graduats en Fisioteràpia i col·legiats.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Tècnics superiors al ROPEC</strong>Inscrits al Registre Oficial de Professionals de l\'Esport de Catalunya.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Diferents especialitats</strong>Cada cas el porta el professional que millor encaixa amb el que necessites.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"team-photos","layout":{"type":"default"}} -->
+<div class="wp-block-group team-photos"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora d\'Activa\'M guiant un exercici de força amb manuelles"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta d\'Activa\'M corregint un exercici d\'espatlla"/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+' ), array( '<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
+', '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
+<section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group fw-grid"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"kicker"} -->
+<p class="kicker">L\'equip</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Professionals <em>titulats</em></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"lead"} -->
+<p class="lead">Un equip amb diferents especialitats i àmplia experiència en el món de l\'entrenament i la rehabilitació.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:list {"className":"feats"} -->
+<ul class="wp-block-list feats"><!-- wp:list-item -->
+<li><strong>Fisioterapeutes col·legiats</strong>Graduats en Fisioteràpia i col·legiats.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Tècnics superiors al ROPEC</strong>Inscrits al Registre Oficial de Professionals de l\'Esport de Catalunya.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Diferents especialitats</strong>Cada cas el porta el professional que millor encaixa amb el que necessites.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"team-photos","layout":{"type":"default"}} -->
+<div class="wp-block-group team-photos"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora d\'Activa\'M guiant un exercici de força amb manuelles"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta d\'Activa\'M corregint un exercici d\'espatlla"/></figure>
+<!-- /wp:image -->
 </div>
 <!-- /wp:group -->
 </div>

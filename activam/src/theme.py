@@ -24,7 +24,7 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -51,7 +51,7 @@ REWORDS = {
 
 IMAGES = ["logotipo-burdeos.png", "logo-beige.png", "simbolo-burdeos.png", "hero-wide.jpg", "arco-1.jpg", "arco-2.jpg",
           "svc-entrenamiento.jpg", "svc-rehabilitacion.jpg", "svc-nutricion.jpg", "grupo.jpg", "og.jpg",
-          "video-poster.jpg"]
+          "video-poster.jpg", "equipo-1.jpg", "equipo-2.jpg", "equipo-3.jpg"]
 
 
 # --------------------------------------------------------------------------- helpers de bloques
@@ -166,12 +166,35 @@ TEAM = {
 }
 
 
-def team(lang):
+TEAM_ALT = {
+    "es": ["Entrenadora de Activa'M guiando un ejercicio de fuerza con mancuernas",
+           "Fisioterapeuta de Activa'M tratando a un paciente en camilla",
+           "Fisioterapeuta de Activa'M corrigiendo un ejercicio de hombro"],
+    "ca": ["Entrenadora d'Activa'M guiant un exercici de força amb manuelles",
+           "Fisioterapeuta d'Activa'M tractant un pacient a la llitera",
+           "Fisioterapeuta d'Activa'M corregint un exercici d'espatlla"],
+}
+
+
+def team_v13(lang):
+    """Sección Equipo tal como la puso la versión 1.3 (sin fotos): se sustituye en las páginas ya creadas."""
     kicker, h2, p, rows = TEAM[lang]
     return group([group([
         group([para(kicker, "kicker"), heading(h2), para(p, "lead")]),
         group([ulist([f"<strong>{h}</strong>{x}" for h, x in rows], "feats")]),
     ], "wrap fw-grid")], "team", "section", "equipo" if lang == "es" else "equip")
+
+
+def team(lang):
+    kicker, h2, p, rows = TEAM[lang]
+    photos = group([image(f"equipo-{i}.jpg", alt) for i, alt in enumerate(TEAM_ALT[lang], 1)], "team-photos")
+    return group([group([
+        group([
+            group([para(kicker, "kicker"), heading(h2), para(p, "lead")]),
+            group([ulist([f"<strong>{h}</strong>{x}" for h, x in rows], "feats")]),
+        ], "fw-grid"),
+        photos,
+    ], "wrap")], "team", "section", "equipo" if lang == "es" else "equip")
 
 
 PILATES = "https://www.activampilates.cat/"
@@ -453,6 +476,7 @@ def migrations():
                   ("@activamstandreu", "@activamsantandreu")]
         method = group([""], "method", "section", t["id_how"]).split("\n")[0] + "\n"
         rows = [list(p) for p in pairs]
+        rows.append([team_v13(lang), team(lang)])  # 1.5: fotos del equipo
         rows.append([method, team(lang) + method, 'class="wp-block-group team"'])  # 1.3: sección Equipo
         out[lang] = rows
     return out
@@ -831,6 +855,9 @@ add_action( 'admin_init', function () {
 			if ( isset( $par[2] ) && false !== strpos( $despues, $par[2] ) ) {
 				continue; // ya aplicado
 			}
+			$par[1] = preg_replace_callback( '/@@IMG:([\w.-]+)@@/', function ( $m ) {
+				return esc_url( get_theme_file_uri( 'assets/img/' . $m[1] ) );
+			}, $par[1] );
 			$despues = str_replace( $par[0], $par[1], $despues );
 		}
 		if ( $despues !== $antes ) {
