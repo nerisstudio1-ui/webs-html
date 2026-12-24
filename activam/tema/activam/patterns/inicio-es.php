@@ -117,7 +117,7 @@
 <!-- wp:group {"className":"svc-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group svc-grid"><!-- wp:group {"tagName":"article","anchor":"entrenamiento-personal","className":"svc","layout":{"type":"default"}} -->
 <article id="entrenamiento-personal" class="wp-block-group svc"><!-- wp:image {"sizeSlug":"full","className":"svc-img"} -->
-<figure class="wp-block-image size-full svc-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/svc-entrenamiento.jpg' ) ); ?>" alt="Entrenador de Activa'M guiando a una clienta en la sala de entrenamiento"/></figure>
+<figure class="wp-block-image size-full svc-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/svc-entrenamiento-2.jpg' ) ); ?>" alt="Entrenadora de Activa'M ayudando a una clienta con un ejercicio en TRX"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Entrenamiento <em>personal</em></h3>
@@ -165,7 +165,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"article","anchor":"rehabilitacion","className":"svc","layout":{"type":"default"}} -->
 <article id="rehabilitacion" class="wp-block-group svc"><!-- wp:image {"sizeSlug":"full","className":"svc-img"} -->
-<figure class="wp-block-image size-full svc-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/svc-rehabilitacion.jpg' ) ); ?>" alt="Fisioterapeuta tratando la espalda de una paciente en camilla"/></figure>
+<figure class="wp-block-image size-full svc-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/svc-rehabilitacion-2.jpg' ) ); ?>" alt="Fisioterapeuta de Activa'M tratando a un paciente en la camilla"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Rehabilitación</h3>
@@ -320,7 +320,7 @@
 <figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/equipo-1.jpg' ) ); ?>" alt="Entrenadora de Activa'M guiando un ejercicio de fuerza con mancuernas"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/equipo-2.jpg' ) ); ?>" alt="Fisioterapeuta de Activa'M tratando a un paciente en camilla"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/equipo-centro.jpg' ) ); ?>" alt="Entrenador de Activa'M supervisando el trabajo en la sala del centro"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
 <figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/equipo-3.jpg' ) ); ?>" alt="Fisioterapeuta de Activa'M corrigiendo un ejercicio de hombro"/></figure>

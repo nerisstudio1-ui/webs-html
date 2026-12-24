@@ -493,14 +493,14 @@ INSTAGRAM_WIDGET = ('<div class="insta-widget" id="instagram-feed">'
 GOOGLE_REVIEWS_WIDGET = ""
 
 ALT_SVC = {
-    "es": dict(alt_svc_pt="Entrenador de Activa'M guiando a una clienta en la sala de entrenamiento",
-               alt_svc_rh="Fisioterapeuta tratando la espalda de una paciente en camilla",
+    "es": dict(alt_svc_pt="Entrenadora de Activa'M ayudando a una clienta con un ejercicio en TRX",
+               alt_svc_rh="Fisioterapeuta de Activa'M tratando a un paciente en la camilla",
                alt_svc_nu="Plato saludable con ensalada verde, aguacate y tomate"),
-    "ca": dict(alt_svc_pt="Entrenador d'Activa'M guiant una clienta a la sala d'entrenament",
-               alt_svc_rh="Fisioterapeuta tractant l'esquena d'una pacient a la llitera",
+    "ca": dict(alt_svc_pt="Entrenadora d'Activa'M ajudant una clienta amb un exercici de TRX",
+               alt_svc_rh="Fisioterapeuta d'Activa'M tractant un pacient a la llitera",
                alt_svc_nu="Plat saludable amb amanida verda, alvocat i tomàquet"),
-    "en": dict(alt_svc_pt="Activa'M trainer guiding a client in the training room",
-               alt_svc_rh="Physiotherapist treating a patient's back on a treatment table",
+    "en": dict(alt_svc_pt="Activa'M trainer helping a client with a TRX exercise",
+               alt_svc_rh="Activa'M physiotherapist treating a patient on the treatment table",
                alt_svc_nu="Healthy plate with green salad, avocado and tomato"),
 }
 for _code, _extra in ALT_SVC.items():

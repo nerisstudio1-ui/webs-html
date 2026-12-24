@@ -428,7 +428,7 @@ ACTIVAM_EOT
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora de Activa\'M guiando un ejercicio de fuerza con mancuernas"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta de Activa\'M tratando a un paciente en camilla"/></figure>
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-centro.jpg@@" alt="Entrenador de Activa\'M supervisando el trabajo en la sala del centro"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta de Activa\'M corrigiendo un ejercicio de hombro"/></figure>
@@ -439,7 +439,7 @@ ACTIVAM_EOT
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-' ), array( '<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
+' ), array( 'assets/img/svc-entrenamiento.jpg"', 'assets/img/svc-entrenamiento-2.jpg"' ), array( 'assets/img/svc-rehabilitacion.jpg"', 'assets/img/svc-rehabilitacion-2.jpg"' ), array( 'assets/img/equipo-2.jpg"', 'assets/img/equipo-centro.jpg"' ), array( 'alt="Fisioterapeuta de Activa\'M tratando a un paciente en camilla"', 'alt="Entrenador de Activa\'M supervisando el trabajo en la sala del centro"' ), array( 'alt="Entrenador de Activa\'M guiando a una clienta en la sala de entrenamiento"', 'alt="Entrenadora de Activa\'M ayudando a una clienta con un ejercicio en TRX"' ), array( 'alt="Fisioterapeuta tratando la espalda de una paciente en camilla"', 'alt="Fisioterapeuta de Activa\'M tratando a un paciente en la camilla"' ), array( '<!-- wp:group {"tagName":"section","anchor":"como-funciona","className":"method","layout":{"type":"default"}} -->
 ', '<!-- wp:group {"tagName":"section","anchor":"equipo","className":"team","layout":{"type":"default"}} -->
 <section id="equipo" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
@@ -477,7 +477,7 @@ ACTIVAM_EOT
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora de Activa\'M guiando un ejercicio de fuerza con mancuernas"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta de Activa\'M tratando a un paciente en camilla"/></figure>
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-centro.jpg@@" alt="Entrenador de Activa\'M supervisando el trabajo en la sala del centro"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta de Activa\'M corrigiendo un ejercicio de hombro"/></figure>
@@ -592,7 +592,7 @@ ACTIVAM_EOT
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora d\'Activa\'M guiant un exercici de força amb manuelles"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"/></figure>
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-centro.jpg@@" alt="Entrenador d\'Activa\'M supervisant la feina a la sala del centre"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta d\'Activa\'M corregint un exercici d\'espatlla"/></figure>
@@ -603,7 +603,7 @@ ACTIVAM_EOT
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-' ), array( '<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
+' ), array( 'assets/img/svc-entrenamiento.jpg"', 'assets/img/svc-entrenamiento-2.jpg"' ), array( 'assets/img/svc-rehabilitacion.jpg"', 'assets/img/svc-rehabilitacion-2.jpg"' ), array( 'assets/img/equipo-2.jpg"', 'assets/img/equipo-centro.jpg"' ), array( 'alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"', 'alt="Entrenador d\'Activa\'M supervisant la feina a la sala del centre"' ), array( 'alt="Entrenador d\'Activa\'M guiant una clienta a la sala d\'entrenament"', 'alt="Entrenadora d\'Activa\'M ajudant una clienta amb un exercici de TRX"' ), array( 'alt="Fisioterapeuta tractant l\'esquena d\'una pacient a la llitera"', 'alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"' ), array( '<!-- wp:group {"tagName":"section","anchor":"com-funciona","className":"method","layout":{"type":"default"}} -->
 ', '<!-- wp:group {"tagName":"section","anchor":"equip","className":"team","layout":{"type":"default"}} -->
 <section id="equip" class="wp-block-group team"><!-- wp:group {"className":"wrap","layout":{"type":"default"}} -->
 <div class="wp-block-group wrap"><!-- wp:group {"className":"fw-grid","layout":{"type":"default"}} -->
@@ -641,7 +641,7 @@ ACTIVAM_EOT
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-1.jpg@@" alt="Entrenadora d\'Activa\'M guiant un exercici de força amb manuelles"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="@@IMG:equipo-2.jpg@@" alt="Fisioterapeuta d\'Activa\'M tractant un pacient a la llitera"/></figure>
+<figure class="wp-block-image size-full"><img src="@@IMG:equipo-centro.jpg@@" alt="Entrenador d\'Activa\'M supervisant la feina a la sala del centre"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full"} -->
 <figure class="wp-block-image size-full"><img src="@@IMG:equipo-3.jpg@@" alt="Fisioterapeuta d\'Activa\'M corregint un exercici d\'espatlla"/></figure>

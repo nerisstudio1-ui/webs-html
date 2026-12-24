@@ -24,7 +24,7 @@ ROOT = SRC.parent
 OUT = ROOT / "tema"
 THEME = OUT / "activam"
 FONTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None  # carpeta con quicksand-latin-*-normal.woff2
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 BEHOLD_FEED = "bVCFyndDueKGkxnuijOj"
 
 PAGE_URL = {"es": "/", "ca": "/ca/"}
@@ -51,7 +51,8 @@ REWORDS = {
 
 IMAGES = ["logotipo-burdeos.png", "logo-beige.png", "simbolo-burdeos.png", "hero-wide.jpg", "arco-1.jpg", "arco-2.jpg",
           "svc-entrenamiento.jpg", "svc-rehabilitacion.jpg", "svc-nutricion.jpg", "grupo.jpg", "og.jpg",
-          "video-poster.jpg", "equipo-1.jpg", "equipo-2.jpg", "equipo-3.jpg"]
+          "video-poster.jpg", "equipo-1.jpg", "equipo-2.jpg", "equipo-3.jpg",
+          "svc-entrenamiento-2.jpg", "svc-rehabilitacion-2.jpg", "equipo-centro.jpg"]
 
 
 # --------------------------------------------------------------------------- helpers de bloques
@@ -168,12 +169,18 @@ TEAM = {
 
 TEAM_ALT = {
     "es": ["Entrenadora de Activa'M guiando un ejercicio de fuerza con mancuernas",
-           "Fisioterapeuta de Activa'M tratando a un paciente en camilla",
+           "Entrenador de Activa'M supervisando el trabajo en la sala del centro",
            "Fisioterapeuta de Activa'M corrigiendo un ejercicio de hombro"],
     "ca": ["Entrenadora d'Activa'M guiant un exercici de força amb manuelles",
-           "Fisioterapeuta d'Activa'M tractant un pacient a la llitera",
+           "Entrenador d'Activa'M supervisant la feina a la sala del centre",
            "Fisioterapeuta d'Activa'M corregint un exercici d'espatlla"],
 }
+
+
+OLD_SVC_ALT = {'es': ("Entrenador de Activa'M guiando a una clienta en la sala de entrenamiento", 'Fisioterapeuta tratando la espalda de una paciente en camilla'), 'ca': ("Entrenador d'Activa'M guiant una clienta a la sala d'entrenament", "Fisioterapeuta tractant l'esquena d'una pacient a la llitera"), 'en': ("Activa'M trainer guiding a client in the training room", "Physiotherapist treating a patient's back on a treatment table")}
+TEAM_PHOTOS = ["equipo-1.jpg", "equipo-centro.jpg", "equipo-3.jpg"]
+TEAM_ALT_15 = {"es": "Fisioterapeuta de Activa'M tratando a un paciente en camilla",
+               "ca": "Fisioterapeuta d'Activa'M tractant un pacient a la llitera"}
 
 
 def team_v13(lang):
@@ -187,7 +194,7 @@ def team_v13(lang):
 
 def team(lang):
     kicker, h2, p, rows = TEAM[lang]
-    photos = group([image(f"equipo-{i}.jpg", alt) for i, alt in enumerate(TEAM_ALT[lang], 1)], "team-photos")
+    photos = group([image(f, alt) for f, alt in zip(TEAM_PHOTOS, TEAM_ALT[lang])], "team-photos")
     return group([group([
         group([
             group([para(kicker, "kicker"), heading(h2), para(p, "lead")]),
@@ -299,9 +306,9 @@ def page(lang):
     out.append(group([group([
         group([heading(t["svc_q"]), para(t["svc_p"])], "split-head"),
         group([
-            svc(t["id_pt"], "svc-entrenamiento.jpg", t["alt_svc_pt"], t["pt_title"], t["pt_short"], t["pt_long"],
+            svc(t["id_pt"], "svc-entrenamiento-2.jpg", t["alt_svc_pt"], t["pt_title"], t["pt_short"], t["pt_long"],
                 t["ideal_for"], t["pt_list"], wa["wa_pt"]),
-            svc(t["id_rehab"], "svc-rehabilitacion.jpg", t["alt_svc_rh"], t["rh_title"], t["rh_short"], t["rh_long"],
+            svc(t["id_rehab"], "svc-rehabilitacion-2.jpg", t["alt_svc_rh"], t["rh_title"], t["rh_short"], t["rh_long"],
                 t["rh_sub"], t["rh_list"], wa["wa_rh"]),
             svc(t["id_nutri"], "svc-nutricion.jpg", t["alt_svc_nu"], t["nu_title"], t["nu_short"], t["nu_long"],
                 t["nu_sub"], t["nu_list"], wa["wa_nu"]),
@@ -477,6 +484,13 @@ def migrations():
         method = group([""], "method", "section", t["id_how"]).split("\n")[0] + "\n"
         rows = [list(p) for p in pairs]
         rows.append([team_v13(lang), team(lang)])  # 1.5: fotos del equipo
+        # 1.6: fotos nuevas en servicios y equipo
+        rows += [["assets/img/svc-entrenamiento.jpg\"", "assets/img/svc-entrenamiento-2.jpg\""],
+                 ["assets/img/svc-rehabilitacion.jpg\"", "assets/img/svc-rehabilitacion-2.jpg\""],
+                 ["assets/img/equipo-2.jpg\"", "assets/img/equipo-centro.jpg\""]]
+        if lang in TEAM_ALT_15:
+            rows.append([f'alt="{TEAM_ALT_15[lang]}"', f'alt="{TEAM_ALT[lang][1]}"'])
+        rows += [[f'alt="{o}"', f'alt="{t[k]}"'] for o, k in zip(OLD_SVC_ALT[lang], ("alt_svc_pt", "alt_svc_rh"))]
         rows.append([method, team(lang) + method, 'class="wp-block-group team"'])  # 1.3: sección Equipo
         out[lang] = rows
     return out
