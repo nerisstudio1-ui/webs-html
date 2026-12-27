@@ -2,10 +2,10 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const FORMATOS = [
-  ["post", "Post", "posts", "Una foto y un mensaje. Da imagen a tu marca."],
-  ["carrusel", "Carrusel", "carruseles", "Varias fotos para deslizar. La gente los guarda y los comparte."],
-  ["reel", "Reel", "reels", "Vídeo corto. Es lo que más te ayuda a llegar a gente nueva."],
-  ["story", "Story", "stories", "Duran 24 horas. Sirven para preguntar y empezar conversaciones."]];
+  ["post", "Post", "posts", "Una foto con un mensaje corto. Cuida la imagen de tu marca."],
+  ["carrusel", "Carrusel", "carruseles", "Varias fotos para deslizar. Sirve para enseñar una casa o explicar algo paso a paso."],
+  ["reel", "Reel", "reels", "Un vídeo corto. Te ayuda a llegar a gente que aún no te conoce."],
+  ["story", "Story", "stories", "Una imagen que dura 24 horas. Sirve para preguntar y empezar conversaciones."]];
 const TEMAS = [
   ["Tus casas", "Enseñamos tus villas y llegamos a propietarios que quieren vender.", ["Casas", "Casas en privado", "Propietarios"], "tema-casas"],
   ["Consejos", "Respuestas claras para quien quiere comprar en Ibiza.", ["Consejos"], "tema-consejos"],
@@ -14,10 +14,10 @@ const TEMAS = [
   ["Concierge", "Todo lo que organizáis para que el cliente solo disfrute.", ["Concierge"], "tema-concierge"],
   ["Developers", "Tu servicio para promotores y constructores.", ["Developers"], "tema-developers"]];
 const PASOS = [
-  ["Lo preparamos", "Hacemos la imagen o el vídeo y escribimos el texto en español y en inglés."],
-  ["Lo ves aquí", "Entras con tu contraseña y ves cada publicación como quedará en Instagram."],
-  ["Tú decides", "Aprueba o pide cambios. Nada se publica sin tu visto bueno."],
-  ["Lo publicamos", "Sale el día y a la hora que ves en el plan. Tú no tienes que hacer nada."]];
+  ["Lo preparamos", "Hacemos las imágenes y los vídeos, y escribimos los textos en español y en inglés."],
+  ["Lo ves aquí", "Entras en esta web con tu contraseña y ves cada publicación terminada."],
+  ["Tú decides", "Pulsas Aprobar o Pedir cambios. Si pides cambios, te enseñamos otra versión."],
+  ["Lo publicamos", "El día y a la hora del calendario. Tú no tienes que hacer nada."]];
 const img = (n, x = "") => `<img src="marca/${n}.jpg" alt="" ${x}>`;
 const vid = (n, x = "") => `<video src="marca/${n}.mp4" poster="marca/${n}.jpg" muted loop playsinline autoplay preload="auto" ${x}></video>`;
 let limpia = () => {};
@@ -29,20 +29,30 @@ window.PLAN = {
     const titulo = `<p>${D.nombre ? esc(D.nombre) + ", este" : "Este"} es tu plan de</p><h1>${NM}</h1>`, graba = ps.filter(p => p.entrega);
     const ok = D.eventos.some(e => e.pieza === "plan-" + mes && e.tipo === "plan_ok"), corta = f => `${dt(f).getDate()} de ${MES[dt(f).getMonth()]}`;
     const hitos = ps.length ? [[limite(ps[0].fecha), "Apruebas la primera publicación"], [ps[0].fecha, "Empezamos a publicar"], ...graba.map((p, i) => [p.entrega, i ? "Nos envías tu segundo vídeo" : "Nos envías tu primer vídeo"]), [ps.at(-1).fecha, "Última publicación del mes"]].sort((a, b) => a[0].localeCompare(b[0])) : [];
+    const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a.at(-1), SEM = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+    const dSem = g => SEM.filter((_, i) => ps.some(p => g(p) && (dt(p.fecha).getDay() + 6) % 7 === i)), may = t => t && t[0].toUpperCase() + t.slice(1), st = p => p.formato === "story", nPerfil = ps.filter(p => !st(p)).length;
+    const temas = TEMAS.map(t => [...t, ps.filter(p => t[2].includes(p.pilar))]).filter(t => t[4].length);
     let dias = ""; const vacia = i => { for (let k = i - i % 7; k < i - i % 7 + 7; k++) if (ps.some(p => +p.fecha.slice(8) === k - off + 1)) return ""; return "corta"; };
     for (let i = 0; i < Math.ceil((off + nd) / 7) * 7; i++) { const d = i - off + 1, f = mes + "-" + String(d).padStart(2, "0"), x = ps.filter(p => p.fecha === f);
       dias += d < 1 || d > nd ? `<li class="no ${vacia(i)}"></li>` : `<li class="${x.length ? "" : "libre " + vacia(i)}"><span class="nu"><i>${DIA[dt(f).getDay()]} </i>${d}</span>${x.map(p => `<button class="f-${p.formato}" data-p="${esc(p.id)}" style="--i:${ps.indexOf(p)}"><small>${FORMATOS.find(x => x[0] === p.formato)[1]}</small><b>${esc(p.titulo)}</b></button>`).join("")}</li>`; }
     return `
 <section class="pl-hero"><div class="fija"><div class="tit">${titulo}</div>
-  <div class="arco">${vid("plan-1")}<i></i><div class="tit" aria-hidden="true">${titulo.replace(/h1/g, "strong")}</div><p class="sub">${ps.length} publicaciones pensadas para enseñar tus casas <br>y para que te conozca quien quiere comprar en Ibiza.</p></div>
+  <div class="arco">${vid("plan-1")}<i></i><div class="tit" aria-hidden="true">${titulo.replace(/h1/g, "strong")}</div><p class="sub">Todo lo que vamos a publicar en tu Instagram, <br>explicado paso a paso.</p></div>
   <button class="baja" data-baja aria-label="Bajar"><span></span></button></div></section>
+
+<nav class="indice" aria-label="Partes del plan">${[["pl-resumen", "Resumen"], ["pl-formatos", "Qué vas a tener"], ["pl-temas", "Temas"], ["pl-mes", "Calendario"], ["pl-como", "Cómo trabajamos"], ["pl-ti", "Qué necesitamos"], ["pl-fechas", "Fechas"]].map(([c, t]) => `<button data-sec="${c}">${t}</button>`).join("")}</nav>
+
+<section class="pl-resumen"><h2>Nosotros llevamos tu Instagram.<br>Tú lo apruebas todo.</h2>
+  <p class="ent2">En ${nm} publicaremos ${ps.length} veces. No sale nada sin tu permiso.</p>
+  <div class="semana">${[[p => !st(p), "En tu perfil", "Posts, carruseles y reels. Se quedan siempre en tu Instagram.", nPerfil], [st, "En tus stories", "Preguntas, encuestas y avisos. Duran 24 horas.", ps.length - nPerfil]].filter(x => x[3]).map(([g, t, d, c]) => `<article><h3>${t}</h3><p class="cuando">${may(lista(dSem(g)))}</p><p>${d}</p><p class="tot">${c} al mes</p></article>`).join("")}</div></section>
 
 <section class="pl-formatos"><h2>Qué vas a tener este mes</h2><div class="cols4">${FORMATOS.map(([k, t, pl, d]) => `<article class="f-${k}">
   <div class="marco">${{ post: img("plan-post"), carrusel: `<div class="cinta">${img("plan-c1")}${img("plan-c2")}${img("plan-c3")}${img("plan-c1")}</div>`, reel: vid("plan-2"), story: img("plan-story") + '<div class="tramos"><i></i><i></i><i></i></div>' }[k]}</div>
-  <p class="cifra">${n(k)}</p><h3>${n(k) === 1 ? t : pl[0].toUpperCase() + pl.slice(1)}</h3><p>${d}</p></article>`).join("")}</div></section>
+  <h3>${n(k)} ${n(k) === 1 ? t.toLowerCase() : pl}</h3><p>${d}</p></article>`).join("")}</div></section>
 
-<section class="pl-temas" data-pasos="${TEMAS.length}"><div class="fija">${TEMAS.map((t, i) => img(t[3], i ? 'loading="lazy"' : "")).join("")}<i class="velo"></i><div class="cen"><p class="ante">De qué vamos a hablar</p>
-  ${TEMAS.map((t, i) => `<div class="tema"><button data-ir="${i}">${t[0]}</button><div><p>${t[1]}</p></div></div>`).join("")}</div></div></section>
+<section class="pl-temas" data-pasos="${temas.length}" style="--n:${temas.length}"><div class="fija"><h2>De qué vamos a hablar</h2>
+  <div class="tabs">${temas.map((t, i) => `<button data-ir="${i}">${t[0]}</button>`).join("")}</div>
+  <div class="escena">${temas.map((t, i) => `<article class="tema"><div class="ft">${img(t[3], i ? 'loading="lazy"' : "")}</div><h3>${t[0]}</h3><p>${t[1]}</p><p class="ej">${t[4].length === 1 ? "1 publicación" : t[4].length + " publicaciones"}. Por ejemplo, «${esc((t[4].find(p => p.pilar === t[2][0] && p.formato !== "story") || t[4][0]).titulo)}».</p></article>`).join("")}</div></div></section>
 
 <section class="pl-mes"><h2>${NM}, día a día</h2><p class="ent2">Pulsa cualquier publicación para ver la idea.</p>
   <div class="ley" role="group" aria-label="Ver por formato">${FORMATOS.map(([k, , pl]) => `<button class="f-${k}" data-ff="${k}" aria-pressed="false">${pl}</button>`).join("")}</div>
@@ -58,7 +68,9 @@ window.PLAN = {
       ["Vídeos", "Los originales de tus casas, sin comprimir. Los subes en Archivos."],
       ["Permisos", "Qué casas podemos enseñar, si va el precio y su certificado energético."],
       ...(graba.length ? [["Tu voz", `${graba.length === 1 ? "Un vídeo tuyo" : (graba.length === 2 ? "Dos" : graba.length) + " vídeos tuyos"} hablando a cámara. Nosotros te damos el guion.`]] : [])].map(([t, d], i) => `<article style="--i:${i}"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
-  <h2 class="f2">Las fechas importantes</h2><ol class="hitos">${hitos.map(([f, t]) => `<li><b>${corta(f)}</b><span>${t}</span></li>`).join("")}</ol></section>
+</section>
+
+<section class="pl-fechas"><h2>Las fechas importantes</h2><ol class="hitos">${hitos.map(([f, t]) => `<li><b>${corta(f)}</b><span>${t}</span></li>`).join("")}</ol></section>
 
 <section class="pl-fin"><div class="arco2">${vid("plan-2")}<i></i><div class="cen"><h2>${ok ? "Plan aprobado" : "¿Empezamos?"}</h2>
   <p>${ok ? "Ya estamos preparando tus publicaciones. Te avisaremos cuando puedas verlas." : "Si te gusta el plan, dínoslo. Si cambiarías algo, también."}</p>
@@ -69,9 +81,10 @@ window.PLAN = {
   enlaza({ D, mes, esc, FOR, larga, pide, avisa, haz, recarga }) {
     limpia(); const R = $("main.v-plan"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, hero = $(".pl-hero"), fin = $(".pl-fin"), secs = $$("[data-pasos]", R);
     const recorre = s => { const r = s.getBoundingClientRect(), h = r.height - innerHeight; return h > 4 ? Math.min(1, Math.max(0, -r.top / h)) : 0; };
-    const pon = (s, i) => { if (s._i === i) return; s._i = i; [...$$(".tema,.ps li", s)].forEach((e, k) => e.classList.toggle("on", k === i)); $$(".fija>img", s).forEach((e, k) => e.classList.toggle("on", k === i)); const m = $(".movil", s); if (m) m.dataset.paso = i; };
+    const pon = (s, i) => { if (s._i === i) return; s._i = i; for (const q of [".tema", ".ps li", ".tabs button"]) [...$$(q, s)].forEach((e, k) => e.classList.toggle("on", k === i)); const m = $(".movil", s); if (m) m.dataset.paso = i; };
     let cua = 0; const mide = () => { cua = 0; if (!R.isConnected) return limpia();
       const p = Math.min(1, recorre(hero) / .8); hero.style.setProperty("--p", (p * p * (3 - 2 * p)).toFixed(4));
+      const li = [...$$("section", R)].filter(s => s.getBoundingClientRect().top < innerHeight * .5).at(-1); $(".indice", R).classList.toggle("on", !!li && li !== hero && li !== fin); $$("[data-sec]", R).forEach(b => b.toggleAttribute("aria-current", !!li?.classList.contains(b.dataset.sec)));
       const q = fin.getBoundingClientRect(); fin.style.setProperty("--p", Math.min(1, Math.max(0, 1 - q.top / innerHeight)).toFixed(4));
       secs.forEach(s => { const n = +s.dataset.pasos; pon(s, Math.min(n - 1, Math.floor(recorre(s) * n))); }); };
     const pide1 = () => { cua ||= requestAnimationFrame(mide); };
@@ -81,11 +94,12 @@ window.PLAN = {
     const tecla = e => { if (e.target.closest?.("textarea,input") || $("#idea").open || !$("#hoja").hidden) return; const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); salta(d); } };
     addEventListener("scroll", pide1, { passive: true }); addEventListener("resize", pide1); addEventListener("keydown", tecla);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.target.tagName === "VIDEO") { if (quieto) e.target.pause(); else e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); } else if (e.isIntersecting) { e.target.classList.add("ve"); io.unobserve(e.target); } }), { threshold: .12 });
-    R.classList.add("vivo"); $$(".pl-formatos .cols4,.cal,.arcos,.hitos,video", R).forEach(e => io.observe(e));
+    R.classList.add("vivo"); $$(".cal,.arcos,video", R).forEach(e => io.observe(e));
     limpia = () => { removeEventListener("scroll", pide1); removeEventListener("resize", pide1); removeEventListener("keydown", tecla); io.disconnect(); limpia = () => {}; };
     mide();
 
     $("[data-baja]", R).onclick = () => salta(1);
+    $$("[data-sec]", R).forEach(b => b.onclick = () => scrollTo({ top: $("." + b.dataset.sec, R).getBoundingClientRect().top + scrollY + 2, behavior: quieto ? "auto" : "smooth" }));
     $$("[data-ir]", R).forEach(b => b.onclick = () => { const s = b.closest("section"), n = +s.dataset.pasos; scrollTo({ top: s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * (+b.dataset.ir + .5) / n, behavior: quieto ? "auto" : "smooth" }); });
     $$("[data-ej]", R).forEach(b => b.onclick = () => { const m = b.closest(".movil"); m.classList.toggle("si", b.dataset.ej === "1"); avisa(b.dataset.ej === "1" ? "Así de fácil. Nos llega al momento." : "Nos escribes qué cambiarías y te enseñamos otra versión."); });
     $$("[data-ff]", R).forEach(b => b.onclick = () => { const v = b.getAttribute("aria-pressed") === "true"; $$("[data-ff]", R).forEach(x => x.setAttribute("aria-pressed", x === b && !v)); $(".cal", R).dataset.solo = v ? "" : b.dataset.ff; });
