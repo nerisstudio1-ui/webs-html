@@ -2,22 +2,22 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const FORMATOS = [
-  ["post", "Post", "posts", "Una foto con un mensaje corto. Cuida la imagen de tu marca."],
+  ["post", "Post", "posts", "Una foto con un mensaje corto. Cuida la imagen de la marca."],
   ["carrusel", "Carrusel", "carruseles", "Varias fotos para deslizar. Sirve para enseñar una casa o explicar algo paso a paso."],
-  ["reel", "Reel", "reels", "Un vídeo corto. Te ayuda a llegar a gente que aún no te conoce."],
+  ["reel", "Reel", "reels", "Un vídeo corto. Ayuda a llegar a gente que aún no conoce la marca."],
   ["story", "Story", "stories", "Una imagen que dura 24 horas. Sirve para preguntar y empezar conversaciones."]];
 const TEMAS = [
-  ["Tus casas", "Enseñamos tus villas y llegamos a propietarios que quieren vender.", ["Casas", "Casas en privado", "Propietarios"], "tema-casas"],
+  ["Las casas", "Enseñamos vuestras villas y llegamos a propietarios que quieren vender.", ["Casas", "Casas en privado", "Propietarios"], "tema-casas"],
   ["Consejos", "Respuestas claras para quien quiere comprar en Ibiza.", ["Consejos"], "tema-consejos"],
   ["La isla", "Zonas, temporadas y vida en Ibiza.", ["La isla", "Estilo de vida"], "tema-isla"],
-  ["Tu marca", "Quién eres, cómo trabajas y por qué confiar en ti.", ["La firma"], "tema-marca"],
+  ["La marca", "Quiénes sois, cómo trabajáis y por qué confiar en vosotros.", ["La firma"], "tema-marca"],
   ["Concierge", "Todo lo que organizáis para que el cliente solo disfrute.", ["Concierge"], "tema-concierge"],
-  ["Developers", "Tu servicio para promotores y constructores.", ["Developers"], "tema-developers"]];
+  ["Developers", "El servicio para promotores y constructores.", ["Developers"], "tema-developers"]];
 const PASOS = [
   ["Lo preparamos", "Hacemos las imágenes y los vídeos, y escribimos los textos en español y en inglés."],
-  ["Lo ves aquí", "Entras en esta web con tu contraseña y ves cada publicación terminada."],
-  ["Tú decides", "Pulsas Aprobar o Pedir cambios. Si pides cambios, te enseñamos otra versión."],
-  ["Lo publicamos", "El día y a la hora del calendario. Tú no tienes que hacer nada."]];
+  ["Lo ves aquí", "Entráis en esta web con vuestra contraseña y veis cada publicación terminada."],
+  ["Vosotros decidís", "Pulsáis Aprobar o Pedir cambios. Si pedís cambios, os enseñamos otra versión."],
+  ["Lo publicamos", "El día y a la hora del calendario. Vosotros no tenéis que hacer nada."]];
 const img = (n, x = "") => `<img src="marca/${n}.jpg" alt="" ${x}>`;
 const vid = (n, x = "") => `<video src="marca/${n}.mp4" poster="marca/${n}.jpg" muted loop playsinline autoplay preload="auto" ${x}></video>`;
 let limpia = () => {};
@@ -26,9 +26,9 @@ window.PLAN = {
   html({ D, mes, esc, MES, DIA, dt, larga, limite }) {
     const nm = MES[+mes.slice(5) - 1], NM = nm[0].toUpperCase() + nm.slice(1), ps = D.piezas.filter(p => p.fecha.startsWith(mes) && p.estado !== "borrador");
     const n = f => ps.filter(p => p.formato === f).length, ini = dt(mes + "-01"), off = (ini.getDay() + 6) % 7, nd = new Date(ini.getFullYear(), ini.getMonth() + 1, 0).getDate();
-    const titulo = `<p>${D.nombre ? esc(D.nombre) + ", este" : "Este"} es tu plan de</p><h1>${NM}</h1>`, graba = ps.filter(p => p.entrega);
+    const titulo = `<p>${D.nombre ? `El plan de ${esc(D.nombre)} para` : "El plan de"}</p><h1>${NM}</h1>`, graba = ps.filter(p => p.entrega);
     const ok = D.eventos.some(e => e.pieza === "plan-" + mes && e.tipo === "plan_ok"), corta = f => `${dt(f).getDate()} de ${MES[dt(f).getMonth()]}`;
-    const hitos = ps.length ? [[limite(ps[0].fecha), "Apruebas la primera publicación"], [ps[0].fecha, "Empezamos a publicar"], ...graba.map((p, i) => [p.entrega, i ? "Nos envías tu segundo vídeo" : "Nos envías tu primer vídeo"]), [ps.at(-1).fecha, "Última publicación del mes"]].sort((a, b) => a[0].localeCompare(b[0])) : [];
+    const hitos = ps.length ? [[limite(ps[0].fecha), "Aprobáis la primera publicación"], [ps[0].fecha, "Empezamos a publicar"], ...graba.map((p, i) => [p.entrega, i ? "Nos enviáis el segundo vídeo" : "Nos enviáis el primer vídeo"]), [ps.at(-1).fecha, "Última publicación del mes"]].sort((a, b) => a[0].localeCompare(b[0])) : [];
     const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a.at(-1), SEM = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
     const dSem = g => SEM.filter((_, i) => ps.some(p => g(p) && (dt(p.fecha).getDay() + 6) % 7 === i)), may = t => t && t[0].toUpperCase() + t.slice(1), st = p => p.formato === "story", nPerfil = ps.filter(p => !st(p)).length;
     const temas = TEMAS.map(t => [...t, ps.filter(p => t[2].includes(p.pilar))]).filter(t => t[4].length);
@@ -37,16 +37,16 @@ window.PLAN = {
       dias += d < 1 || d > nd ? `<li class="no ${vacia(i)}"></li>` : `<li class="${x.length ? "" : "libre " + vacia(i)}"><span class="nu"><i>${DIA[dt(f).getDay()]} </i>${d}</span>${x.map(p => `<button class="f-${p.formato}" data-p="${esc(p.id)}" style="--i:${ps.indexOf(p)}"><small>${FORMATOS.find(x => x[0] === p.formato)[1]}</small><b>${esc(p.titulo)}</b></button>`).join("")}</li>`; }
     return `
 <section class="pl-hero"><div class="fija"><div class="tit">${titulo}</div>
-  <div class="arco">${vid("plan-1")}<i></i><div class="tit" aria-hidden="true">${titulo.replace(/h1/g, "strong")}</div><p class="sub">Todo lo que vamos a publicar en tu Instagram, <br>explicado paso a paso.</p></div>
+  <div class="arco">${vid("plan-1")}<i></i><div class="tit" aria-hidden="true">${titulo.replace(/h1/g, "strong")}</div><p class="sub">Todo lo que vamos a publicar en Instagram, <br>explicado paso a paso.</p></div>
   <button class="baja" data-baja aria-label="Bajar"><span></span></button></div></section>
 
-<nav class="indice" aria-label="Partes del plan">${[["pl-resumen", "Resumen"], ["pl-formatos", "Qué vas a tener"], ["pl-temas", "Temas"], ["pl-mes", "Calendario"], ["pl-como", "Cómo trabajamos"], ["pl-ti", "Qué necesitamos"], ["pl-fechas", "Fechas"]].map(([c, t]) => `<button data-sec="${c}">${t}</button>`).join("")}</nav>
+<nav class="indice" aria-label="Partes del plan">${[["pl-resumen", "Resumen"], ["pl-formatos", "Qué incluye"], ["pl-temas", "Temas"], ["pl-mes", "Calendario"], ["pl-como", "Cómo trabajamos"], ["pl-ti", "Qué necesitamos"], ["pl-fechas", "Fechas"]].map(([c, t]) => `<button data-sec="${c}">${t}</button>`).join("")}</nav>
 
-<section class="pl-resumen"><h2>Nosotros llevamos tu Instagram.<br>Tú lo apruebas todo.</h2>
-  <p class="ent2">En ${nm} publicaremos ${ps.length} veces. No sale nada sin tu permiso.</p>
-  <div class="semana">${[[p => !st(p), "En tu perfil", "Posts, carruseles y reels. Se quedan siempre en tu Instagram.", nPerfil], [st, "En tus stories", "Preguntas, encuestas y avisos. Duran 24 horas.", ps.length - nPerfil]].filter(x => x[3]).map(([g, t, d, c]) => `<article><h3>${t}</h3><p class="cuando">${may(lista(dSem(g)))}</p><p>${d}</p><p class="tot">${c} al mes</p></article>`).join("")}</div></section>
+<section class="pl-resumen"><h2>Llevamos el Instagram${D.nombre ? ` de <span class="mar">${esc(D.nombre)}</span>` : ""}.<br>Vosotros lo aprobáis todo.</h2>
+  <p class="ent2">En ${nm} publicaremos ${ps.length} veces. No sale nada sin vuestro permiso.</p>
+  <div class="semana">${[[p => !st(p), "En el perfil", "Posts, carruseles y reels. Se quedan siempre en Instagram.", nPerfil], [st, "En las stories", "Preguntas, encuestas y avisos. Duran 24 horas.", ps.length - nPerfil]].filter(x => x[3]).map(([g, t, d, c]) => `<article><h3>${t}</h3><p class="cuando">${may(lista(dSem(g)))}</p><p>${d}</p><p class="tot">${c} al mes</p></article>`).join("")}</div></section>
 
-<section class="pl-formatos"><h2>Qué vas a tener este mes</h2><div class="cols4">${FORMATOS.map(([k, t, pl, d]) => `<article class="f-${k}">
+<section class="pl-formatos"><h2>Qué incluye este mes</h2><div class="cols4">${FORMATOS.map(([k, t, pl, d]) => `<article class="f-${k}">
   <div class="marco">${{ post: img("plan-post"), carrusel: `<div class="cinta">${img("plan-c1")}${img("plan-c2")}${img("plan-c3")}${img("plan-c1")}</div>`, reel: vid("plan-2"), story: img("plan-story") + '<div class="tramos"><i></i><i></i><i></i></div>' }[k]}</div>
   <h3>${n(k)} ${n(k) === 1 ? t.toLowerCase() : pl}</h3><p>${d}</p></article>`).join("")}</div></section>
 
@@ -54,7 +54,7 @@ window.PLAN = {
   <div class="tabs">${temas.map((t, i) => `<button data-ir="${i}">${t[0]}</button>`).join("")}</div>
   <div class="escena">${temas.map((t, i) => `<article class="tema"><div class="ft">${img(t[3], i ? 'loading="lazy"' : "")}</div><h3>${t[0]}</h3><p>${t[1]}</p><p class="ej">${t[4].length === 1 ? "1 publicación" : t[4].length + " publicaciones"}. Por ejemplo, «${esc((t[4].find(p => p.pilar === t[2][0] && p.formato !== "story") || t[4][0]).titulo)}».</p></article>`).join("")}</div></div></section>
 
-<section class="pl-mes"><h2>${NM}, día a día</h2><p class="ent2">Pulsa cualquier publicación para ver la idea.</p>
+<section class="pl-mes"><h2>${NM}, día a día</h2><p class="ent2">Al pulsar una publicación se ve la idea.</p>
   <div class="ley" role="group" aria-label="Ver por formato">${FORMATOS.map(([k, , pl]) => `<button class="f-${k}" data-ff="${k}" aria-pressed="false">${pl}</button>`).join("")}</div>
   <div class="ds">${["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"].map(d => `<span>${d}</span>`).join("")}</div><ol class="cal">${dias}</ol></section>
 
@@ -63,18 +63,18 @@ window.PLAN = {
     <div class="lin"><i></i><i></i><i></i></div><p class="es e1">Por aprobar</p><p class="es e2">Publicada</p><div class="bts"><button data-ej="1">Aprobar</button><button data-ej="0">Pedir cambios</button></div></div></div>
   <ol class="ps">${PASOS.map(([t, d], i) => `<li><button data-ir="${i}">${t}</button><p>${d}</p></li>`).join("")}</ol></div></section>
 
-<section class="pl-ti"><h2>Qué necesitamos de ti</h2><div class="arcos">${[
-      ["Acceso", "A tu Instagram y a tu Facebook, para poder publicar por ti."],
-      ["Vídeos", "Los originales de tus casas, sin comprimir. Los subes en Archivos."],
+<section class="pl-ti"><h2>Qué necesitamos</h2><div class="arcos">${[
+      ["Acceso", "Al Instagram y al Facebook de la marca, para poder publicar."],
+      ["Vídeos", "Los originales de las casas, sin comprimir. Se suben en Archivos."],
       ["Permisos", "Qué casas podemos enseñar, si va el precio y su certificado energético."],
-      ...(graba.length ? [["Tu voz", `${graba.length === 1 ? "Un vídeo tuyo" : (graba.length === 2 ? "Dos" : graba.length) + " vídeos tuyos"} hablando a cámara. Nosotros te damos el guion.`]] : [])].map(([t, d], i) => `<article style="--i:${i}"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
+      ...(graba.length ? [["El equipo", `${graba.length === 1 ? "Un vídeo" : (graba.length === 2 ? "Dos" : graba.length) + " vídeos"} de alguien del equipo hablando a cámara. Nosotros ponemos el guion.`]] : [])].map(([t, d], i) => `<article style="--i:${i}"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
 </section>
 
 <section class="pl-fechas"><h2>Las fechas importantes</h2><ol class="hitos">${hitos.map(([f, t]) => `<li><b>${corta(f)}</b><span>${t}</span></li>`).join("")}</ol></section>
 
 <section class="pl-fin"><div class="arco2">${vid("plan-2")}<i></i><div class="cen"><h2>${ok ? "Plan aprobado" : "¿Empezamos?"}</h2>
-  <p>${ok ? "Ya estamos preparando tus publicaciones. Te avisaremos cuando puedas verlas." : "Si te gusta el plan, dínoslo. Si cambiarías algo, también."}</p>
-  ${D.rol === "clienta" ? `<div class="bot2">${ok ? "" : '<button class="ll" id="plok">Me gusta el plan</button>'}<button id="plco">${ok ? "Añadir un comentario" : "Cambiaría algo"}</button></div><form id="plf" hidden><label for="plt">Tu comentario</label><textarea id="plt" rows="3" required></textarea><button class="ll">Enviar</button></form>` : ""}</div></div></section>
+  <p>${ok ? "Ya estamos preparando las publicaciones. Os avisaremos cuando podáis verlas." : "Si os gusta el plan, decídnoslo. Si cambiaríais algo, también."}</p>
+  ${D.rol === "clienta" ? `<div class="bot2">${ok ? "" : '<button class="ll" id="plok">Nos gusta el plan</button>'}<button id="plco">${ok ? "Añadir un comentario" : "Cambiaríamos algo"}</button></div><form id="plf" hidden><label for="plt">Vuestro comentario</label><textarea id="plt" rows="3" required></textarea><button class="ll">Enviar</button></form>` : ""}</div></div></section>
 <dialog class="idea" id="idea"></dialog>`;
   },
 
@@ -104,18 +104,18 @@ window.PLAN = {
     $("[data-baja]", R).onclick = () => salta(1);
     $$("[data-sec]", R).forEach(b => b.onclick = () => scrollTo({ top: $("." + b.dataset.sec, R).getBoundingClientRect().top + scrollY + 2, behavior: quieto ? "auto" : "smooth" }));
     $$("[data-ir]", R).forEach(b => b.onclick = () => { const s = b.closest("section"), n = +s.dataset.pasos; if (suelto.matches) { parado = 1; return pon(s, +b.dataset.ir); } scrollTo({ top: s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * (+b.dataset.ir + .5) / n, behavior: quieto ? "auto" : "smooth" }); });
-    $$("[data-ej]", R).forEach(b => b.onclick = () => { const m = b.closest(".movil"); parado = 1; m.classList.toggle("si", b.dataset.ej === "1"); avisa(b.dataset.ej === "1" ? "Así de fácil. Nos llega al momento." : "Nos escribes qué cambiarías y te enseñamos otra versión."); });
+    $$("[data-ej]", R).forEach(b => b.onclick = () => { const m = b.closest(".movil"); parado = 1; m.classList.toggle("si", b.dataset.ej === "1"); avisa(b.dataset.ej === "1" ? "Así de fácil. Nos llega al momento." : "Nos escribís qué cambiaríais y os enseñamos otra versión."); });
     $$("[data-ff]", R).forEach(b => b.onclick = () => { const v = b.getAttribute("aria-pressed") === "true"; $$("[data-ff]", R).forEach(x => x.setAttribute("aria-pressed", x === b && !v)); $(".cal", R).dataset.solo = v ? "" : b.dataset.ff; });
 
     const ps = D.piezas.filter(p => p.fecha.startsWith(mes) && p.estado !== "borrador"), dl = $("#idea");
-    const abre = i => { const p = ps[i]; dl.className = "idea f-" + p.formato; dl.innerHTML = `<button class="cie" aria-label="Cerrar">Cerrar</button><p class="ff">${FOR[p.formato]}</p><p class="nn">${+p.fecha.slice(8)}</p><p>${esc(larga(p.fecha))}, ${esc(p.hora)}</p><h2>${esc(p.titulo)}</h2><p class="ob">${esc(p.objetivo)}</p>${p.entrega ? `<p class="en">Este vídeo lo grabas tú. Nos lo envías antes del ${esc(larga(p.entrega))}.</p>` : ""}<div class="nv"><button data-d="-1" ${i ? "" : "disabled"}>Anterior</button><button data-d="1" ${i < ps.length - 1 ? "" : "disabled"}>Siguiente</button></div>`;
+    const abre = i => { const p = ps[i]; dl.className = "idea f-" + p.formato; dl.innerHTML = `<button class="cie" aria-label="Cerrar">Cerrar</button><p class="ff">${FOR[p.formato]}</p><p class="nn">${+p.fecha.slice(8)}</p><p>${esc(larga(p.fecha))}, ${esc(p.hora)}</p><h2>${esc(p.titulo)}</h2><p class="ob">${esc(p.objetivo)}</p>${p.entrega ? `<p class="en">Este vídeo lo graba alguien del equipo. Nos hace falta antes del ${esc(larga(p.entrega))}.</p>` : ""}<div class="nv"><button data-d="-1" ${i ? "" : "disabled"}>Anterior</button><button data-d="1" ${i < ps.length - 1 ? "" : "disabled"}>Siguiente</button></div>`;
       dl.dataset.i = i; if (!dl.open) { dl.tabIndex = -1; dl.showModal(); dl.focus(); } $(".cie", dl).onclick = () => dl.close(); $$("[data-d]", dl).forEach(b => b.onclick = () => abre(i + +b.dataset.d)); };
     $$("[data-p]", R).forEach(b => b.onclick = () => abre(ps.findIndex(p => p.id === b.dataset.p)));
     dl.onclick = e => { if (e.target === dl) dl.close(); }; dl.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = +dl.dataset.i + d; if (d && ps[i]) abre(i); };
 
     if ($("#plok")) $("#plok").onclick = e => haz(e.target, async () => { await pide("plan", { mes, que: "aprobar" }); await recarga(); avisa("¡Genial! Nos ponemos con ello."); });
     if ($("#plco")) $("#plco").onclick = () => { $("#plf").hidden = false; $("#plt").focus(); };
-    if ($("#plf")) $("#plf").onsubmit = e => { e.preventDefault(); const t = $("#plt").value.trim(); if (t) haz($("#plf button"), async () => { await pide("plan", { mes, que: "comentar", texto: t }); await recarga(); avisa("Recibido. Lo miramos y te decimos."); }); };
+    if ($("#plf")) $("#plf").onsubmit = e => { e.preventDefault(); const t = $("#plt").value.trim(); if (t) haz($("#plf button"), async () => { await pide("plan", { mes, que: "comentar", texto: t }); await recarga(); avisa("Recibido. Lo miramos y os decimos."); }); };
   }
 };
 }
