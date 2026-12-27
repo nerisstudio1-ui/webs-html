@@ -12,7 +12,7 @@ const ESTADOS = ['borrador', 'revision', 'cambios', 'aprobado', 'programado', 'p
 
 function fin(array $d, int $c = 200): never { http_response_code($c); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
 function falla(string $t, int $c = 400): never { fin(['error' => $t], $c); }
-set_exception_handler(function (Throwable $e) { error_log((string)$e); falla('No se ha podido completar. Inténtelo de nuevo en un momento.', 500); });
+set_exception_handler(function (Throwable $e) { error_log((string)$e); falla('No se ha podido completar. Prueba otra vez en un momento.', 500); });
 
 function bd(): PDO {
   static $b = null; if ($b) return $b;
@@ -91,12 +91,12 @@ $a = (string)($d['a'] ?? '');
 
 if ($a === 'entrar') {
   $ip = $_SERVER['REMOTE_ADDR'] ?? ''; q('DELETE FROM intentos WHERE cuando<?', [time() - 900]);
-  if ((int)q('SELECT COUNT(*) n FROM intentos WHERE ip=?', [$ip])->fetch()['n'] >= 8) falla('Demasiados intentos. Espere quince minutos.', 429);
+  if ((int)q('SELECT COUNT(*) n FROM intentos WHERE ip=?', [$ip])->fetch()['n'] >= 8) falla('Demasiados intentos. Espera quince minutos.', 429);
   $c = is_string($d['clave'] ?? null) ? $d['clave'] : '';
   foreach (['clienta', 'estudio'] as $r) if (password_verify($c, ajuste('clave_' . $r))) {
     session_regenerate_id(true); $_SESSION = ['rol' => $r, 'sello' => sha1(ajuste('clave_' . $r))]; q('DELETE FROM intentos WHERE ip=?', [$ip]); fin(['rol' => $r]);
   }
-  q('INSERT INTO intentos VALUES(?,?)', [$ip, time()]); falla('La clave no es correcta.', 401);
+  q('INSERT INTO intentos VALUES(?,?)', [$ip, time()]); falla('La contraseña no es correcta.', 401);
 }
 if (!$rol) falla('Sesión cerrada.', 401);
 $est = $rol === 'estudio';
@@ -115,16 +115,16 @@ switch ($a) {
   case 'decidir':
     if ($est) falla('La aprobación es solo de la clienta.', 403);
     $ok = ($d['que'] ?? '') === 'aprobar'; $t = txt($d['texto'] ?? '');
-    if (!$ok && $t === '') falla('Cuéntenos qué cambiaría.');
+    if (!$ok && $t === '') falla('Escribe qué quieres cambiar.');
     bd()->exec('BEGIN IMMEDIATE'); $p = pieza((string)$d['id']);
-    if ((int)$p['version'] !== (int)($d['version'] ?? 0)) { bd()->exec('ROLLBACK'); falla('El estudio acaba de actualizar esta publicación. Revise la versión nueva.', 409); }
-    if (!in_array($p['estado'], $ok ? ['revision', 'cambios'] : ['revision', 'cambios', 'aprobado'], true)) { bd()->exec('ROLLBACK'); falla('Esta publicación ya no admite cambios desde aquí. Escríbanos en la conversación.', 409); }
+    if ((int)$p['version'] !== (int)($d['version'] ?? 0)) { bd()->exec('ROLLBACK'); falla('El estudio acaba de actualizar esta publicación. Mira la versión nueva.', 409); }
+    if (!in_array($p['estado'], $ok ? ['revision', 'cambios'] : ['revision', 'cambios', 'aprobado'], true)) { bd()->exec('ROLLBACK'); falla('Esta publicación ya no admite cambios desde aquí. Escríbenos un mensaje.', 409); }
     q('UPDATE piezas SET estado=? WHERE id=?', [$ok ? 'aprobado' : 'cambios', $p['id']]); evento($p['id'], $rol, $ok ? 'aprobado' : 'cambios', $t, (int)$p['version']); bd()->exec('COMMIT');
     $ti = json_decode($p['json'], true)['titulo'];
     aviso('estudio', ($ok ? 'Aprobada: ' : 'Pide cambios: ') . $ti, ($ok ? "Ha aprobado «{$ti}»." : "Cambios en «{$ti}»:\n\n$t")); fin(['ok' => 1]);
 
   case 'comentar':
-    $p = pieza((string)$d['id']); $t = txt($d['texto'] ?? ''); if ($t === '') falla('Escriba el mensaje.');
+    $p = pieza((string)$d['id']); $t = txt($d['texto'] ?? ''); if ($t === '') falla('Escribe el mensaje.');
     if (!$est && $p['estado'] === 'borrador') falla('Esa publicación ya no existe.', 404);
     evento($p['id'], $rol, 'mensaje', $t, (int)$p['version']); aviso($est ? 'clienta' : 'estudio', 'Mensaje en «' . json_decode($p['json'], true)['titulo'] . '»', $t); fin(['ok' => 1]);
 
@@ -134,14 +134,14 @@ switch ($a) {
     if ($j['titulo'] === '') falla('Falta el título.');
     if (!preg_match('/^\d{4}-\d\d-\d\d$/', $j['fecha']) || !strtotime($j['fecha'])) falla('La fecha no es válida.');
     if (!preg_match('/^(\d{4}-\d\d-\d\d)?$/', $j['entrega'])) falla('La fecha límite no es válida.');
-    if (!in_array($j['formato'], ['post', 'carrusel', 'reel', 'story'], true)) falla('Elija un formato.');
+    if (!in_array($j['formato'], ['post', 'carrusel', 'reel', 'story'], true)) falla('Elige un formato.');
     $j['medios'] = array_slice(array_values(array_filter(array_map(fn($m) => txt($m, 200), (array)($n['medios'] ?? [])), fn($m) => $m !== '' && !str_contains($m, '..') && is_file(MEDIA . '/' . $m))), 0, 20);
     $g = $n['guion'] ?? null; if (is_array($g) && !empty($g['escenas'])) $j['guion'] = ['duracion' => txt($g['duracion'] ?? '', 60), 'rodaje' => txt($g['rodaje'] ?? ''),
       'escenas' => array_map(fn($e) => array_map(fn($i) => txt($e[$i] ?? '', 1500), [0, 1, 2, 3]), array_slice((array)$g['escenas'], 0, 40))];
     $id = txt($n['id'] ?? '', 80);
     if ($id === '') { $id = 'p' . date('ymd') . '-' . bin2hex(random_bytes(3)); q('INSERT INTO piezas VALUES(?,?,?,1,?)', [$id, $j['fecha'], 'borrador', json_encode($j, JSON_UNESCAPED_UNICODE)]); fin(['id' => $id]); }
     bd()->exec('BEGIN IMMEDIATE'); $p = pieza($id);
-    if ((int)$p['version'] !== (int)($n['version'] ?? 0)) { bd()->exec('ROLLBACK'); falla('Alguien la ha editado mientras tanto. Recargue para ver la última versión.', 409); }
+    if ((int)$p['version'] !== (int)($n['version'] ?? 0)) { bd()->exec('ROLLBACK'); falla('Alguien la ha editado mientras tanto. Recarga para ver la última versión.', 409); }
     // Tocar algo ya aprobado obliga a aprobarlo otra vez.
     $e = in_array($p['estado'], ['borrador', 'publicado'], true) ? $p['estado'] : 'revision';
     q('UPDATE piezas SET fecha=?,estado=?,version=version+1,json=? WHERE id=?', [$j['fecha'], $e, json_encode($j, JSON_UNESCAPED_UNICODE), $id]);
@@ -159,13 +159,13 @@ switch ($a) {
   case 'trozo':
     $s = (string)($d['subida'] ?? ''); $i = (int)($d['i'] ?? -1); $total = (int)($d['total'] ?? 0); $nom = txt($d['nombre'] ?? '', 160); $ext = strtolower(pathinfo($nom, PATHINFO_EXTENSION));
     if (!preg_match('/^[a-f0-9]{16,40}$/', $s) || $i < 0 || $total < 1 || $i >= $total) falla('Subida no válida.');
-    if (!isset(TIPOS[$ext])) falla('Ese tipo de archivo no se admite. Puede subir fotos, vídeos, audios, PDF y Word.');
-    if ($_FILES['trozo']['error'] !== UPLOAD_ERR_OK) falla('El archivo se ha cortado. Vuelva a intentarlo.');
+    if (!isset(TIPOS[$ext])) falla('Ese tipo de archivo no se admite. Puedes subir fotos, vídeos, audios, PDF y Word.');
+    if ($_FILES['trozo']['error'] !== UPLOAD_ERR_OK) falla('El archivo se ha cortado. Prueba otra vez.');
     if (!is_dir(PRIV . '/tmp')) mkdir(PRIV . '/tmp', 0700, true);
     foreach (glob(PRIV . '/tmp/*') as $v) if (filemtime($v) < time() - 86400) unlink($v);
     $t = PRIV . '/tmp/' . hash('sha256', session_id() . $s); $ya = (int)($_SESSION['sub'][$s] ?? 0);
-    if ($i !== $ya) falla('El archivo se ha cortado. Vuelva a intentarlo.', 409);
-    if ((is_file($t) ? filesize($t) : 0) + $_FILES['trozo']['size'] > MAXIMO) { @unlink($t); falla('El archivo supera los 600 MB. Envíelo en partes más cortas.'); }
+    if ($i !== $ya) falla('El archivo se ha cortado. Prueba otra vez.', 409);
+    if ((is_file($t) ? filesize($t) : 0) + $_FILES['trozo']['size'] > MAXIMO) { @unlink($t); falla('El archivo supera los 600 MB. Envíalo en partes más cortas.'); }
     if (file_put_contents($t, file_get_contents($_FILES['trozo']['tmp_name']), $i ? FILE_APPEND : 0) === false) falla('No queda espacio para guardar el archivo.', 507);
     $_SESSION['sub'][$s] = $i + 1; if ($i + 1 < $total) fin(['sigue' => $i + 1]);
     unset($_SESSION['sub'][$s]); $dir = date('Y-m'); if (!is_dir(MEDIA . "/$dir")) mkdir(MEDIA . "/$dir", 0700, true);
@@ -174,13 +174,13 @@ switch ($a) {
     q('INSERT INTO material(nombre,ruta,tam,carpeta,rol,cuando) VALUES(?,?,?,?,?,?)', [$nom, $ruta, filesize(MEDIA . "/$ruta"), txt($d['carpeta'] ?? '', 60) ?: 'Otros', $rol, time()]); fin(['ruta' => $ruta]);
 
   case 'quitar': $m = q('SELECT * FROM material WHERE id=?', [(int)($d['id'] ?? 0)])->fetch(); if (!$m) falla('Ese archivo ya no existe.', 404);
-    if (!$est && $m['rol'] !== $rol) falla('Solo puede quitar los archivos que ha subido usted.', 403);
+    if (!$est && $m['rol'] !== $rol) falla('Solo puedes quitar los archivos que has subido tú.', 403);
     foreach (q('SELECT json FROM piezas') as $p) if (in_array($m['ruta'], json_decode($p['json'], true)['medios'] ?? [], true)) falla('Ese archivo se está usando en una publicación.', 409);
     q('DELETE FROM material WHERE id=?', [$m['id']]); @unlink(MEDIA . '/' . $m['ruta']); fin(['ok' => 1]);
 
   case 'ajustes': $soloEstudio();
-    foreach (['correo_estudio', 'correo_clienta'] as $k) { $v = txt($d[$k] ?? '', 200); if ($v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) falla('Revise los correos.'); pon($k, $v); }
-    foreach (['clienta', 'estudio'] as $r) { $v = (string)($d['clave_' . $r] ?? ''); if ($v === '') continue; if (strlen($v) < 10) falla('La clave debe tener al menos diez caracteres.');
+    foreach (['correo_estudio', 'correo_clienta'] as $k) { $v = txt($d[$k] ?? '', 200); if ($v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) falla('Revisa los correos.'); pon($k, $v); }
+    foreach (['clienta', 'estudio'] as $r) { $v = (string)($d['clave_' . $r] ?? ''); if ($v === '') continue; if (strlen($v) < 10) falla('La contraseña debe tener al menos diez caracteres.');
       pon('clave_' . $r, password_hash($v, PASSWORD_DEFAULT)); if ($r === $rol) $_SESSION['sello'] = sha1(ajuste('clave_' . $r)); }
     fin(['ok' => 1]);
 }

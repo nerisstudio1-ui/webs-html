@@ -1,35 +1,28 @@
 @font-face {
-  font-family: 'Bodoni Moda';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(-hPjfJMShrpsGFUt8oU7awIA.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Bodoni Moda';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(-hPjfJMShrpsGFUt8oXzawIA.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Jost';
+  font-family: 'Montserrat';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url(Nqw79Ij1E865zBUv7mz9JQVG.ttf) format('truetype');
+  src: url(montserrat-300.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(Nqw79Ij1E865zBUv7myjJQVG.ttf) format('truetype');
+  src: url(montserrat-400.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Jost';
+  font-family: 'Montserrat';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(Nqw79Ij1E865zBUv7myRJQVG.ttf) format('truetype');
+  src: url(montserrat-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(montserrat-600.ttf) format('truetype');
 }

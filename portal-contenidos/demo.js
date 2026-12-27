@@ -22,7 +22,7 @@ window.PORTAL_DEMO = {
   url: r => vivos[r] || "media/" + r.replace("2027-01/", "")
 };
 const b = document.createElement("div"); b.className = "demo"; document.body.prepend(b);
-const pinta = () => { b.innerHTML = `<span>Vista previa: lo que pruebe aquí no se guarda.</span><span>Ver como <button data-r="clienta" aria-pressed="${rol === "clienta"}">Clienta</button> <button data-r="estudio" aria-pressed="${rol === "estudio"}">Estudio</button></span>`;
+const pinta = () => { b.innerHTML = `<span>Vista previa: lo que pruebes aquí no se guarda.</span><span>Ver como <button data-r="clienta" aria-pressed="${rol === "clienta"}">Clienta</button> <button data-r="estudio" aria-pressed="${rol === "estudio"}">Estudio</button></span>`;
   b.querySelectorAll("button").forEach(x => x.onclick = () => { rol = x.dataset.r; pinta(); PORTAL_CARGA(); }); };
 pinta();
 }
