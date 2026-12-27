@@ -55,15 +55,15 @@ async function carga() {
 }
 
 /* ---------- Marco ---------- */
-// Mientras no haya contenido enviado, la clienta solo ve el plan y los archivos.
+// Mientras no haya contenido enviado, la clienta ve el plan, el apartado de aprobar (vacío y explicado) y los archivos.
 const hayPlan = () => delMes().some(p => p.estado !== "borrador"), hayContenido = () => D.rol === "estudio" || D.piezas.some(p => !["plan", "borrador"].includes(p.estado));
-const VIS = () => [...(hayPlan() ? [["plan", "Plan"]] : []), ...(hayContenido() ? [["inicio", D.rol === "estudio" ? "Inicio" : "Aprobar"], ["calendario", "Calendario"], ["perfil", "Instagram"]] : []), ["material", "Archivos"], ...(D.rol === "estudio" ? [["ajustes", "Ajustes"]] : [])];
+const VIS = () => [...(hayPlan() ? [["plan", "Plan"]] : []), ["inicio", D.rol === "estudio" ? "Inicio" : "Aprobar"], ...(hayContenido() ? [["calendario", "Calendario"], ["perfil", "Instagram"]] : []), ["material", "Archivos"], ...(D.rol === "estudio" ? [["ajustes", "Ajustes"]] : [])];
 function pinta() {
   if (!D) return; const h = location.hash.slice(1) || defecto();
   if (h.startsWith("p-")) { if (!$("#app main.v")) vista(defecto()); return hoja(D.piezas.find(p => p.id === h.slice(2)) || (h === "p-nueva" && D.rol === "estudio" ? { id: "", formato: "post", fecha: mes + "-01", hora: "19:00", medios: [], estado: "borrador" } : null)); }
   cierraHoja(); vista(VIS().some(v => v[0] === h) ? h : defecto());
 }
-const defecto = () => D.rol === "estudio" ? "inicio" : hayPlan() && !D.piezas.some(espera) ? "plan" : hayContenido() ? "inicio" : "material";
+const defecto = () => D.rol === "estudio" ? "inicio" : hayPlan() && !D.piezas.some(espera) ? "plan" : "inicio";
 let actual = "inicio";
 function vista(v) {
   actual = v; const y = $("#app").dataset.v === v ? scrollY : 0;
@@ -73,14 +73,29 @@ function vista(v) {
   $("#salir").onclick = e => haz(e.target, async () => { await API.pide("salir"); D = null; location.hash = ""; entrada(); });
   $$("[data-mes]").forEach(b => b.onclick = () => { const d = dt(mes + "-01"); d.setMonth(d.getMonth() + +b.dataset.mes); mes = iso(d).slice(0, 7); vista(v); });
   $$("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; vista(v); });
-  if (v === "plan") PLAN.enlaza(ctx()); if (v === "material") enlazaMaterial(); if (v === "ajustes") enlazaAjustes();
+  if (v === "plan") PLAN.enlaza(ctx()); if (v === "inicio" && D.rol !== "estudio") enlazaEjemplo(); if (v === "material") enlazaMaterial(); if (v === "ajustes") enlazaAjustes();
 }
 const ctx = () => ({ D, mes, esc, MES, DIA, FOR, dt, larga, limite, avisa, haz, pide: API.pide.bind(API), recarga: carga });
 const nomMes = () => MES[+mes.slice(5) - 1];
 const cabMes = t => `<div class="cabmes"><h1><small>${esc(t)}</small>${nomMes()[0].toUpperCase() + nomMes().slice(1)} ${mes.slice(0, 4)}</h1><div class="pasa"><button data-mes="-1" aria-label="Mes anterior">←</button><button data-mes="1" aria-label="Mes siguiente">→</button></div></div>`;
 
+/* ---------- Aprobar (la clienta) ---------- */
+const listas = () => { const ps = delMes(), l = [["Por aprobar", "Las que esperan vuestra respuesta.", p => p.estado === "revision"], ["Con cambios", "Las que estamos corrigiendo.", p => p.estado === "cambios"], ["Aprobadas", "Las que ya tienen vuestro sí.", p => ["aprobado", "programado", "publicado"].includes(p.estado)]];
+  return `<section class="ap ap-listas"><h2>Las publicaciones de ${nomMes()}</h2><div class="tres">${l.map(([t, d, f]) => { const x = ps.filter(f); return `<article><h3>${t} <b>${x.length}</b></h3><p>${d}</p>${x.length ? `<ul>${x.map(p => `<li><a href="#p-${esc(p.id)}">${mini(p)}<b>${esc(p.titulo)}</b><span>${FOR[p.formato]}, ${esc(larga(p.fecha))}</span></a></li>`).join("")}</ul>` : `<div class="hueco">Vacío por ahora</div>`}</article>`; }).join("")}</div></section>`; };
+const explica = () => `<section class="ap ap-como"><h2>Cómo se aprueba</h2><p class="ent">Este es un ejemplo. Los botones se pueden probar.</p>
+  <div class="ejemplo" id="ejemplo"><img src="marca/plan-post.jpg" alt="Ejemplo de publicación: una casa con piscina al anochecer"><div>
+    <ol><li><b>Mirad la imagen o el vídeo</b><span>Se ve igual que se verá en Instagram.</span></li><li><b>Leed el texto</b><span>Aparece debajo, en español y en inglés.</span></li><li><b>Elegid un botón</b><span>Aprobar o Pedir cambios.</span></li></ol>
+    <div class="bot"><button class="b lleno" data-ej="si">Aprobar</button><button class="b borde" data-ej="no">Pedir cambios</button></div><p class="res" role="status">La respuesta nos llega al momento.</p></div></div></section>`;
+const dudas = () => `<section class="ap ap-dudas"><h2>Por si surge la duda</h2><dl><div><dt>¿Y si no contestamos a tiempo?</dt><dd>Esperamos. Sin aprobar, no se publica nada.</dd></div><div><dt>¿Podemos cambiar de idea?</dt><dd>Sí. Una publicación aprobada admite cambios hasta que la programamos.</dd></div><div><dt>¿Quién puede aprobar?</dt><dd>Cualquier persona del equipo que tenga la contraseña.</dd></div></dl></section>`;
+function aprobarVacio() {
+  const p = delMes().find(p => p.estado === "plan");
+  return `<section class="ap ap-cab"><h1>Aquí aprobaréis cada publicación</h1><p>Cuando una publicación esté lista, aparecerá en esta página. La veréis terminada y decidiréis si sale o si hay que cambiar algo.</p><p class="aviso">Todavía no hay ninguna.${p ? ` La primera es «${esc(p.titulo)}» y hay que aprobarla antes del ${esc(larga(limite(p.fecha)))}.` : ""}</p></section>${explica()}${listas()}${dudas()}`;
+}
+const enlazaEjemplo = () => $$("#ejemplo [data-ej]").forEach(b => b.onclick = () => { const si = b.dataset.ej === "si"; $("#ejemplo").dataset.r = b.dataset.ej; $("#ejemplo .res").innerHTML = si ? "<b>Aprobada.</b> La publicamos el día y a la hora previstos." : "<b>Se abre un cuadro para escribir.</b> Contáis qué cambiaríais y la versión nueva aparece aquí."; });
+
 /* ---------- Inicio ---------- */
 function inicio() {
+  if (!hayContenido()) return aprobarVacio();
   const ps = delMes().filter(p => p.estado !== "borrador" && p.estado !== "plan"), enPlan = delMes().filter(p => p.estado === "plan").length, ok = ps.filter(p => !pend(p)).length, cola = ps.filter(espera), n = cola.length, est = D.rol === "estudio";
   const prox = cola[0], pct = ps.length ? ok / ps.length * 100 : 0;
   const tit = !ps.length ? est && enPlan ? `${enPlan} publicaciones listas para enviar` : "Estamos preparando este mes" : est ? (n ? n === 1 ? "Hay cambios en 1 publicación" : `Hay cambios en ${n} publicaciones` : ok === ps.length ? "Todo aprobado" : "Falta la aprobación de la clienta") : n ? (n === 1 ? "Queda 1 publicación por aprobar" : `Quedan ${n} publicaciones por aprobar`) : ps.some(p => p.estado === "cambios") ? "Estamos haciendo los cambios" : "Todo aprobado";
@@ -88,12 +103,12 @@ function inicio() {
   return `<section class="heroe"><img src="marca/inicio.jpg" alt=""><div>
       <h1><small>${nomMes()[0].toUpperCase() + nomMes().slice(1)} ${mes.slice(0, 4)}</small>${tit}</h1>
       <div class="barra" role="img" aria-label="${ok} de ${ps.length} aprobadas"><i style="width:${pct}%"></i></div>
-      <p>${est && enPlan ? `La clienta ve el plan, pero no el contenido de ${enPlan === 1 ? "1 publicación" : enPlan + " publicaciones"}. Ábrelas y pulsa «Enviar a la clienta» cuando quieras. ` : ""}${ps.length ? `${ok} de ${ps.length} aprobadas.` : ""}${prox && !est ? ` Aprueba la primera antes del ${esc(larga(limite(prox.fecha)))}.` : ""}</p>${est || !n ? "" : `<ol class="como"><li>Abre la publicación</li><li>Mira la imagen y lee el texto</li><li>Pulsa Aprobar o Pedir cambios</li></ol>`}
+      <p>${est && enPlan ? `La clienta ve el plan, pero no el contenido de ${enPlan === 1 ? "1 publicación" : enPlan + " publicaciones"}. Ábrelas y pulsa «Enviar a la clienta» cuando quieras. ` : ""}${ps.length ? `${ok} de ${ps.length} aprobadas.` : ""}${prox && !est ? ` Hay que aprobar la primera antes del ${esc(larga(limite(prox.fecha)))}.` : ""}</p>${est || !n ? "" : `<ol class="como"><li>Abrid la publicación</li><li>Mirad la imagen y leed el texto</li><li>Elegid Aprobar o Pedir cambios</li></ol>`}
       ${prox ? `<a class="b claro" href="#p-${esc(prox.id)}">${est ? "Ver los cambios" : ok ? "Seguir" : "Empezar"}</a>` : `<a class="b claro" href="#calendario">Ver el calendario</a>`}
       ${est ? `<a class="b fino" href="#p-nueva">Nueva publicación</a>` : ""}</div></section>
-    <section class="resumen">${Object.entries(FOR).map(([k, t]) => { const x = (ps.length ? ps : delMes().filter(p => p.estado === "plan")).filter(p => p.formato === k).length; return `<div><b>${x}</b><span>${x === 1 ? t.toLowerCase() : { post: "posts", carrusel: "carruseles", reel: "reels", story: "stories" }[k]}</span></div>`; }).join("")}</section>
+    ${est ? "" : listas()}<section class="resumen" ${est ? "" : "hidden"}>${Object.entries(FOR).map(([k, t]) => { const x = (ps.length ? ps : delMes().filter(p => p.estado === "plan")).filter(p => p.formato === k).length; return `<div><b>${x}</b><span>${x === 1 ? t.toLowerCase() : { post: "posts", carrusel: "carruseles", reel: "reels", story: "stories" }[k]}</span></div>`; }).join("")}</section>
     <div class="dos"><section><h2>${est ? "Pendiente de la clienta" : "Qué necesitamos"}</h2>${conf.length ? `<ul class="lineas">${conf.map(p => `<li><a href="#p-${esc(p.id)}"><b>${esc(p.titulo)}</b><span>${esc(p.nota)}</span><em>${graba(p) ? "Enviadnos los vídeos antes de terminar el" : "Decidnos algo antes del"} ${esc(larga(p.entrega || limite(p.fecha)))}</em></a></li>`).join("")}</ul>` : `<p class="nada">Ahora mismo, nada.</p>`}</section>
-    <section><h2>Últimas novedades</h2>${act.length ? `<ul class="lineas">${act.map(e => { const p = D.piezas.find(p => p.id === e.pieza); return `<li><a href="#${p ? "p-" + esc(e.pieza) : "plan"}"><b>${esc(p?.titulo || "El plan del mes")}</b><span>${esc(frase(e))}${e.texto ? `: ${esc(e.texto.slice(0, 140))}` : ""}</span><em>${cuando(e.cuando)}</em></a></li>`; }).join("")}</ul>` : `<p class="nada">Aquí verás lo que apruebas, los cambios y los mensajes.</p>`}</section></div>`;
+    <section><h2>Últimas novedades</h2>${act.length ? `<ul class="lineas">${act.map(e => { const p = D.piezas.find(p => p.id === e.pieza); return `<li><a href="#${p ? "p-" + esc(e.pieza) : "plan"}"><b>${esc(p?.titulo || "El plan del mes")}</b><span>${esc(frase(e))}${e.texto ? `: ${esc(e.texto.slice(0, 140))}` : ""}</span><em>${cuando(e.cuando)}</em></a></li>`; }).join("")}</ul>` : `<p class="nada">Aquí aparecerá lo que se aprueba, los cambios y los mensajes.</p>`}</section></div>${est ? "" : explica() + dudas()}`;
 }
 const quien = r => r === "estudio" ? "Neris Studio" : "The Address Ibiza";
 const frase = e => quien(e.rol) + " " + ({ aprobado: e.rol === "estudio" ? "ha quitado la programación" : "ha aprobado la publicación", cambios: "pide cambios", mensaje: "escribe", plan_ok: "ha aprobado el plan", version: "ha subido una versión nueva", programado: "la ha programado", publicado: "la ha publicado", revision: "la ha enviado para aprobar", borrador: "la ha pasado a borrador" }[e.tipo] || "");

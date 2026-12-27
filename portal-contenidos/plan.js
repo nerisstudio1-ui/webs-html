@@ -15,7 +15,7 @@ const TEMAS = [
   ["Developers", "El servicio para promotores y constructores.", ["Developers"], "tema-developers"]];
 const PASOS = [
   ["Lo preparamos", "Hacemos las imágenes y los vídeos, y escribimos los textos en español y en inglés."],
-  ["Lo ves aquí", "Entráis en esta web con vuestra contraseña y veis cada publicación terminada."],
+  ["Lo ves aquí", "En el apartado Aprobar de esta web veis cada publicación terminada."],
   ["Vosotros decidís", "Pulsáis Aprobar o Pedir cambios. Si pedís cambios, os enseñamos otra versión."],
   ["Lo publicamos", "El día y a la hora del calendario. Vosotros no tenéis que hacer nada."]];
 const img = (n, x = "") => `<img src="marca/${n}.jpg" alt="" ${x}>`;
