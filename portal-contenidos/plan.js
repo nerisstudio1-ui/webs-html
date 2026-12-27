@@ -79,29 +79,32 @@ window.PLAN = {
   },
 
   enlaza({ D, mes, esc, FOR, larga, pide, avisa, haz, recarga }) {
-    limpia(); const R = $("main.v-plan"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, hero = $(".pl-hero"), fin = $(".pl-fin"), secs = $$("[data-pasos]", R);
+    limpia(); const R = $("main.v-plan"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, hero = $(".pl-hero"), fin = $(".pl-fin"), suelto = matchMedia("(max-width:820px),(max-height:640px)"), secs = $$("[data-pasos]", R);
     const recorre = s => { const r = s.getBoundingClientRect(), h = r.height - innerHeight; return h > 4 ? Math.min(1, Math.max(0, -r.top / h)) : 0; };
     const pon = (s, i) => { if (s._i === i) return; s._i = i; for (const q of [".tema", ".ps li", ".tabs button"]) [...$$(q, s)].forEach((e, k) => e.classList.toggle("on", k === i)); const m = $(".movil", s); if (m) m.dataset.paso = i; };
     let cua = 0; const mide = () => { cua = 0; if (!R.isConnected) return limpia();
       const p = Math.min(1, recorre(hero) / .8); hero.style.setProperty("--p", (p * p * (3 - 2 * p)).toFixed(4));
       const li = [...$$("section", R)].filter(s => s.getBoundingClientRect().top < innerHeight * .5).at(-1); $(".indice", R).classList.toggle("on", !!li && li !== hero && li !== fin); $$("[data-sec]", R).forEach(b => b.toggleAttribute("aria-current", !!li?.classList.contains(b.dataset.sec)));
       const q = fin.getBoundingClientRect(); fin.style.setProperty("--p", Math.min(1, Math.max(0, 1 - q.top / innerHeight)).toFixed(4));
-      secs.forEach(s => { const n = +s.dataset.pasos; pon(s, Math.min(n - 1, Math.floor(recorre(s) * n))); }); };
+      secs.forEach(s => { if (suelto.matches) { if (s._i == null) pon(s, 0); return; } const n = +s.dataset.pasos; pon(s, Math.min(n - 1, Math.floor(recorre(s) * n))); }); };
     const pide1 = () => { cua ||= requestAnimationFrame(mide); };
     // Con las flechas se pasa de una pantalla a la siguiente, como en una presentación.
-    const paradas = () => { const y = scrollY, a = []; for (const s of R.children) { if (s.tagName !== "SECTION") continue; const t = s.getBoundingClientRect().top + y, n = +s.dataset.pasos || 0; if (s === hero) a.push(0, (s.offsetHeight - innerHeight) * .86); else if (n) for (let i = 0; i < n; i++) a.push(t + (s.offsetHeight - innerHeight) * (i + .5) / n); else { a.push(t); for (let k = innerHeight * .8; k < s.offsetHeight - innerHeight * .75; k += innerHeight * .8) a.push(t + k); } } return a.map(Math.round); };
+    const paradas = () => { const y = scrollY, a = []; for (const s of R.children) { if (s.tagName !== "SECTION") continue; const t = s.getBoundingClientRect().top + y, n = +s.dataset.pasos || 0; if (s === hero) a.push(0, (s.offsetHeight - innerHeight) * .86); else if (n && !suelto.matches) for (let i = 0; i < n; i++) a.push(t + (s.offsetHeight - innerHeight) * (i + .5) / n); else { a.push(t); for (let k = innerHeight * .8; k < s.offsetHeight - innerHeight * .75; k += innerHeight * .8) a.push(t + k); } } return a.map(Math.round); };
     const salta = d => { const a = paradas(), y = Math.round(scrollY), z = d > 0 ? a.find(v => v > y + 12) : a.filter(v => v < y - 12).at(-1); if (z != null) scrollTo({ top: z, behavior: quieto ? "auto" : "smooth" }); };
     const tecla = e => { if (e.target.closest?.("textarea,input") || $("#idea").open || !$("#hoja").hidden) return; const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); salta(d); } };
     addEventListener("scroll", pide1, { passive: true }); addEventListener("resize", pide1); addEventListener("keydown", tecla);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.target.tagName === "VIDEO") { if (quieto) e.target.pause(); else e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); } else if (e.isIntersecting) { e.target.classList.add("ve"); io.unobserve(e.target); } }), { threshold: .12 });
     R.classList.add("vivo"); $$(".cal,.arcos,video", R).forEach(e => io.observe(e));
     limpia = () => { removeEventListener("scroll", pide1); removeEventListener("resize", pide1); removeEventListener("keydown", tecla); io.disconnect(); limpia = () => {}; };
+    // En pantallas pequeñas nada se queda fijo: el móvil de ejemplo pasa solo por los cuatro pasos hasta que lo tocan.
+    let parado = quieto; const como = $(".pl-como", R), reloj = setInterval(() => { if (!R.isConnected) return limpia(); const q = $(".movil", como).getBoundingClientRect(); if (suelto.matches && !parado && q.top < innerHeight * .8 && q.bottom > 0) pon(como, ((como._i || 0) + 1) % PASOS.length); }, 2600);
+    const antes = limpia; limpia = () => { clearInterval(reloj); antes(); };
     mide();
 
     $("[data-baja]", R).onclick = () => salta(1);
     $$("[data-sec]", R).forEach(b => b.onclick = () => scrollTo({ top: $("." + b.dataset.sec, R).getBoundingClientRect().top + scrollY + 2, behavior: quieto ? "auto" : "smooth" }));
-    $$("[data-ir]", R).forEach(b => b.onclick = () => { const s = b.closest("section"), n = +s.dataset.pasos; scrollTo({ top: s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * (+b.dataset.ir + .5) / n, behavior: quieto ? "auto" : "smooth" }); });
-    $$("[data-ej]", R).forEach(b => b.onclick = () => { const m = b.closest(".movil"); m.classList.toggle("si", b.dataset.ej === "1"); avisa(b.dataset.ej === "1" ? "Así de fácil. Nos llega al momento." : "Nos escribes qué cambiarías y te enseñamos otra versión."); });
+    $$("[data-ir]", R).forEach(b => b.onclick = () => { const s = b.closest("section"), n = +s.dataset.pasos; if (suelto.matches) { parado = 1; return pon(s, +b.dataset.ir); } scrollTo({ top: s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * (+b.dataset.ir + .5) / n, behavior: quieto ? "auto" : "smooth" }); });
+    $$("[data-ej]", R).forEach(b => b.onclick = () => { const m = b.closest(".movil"); parado = 1; m.classList.toggle("si", b.dataset.ej === "1"); avisa(b.dataset.ej === "1" ? "Así de fácil. Nos llega al momento." : "Nos escribes qué cambiarías y te enseñamos otra versión."); });
     $$("[data-ff]", R).forEach(b => b.onclick = () => { const v = b.getAttribute("aria-pressed") === "true"; $$("[data-ff]", R).forEach(x => x.setAttribute("aria-pressed", x === b && !v)); $(".cal", R).dataset.solo = v ? "" : b.dataset.ff; });
 
     const ps = D.piezas.filter(p => p.fecha.startsWith(mes) && p.estado !== "borrador"), dl = $("#idea");
