@@ -1,0 +1,5 @@
+# El repositorio es público: ni claves, ni datos, ni contenido sin aprobar.
+config.php
+privado/*
+!privado/.htaccess
+marca/*.jpg
