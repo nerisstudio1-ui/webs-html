@@ -8,7 +8,7 @@ const TIPOS = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/pn
   'mp4' => 'video/mp4', 'mov' => 'video/quicktime', 'webm' => 'video/webm', 'mp3' => 'audio/mpeg', 'm4a' => 'audio/mp4', 'wav' => 'audio/wav',
   'pdf' => 'application/pdf', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'txt' => 'text/plain'];
 const MAXIMO = 600 * 1024 * 1024;
-const ESTADOS = ['borrador', 'revision', 'cambios', 'aprobado', 'programado', 'publicado'];
+const ESTADOS = ['borrador', 'plan', 'revision', 'cambios', 'aprobado', 'programado', 'publicado'];
 
 function fin(array $d, int $c = 200): never { http_response_code($c); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
 function falla(string $t, int $c = 400): never { fin(['error' => $t], $c); }
@@ -28,7 +28,7 @@ function bd(): PDO {
     $b->prepare("INSERT OR IGNORE INTO ajustes VALUES('sembrado',?)")->execute([(string)time()]);
     $ini = PRIV . '/inicial.json';
     if (is_file($ini)) foreach (json_decode(file_get_contents($ini), true) as $p) {
-      $id = $p['id']; $e = $p['estado'] ?? 'revision'; unset($p['id'], $p['estado']);
+      $id = $p['id']; $e = $p['estado'] ?? 'plan'; unset($p['id'], $p['estado']);
       $b->prepare('INSERT OR IGNORE INTO piezas VALUES(?,?,?,1,?)')->execute([$id, $p['fecha'], $e, json_encode($p, JSON_UNESCAPED_UNICODE)]);
     }
   }
@@ -44,6 +44,9 @@ function aviso(string $a, string $asunto, string $t): void {
   $h = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
   @mail($c, '=?UTF-8?B?' . base64_encode($asunto) . '?=', $t, "From: portal@$h\r\nContent-Type: text/plain; charset=UTF-8");
 }
+// Lo que la clienta ve de una publicación que solo está en el plan: la idea, nunca el contenido.
+function idea(array $p): array { return array_intersect_key($p, array_flip(['id', 'estado', 'version', 'fecha', 'hora', 'formato', 'pilar', 'titulo', 'objetivo', 'entrega'])); }
+function reservado(string $ruta): bool { $o = false; foreach (q('SELECT estado,json FROM piezas') as $p) if (in_array($ruta, json_decode($p['json'], true)['medios'] ?? [], true)) { if (!in_array($p['estado'], ['borrador', 'plan'], true)) return false; $o = true; } return $o; }
 function txt(mixed $v, int $max = 6000): string { return is_string($v) ? mb_substr(trim($v), 0, $max) : ''; }
 
 /* ---------- Sesión ---------- */
@@ -60,6 +63,7 @@ if (isset($_GET['m'])) {
   if (!$rol) { http_response_code(403); exit; }
   session_write_close();
   $r = (string)$_GET['m']; $f = realpath(MEDIA . '/' . $r);
+  if ($f && $rol !== 'estudio' && reservado(substr($f, strlen(realpath(MEDIA)) + 1))) { http_response_code(404); exit; }
   if (!$f || !str_starts_with($f, realpath(MEDIA) . '/') || !is_file($f)) { http_response_code(404); exit; }
   $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION)); $tipo = TIPOS[$ext] ?? 'application/octet-stream';
   if (isset($_GET['mini']) && in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
@@ -107,10 +111,17 @@ switch ($a) {
 
   case 'datos':
     $ps = []; foreach (q('SELECT * FROM piezas ' . ($est ? '' : "WHERE estado<>'borrador' ") . 'ORDER BY fecha,id') as $r) $ps[] = ['id' => $r['id'], 'estado' => $r['estado'], 'version' => (int)$r['version']] + json_decode($r['json'], true);
+    if (!$est) $ps = array_map(fn($p) => $p['estado'] === 'plan' ? idea($p) : $p, $ps);
     $ids = array_flip(array_column($ps, 'id'));
-    $ev = array_values(array_filter(q('SELECT * FROM eventos ORDER BY id')->fetchAll(), fn($e) => isset($ids[$e['pieza']])));
+    $ev = array_values(array_filter(q('SELECT * FROM eventos ORDER BY id')->fetchAll(), fn($e) => isset($ids[$e['pieza']]) || str_starts_with($e['pieza'], 'plan-')));
     $aj = $est ? ['correo_estudio' => ajuste('correo_estudio'), 'correo_clienta' => ajuste('correo_clienta')] : null;
-    fin(['rol' => $rol, 'piezas' => $ps, 'eventos' => $ev, 'material' => q('SELECT * FROM material ORDER BY id DESC')->fetchAll(), 'ajustes' => $aj]);
+    fin(['rol' => $rol, 'nombre' => ajuste('nombre'), 'piezas' => $ps, 'eventos' => $ev, 'material' => q('SELECT * FROM material ORDER BY id DESC')->fetchAll(), 'ajustes' => $aj]);
+
+  case 'plan':   // respuesta de la clienta al plan del mes
+    if ($est) falla('La respuesta al plan es solo de la clienta.', 403);
+    $m = (string)($d['mes'] ?? ''); if (!preg_match('/^\d{4}-\d\d$/', $m) || !q("SELECT 1 FROM piezas WHERE estado<>'borrador' AND fecha LIKE ?", [$m . '%'])->fetch()) falla('Ese plan ya no existe.', 404);
+    $ok = ($d['que'] ?? '') === 'aprobar'; $t = txt($d['texto'] ?? ''); if (!$ok && $t === '') falla('Escribe tu comentario.');
+    evento('plan-' . $m, $rol, $ok ? 'plan_ok' : 'mensaje', $t, 1); aviso('estudio', $ok ? 'Ha aprobado el plan del mes' : 'Comentario sobre el plan del mes', $ok ? "Ha aprobado el plan de $m." : $t); fin(['ok' => 1]);
 
   case 'decidir':
     if ($est) falla('La aprobación es solo de la clienta.', 403);
@@ -143,15 +154,15 @@ switch ($a) {
     bd()->exec('BEGIN IMMEDIATE'); $p = pieza($id);
     if ((int)$p['version'] !== (int)($n['version'] ?? 0)) { bd()->exec('ROLLBACK'); falla('Alguien la ha editado mientras tanto. Recarga para ver la última versión.', 409); }
     // Tocar algo ya aprobado obliga a aprobarlo otra vez.
-    $e = in_array($p['estado'], ['borrador', 'publicado'], true) ? $p['estado'] : 'revision';
+    $e = in_array($p['estado'], ['borrador', 'plan', 'publicado'], true) ? $p['estado'] : 'revision';
     q('UPDATE piezas SET fecha=?,estado=?,version=version+1,json=? WHERE id=?', [$j['fecha'], $e, json_encode($j, JSON_UNESCAPED_UNICODE), $id]);
-    if ($e !== 'borrador') evento($id, $rol, 'version', '', (int)$p['version'] + 1); bd()->exec('COMMIT'); fin(['id' => $id]);
+    if (!in_array($e, ['borrador', 'plan'], true)) evento($id, $rol, 'version', '', (int)$p['version'] + 1); bd()->exec('COMMIT'); fin(['id' => $id]);
 
   case 'estado': $soloEstudio();
-    $e = (string)($d['estado'] ?? ''); $de = ['revision' => ['borrador'], 'borrador' => ['revision', 'cambios'], 'programado' => ['aprobado'], 'aprobado' => ['programado'], 'publicado' => ['aprobado', 'programado']];
+    $e = (string)($d['estado'] ?? ''); $de = ['revision' => ['borrador', 'plan'], 'plan' => ['borrador'], 'borrador' => ['plan', 'revision', 'cambios'], 'programado' => ['aprobado'], 'aprobado' => ['programado'], 'publicado' => ['aprobado', 'programado']];
     bd()->exec('BEGIN IMMEDIATE'); $p = pieza((string)$d['id']);
     if (!in_array($p['estado'], $de[$e] ?? [], true)) { bd()->exec('ROLLBACK'); falla('Antes de programarla o publicarla tiene que estar aprobada.', 409); }
-    q('UPDATE piezas SET estado=? WHERE id=?', [$e, $p['id']]); evento($p['id'], $rol, $e, '', (int)$p['version']); bd()->exec('COMMIT'); fin(['ok' => 1]);
+    q('UPDATE piezas SET estado=? WHERE id=?', [$e, $p['id']]); if ($e !== 'plan' && $e !== 'borrador') evento($p['id'], $rol, $e, '', (int)$p['version']); bd()->exec('COMMIT'); fin(['ok' => 1]);
 
   case 'borrar': $soloEstudio(); $p = pieza((string)$d['id']); if ($p['estado'] !== 'borrador') falla('Solo se pueden borrar los borradores.', 409);
     q('DELETE FROM piezas WHERE id=?', [$p['id']]); q('DELETE FROM eventos WHERE pieza=?', [$p['id']]); fin(['ok' => 1]);

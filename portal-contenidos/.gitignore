@@ -3,3 +3,4 @@ config.php
 privado/*
 !privado/.htaccess
 marca/*.jpg
+marca/*.mp4

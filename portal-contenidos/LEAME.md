@@ -9,6 +9,8 @@ Un espacio privado donde la clienta revisa, comenta y aprueba cada publicación 
 4. En Ajustes, pon los correos para los avisos y, si quieres, cambia las claves.
 
 ## Uso
+- El mes empieza en **En el plan**: la clienta ve la presentación del mes (formatos, temas, calendario y pasos) con la idea de cada publicación, pero no el contenido. Con «Enviar a la clienta» se abre esa publicación para que la apruebe.
+- El nombre que saluda en el plan se pone en `config.php` (`nombre`). En la presentación se avanza con las flechas del teclado.
 - Una publicación nueva empieza en **Borrador**: la clienta no la ve hasta que se envía a revisión.
 - Solo la clienta aprueba. Si el estudio edita algo aprobado, vuelve a revisión.
 - El portal no publica en Instagram: se descargan las imágenes, se copia el texto y se marca como programada o publicada.

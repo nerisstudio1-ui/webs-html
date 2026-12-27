@@ -117,3 +117,4 @@ main.v-inicio{max-width:none;padding-top:0;padding-inline:0}
 @media(max-width:760px){.cab{padding-block:14px}.cab .lg img{width:142px}.cab nav{margin:0}.cab>.enl{top:12px}.heroe>div{text-align:center}}
 @media(max-width:900px){.ficha{display:block}.ficha img,.ficha .sinfoto{width:150px;margin:12px auto 0}.ficha b{margin-top:12px}}
 .reja .est{display:none}.alarma{text-align:center}
+.cuerpo.sola{display:block}.sola .visor{display:none}
