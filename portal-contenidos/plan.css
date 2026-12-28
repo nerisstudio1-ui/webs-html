@@ -85,6 +85,6 @@ main.v.v-plan{max-width:none;padding:0;background:var(--crema)}
 @media(max-height:640px){.idea{padding-top:18px;padding-bottom:12px}.nn{font-size:92px}.idea h2{margin:10px 0 8px}.nv{margin-top:16px}}
 
 /* Entrada con el arco */
-.entrada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--crema)}.entrada .ph{height:auto;align-self:stretch;margin:7vh 7vw 0 0;width:calc(100% - 7vw);height:93vh;border-radius:50vw 50vw 0 0;object-fit:cover}.entrada h1{font-size:clamp(34px,4.6vw,68px);letter-spacing:-.045em;line-height:1.04}.entrada input,.entrada .b{border-radius:99px;min-height:56px}
-@media(max-width:800px){.entrada{grid-template-rows:auto auto}.entrada .ph{order:-1;width:64vw;height:38svh;margin:24px auto 0}.entrada .lado{gap:26px;padding-top:26px}}
+.entrada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--crema)}.entrada .ph{height:auto;align-self:stretch;margin:7vh 7vw 0 0;width:calc(100% - 7vw);height:93vh;border-radius:50vw 50vw 0 0;object-fit:cover}.entrada h1{font-size:clamp(34px,4.6vw,68px);letter-spacing:-.045em;line-height:1.04}.entrada input,.entrada .b{border-radius:99px;min-height:56px}.entrada input{background:#fff;border-color:#cdb9a8}
+@media(max-width:800px){.entrada{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}.entrada .ph{order:-1;width:56vw;height:26svh;margin:24px auto 0}.entrada .lado{gap:26px;padding-top:26px}}
 @media(prefers-reduced-motion:reduce){.v-plan *,.v-plan *::after,.idea{animation:none!important}.vivo .cal:not(.ve) button,.vivo .arcos:not(.ve) article{opacity:1;transform:none}}
